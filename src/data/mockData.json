@@ -1,0 +1,242 @@
+{
+  "student": {
+    "name": "Arjun Mehta",
+    "streak": 10,
+    "longestStreak": 10,
+    "completionPercent": 18,
+    "track": "Full-Stack Web Development",
+    "joinedDay": 1,
+    "graceTokensRemaining": 1,
+    "totalGraceTokens": 2,
+    "college": "BITS Pilani",
+    "avatarInitials": "AM"
+  },
+  "days": [
+    { "day": 1, "title": "Set Up Your Dev Environment", "description": "Install Node.js, VS Code, Git, and create your first GitHub repository. Push a README with your 60-day challenge goals. Share your setup on LinkedIn and tell the world you're starting.", "status": "completed" },
+    { "day": 2, "title": "Build a Personal Portfolio Landing Page", "description": "Create a responsive HTML/CSS landing page with your name, bio, skills, and links. No frameworks — just vanilla HTML and CSS. Focus on clean typography and mobile-first layout.", "status": "completed" },
+    { "day": 3, "title": "JavaScript Fundamentals: Array Methods", "description": "Build a mini data-processing script that uses map, filter, reduce, and sort on a dataset of Indian startups. Log the results to the console with clear formatting.", "status": "completed" },
+    { "day": 4, "title": "Build a REST API with Express", "description": "Create a simple REST API with CRUD endpoints for a 'tasks' resource. Use Express.js, handle error cases, and test with Postman. Structure your code with proper routes and controllers.", "status": "completed" },
+    { "day": 5, "title": "Connect MongoDB to Your API", "description": "Add MongoDB (via Mongoose) to your Day 4 API. Define a Task schema, implement proper validation, and handle database errors. Write at least 3 sample documents.", "status": "completed" },
+    { "day": 6, "title": "React Basics: Component Architecture", "description": "Build a 'Campus Events Board' in React. Create at least 4 components: EventCard, EventList, FilterBar, and Header. Use props to pass data and useState for the filter.", "status": "completed" },
+    { "day": 7, "title": "State Management Deep Dive", "description": "Extend your Events Board with useContext for global state. Add a favorites feature, a theme toggle (light/dark), and event categories. Practice lifting state up and down.", "status": "missed" },
+    { "day": 8, "title": "Authentication Flow with JWT", "description": "Build a login/signup flow using JWT tokens. Create the backend endpoints (register, login, protected route) and a simple React frontend with forms. Handle token storage securely.", "status": "completed" },
+    { "day": 9, "title": "Build a Real-Time Chat Widget", "description": "Create a real-time chat component using Socket.io. Build both the server and client. Support multiple rooms, show online users, and display typing indicators.", "status": "completed" },
+    { "day": 10, "title": "Responsive Dashboard Layout", "description": "Build a responsive admin dashboard layout with a sidebar, header, stats cards, and a data table. Use CSS Grid and Flexbox. It should work flawlessly from 320px to 1440px.", "status": "completed" },
+    { "day": 11, "title": "API Integration & Data Fetching", "description": "Build a 'Startup Finder' app that fetches data from a public API. Implement loading states, error handling, pagination, and a search bar. Use React Query or SWR for data fetching.", "status": "completed" },
+    { "day": 12, "title": "Build a Kanban Task Board", "description": "Create a drag-and-drop Kanban board with three columns: To Do, In Progress, Done. Each task card should show title, priority badge, and assignee. Implement drag-and-drop using the HTML Drag API or a library like dnd-kit.", "status": "today" },
+    { "day": 13, "title": "Testing Your Code: Unit & Integration", "description": "Write unit tests for your Day 4 API using Jest and Supertest. Cover at least 5 test cases: successful CRUD, validation errors, and 404 handling. Aim for 80%+ coverage.", "status": "pending" },
+    { "day": 14, "title": "TypeScript Migration", "description": "Convert your Day 6 React app to TypeScript. Add proper interfaces for all props, define types for your event data, and fix any type errors. No 'any' allowed.", "status": "pending" },
+    { "day": 15, "title": "Build a Markdown Blog Engine", "description": "Create a simple blog that reads .md files and renders them as HTML pages. Support frontmatter (title, date, tags), syntax highlighting for code blocks, and a blog index page.", "status": "pending" },
+    { "day": 16, "title": "CSS Animations & Micro-Interactions", "description": "Build a component library showcase with animated buttons, hover effects, loading spinners, toast notifications, and a modal with smooth transitions. Focus on 60fps animations.", "status": "pending" },
+    { "day": 17, "title": "Database Design: Schema Planning", "description": "Design a complete database schema for a 'Campus Marketplace' app. Create an ER diagram, define relationships, plan indexes, and write the migration scripts. Document your design decisions.", "status": "pending" },
+    { "day": 18, "title": "Build a URL Shortener", "description": "Create a full-stack URL shortener with analytics. Track clicks, referrer, device type, and timestamp. Build a dashboard showing click trends over time.", "status": "pending" },
+    { "day": 19, "title": "OAuth Integration", "description": "Implement 'Sign in with Google' in a Next.js app. Handle the OAuth flow, create user sessions, protect routes, and display the user's Google profile info.", "status": "pending" },
+    { "day": 20, "title": "GraphQL: Basics & First Schema", "description": "Set up an Apollo GraphQL server. Define a schema for a 'Library' system with books, authors, and reviews. Implement queries and mutations with proper resolvers.", "status": "pending" },
+    { "day": 21, "title": "Mid-Challenge Checkpoint: Refactor Week 1-2", "description": "Go back to your weakest project from the first 20 days and refactor it. Improve code quality, add error handling, improve the UI, and write documentation.", "status": "pending" },
+    { "day": 22, "title": "Build a Job Board Scraper", "description": "Create a Node.js script that scrapes entry-level developer jobs from public job boards. Parse the data, store it in JSON, and build a simple UI to browse and filter results.", "status": "pending" },
+    { "day": 23, "title": "CI/CD Pipeline Setup", "description": "Set up a GitHub Actions pipeline for one of your projects. Include linting, testing, build verification, and auto-deploy to Vercel or Netlify. Add a build badge to your README.", "status": "pending" },
+    { "day": 24, "title": "Docker Basics", "description": "Dockerize your Day 4 API. Write a Dockerfile, create a docker-compose.yml with MongoDB, and document the setup. Your app should start with a single 'docker compose up' command.", "status": "pending" },
+    { "day": 25, "title": "Build a Notification System", "description": "Create an in-app notification system with different types (info, success, warning, error), read/unread states, a notification bell with badge count, and a dropdown panel.", "status": "pending" },
+    { "day": 26, "title": "Performance Optimization", "description": "Take your Day 11 app and optimize it. Implement lazy loading, code splitting, image optimization, memoization, and virtual scrolling. Measure before/after with Lighthouse.", "status": "pending" },
+    { "day": 27, "title": "Build a Collaborative Editor", "description": "Create a real-time collaborative text editor using CRDTs or Yjs. Support multiple cursors, user presence indicators, and basic rich text formatting.", "status": "pending" },
+    { "day": 28, "title": "Payment Integration Mock", "description": "Build a checkout flow with Razorpay integration (test mode). Create a product page, cart, checkout form, payment confirmation, and order history.", "status": "pending" },
+    { "day": 29, "title": "Build a CLI Tool", "description": "Create a Node.js CLI tool for developers. Ideas: a project scaffolder, a git commit message formatter, or a dependency auditor. Publish it to npm (or prepare for publishing).", "status": "pending" },
+    { "day": 30, "title": "Halfway Milestone: Portfolio Review", "description": "You're halfway! Review all your projects, update your GitHub READMEs with proper documentation, add screenshots, and update your portfolio site with your best work from the first 30 days.", "status": "pending" },
+    { "day": 31, "title": "WebSocket Dashboard", "description": "Build a real-time analytics dashboard that receives data via WebSockets. Show live charts, counters, and a feed of recent events. Handle reconnection gracefully.", "status": "pending" },
+    { "day": 32, "title": "Build an E-Commerce Product Page", "description": "Create a product detail page with image gallery, size/color selectors, reviews section, related products, and add-to-cart functionality. Focus on mobile UX.", "status": "pending" },
+    { "day": 33, "title": "Implement Search with Debouncing", "description": "Build a search experience with debounced API calls, search suggestions, recent searches, highlighted matches, and keyboard navigation. Handle edge cases like empty results.", "status": "pending" },
+    { "day": 34, "title": "Build a File Upload System", "description": "Create a file upload system with drag-and-drop, progress bars, file type validation, image preview, and multi-file upload. Handle errors and large files gracefully.", "status": "pending" },
+    { "day": 35, "title": "Accessibility Audit & Fix", "description": "Pick your best project and make it fully accessible. Run axe-core, fix all issues, add ARIA labels, ensure keyboard navigation, test with a screen reader, and document your fixes.", "status": "pending" },
+    { "day": 36, "title": "Build a Habit Tracker", "description": "Create a habit tracker with daily check-ins, streak tracking, weekly/monthly views, completion stats, and a calendar heatmap visualization (like GitHub contributions).", "status": "pending" },
+    { "day": 37, "title": "Serverless Functions", "description": "Build 3 serverless API endpoints using Vercel or AWS Lambda. Ideas: email sender, image resizer, and PDF generator. Deploy them and create a simple frontend to trigger each.", "status": "pending" },
+    { "day": 38, "title": "Data Visualization Dashboard", "description": "Build an interactive data visualization dashboard using Chart.js or D3.js. Create at least 4 chart types: bar, line, pie, and scatter. Use real Indian demographic or economic data.", "status": "pending" },
+    { "day": 39, "title": "Build a Booking System", "description": "Create a time-slot booking system (like Calendly). Show available slots, handle timezone conversion, prevent double-booking, send confirmation, and show a calendar view.", "status": "pending" },
+    { "day": 40, "title": "Redis Caching Layer", "description": "Add Redis caching to one of your APIs. Implement cache-aside pattern, set TTLs, handle cache invalidation, and measure the performance improvement with benchmarks.", "status": "pending" },
+    { "day": 41, "title": "Build a Social Media Feed", "description": "Create a social media feed with posts, likes, comments, infinite scroll, and optimistic UI updates. Focus on perceived performance and smooth interactions.", "status": "pending" },
+    { "day": 42, "title": "Error Monitoring Setup", "description": "Set up error monitoring with Sentry in one of your projects. Add custom error boundaries, track performance, create alerts, and build a simple error dashboard.", "status": "pending" },
+    { "day": 43, "title": "Build a Multi-Step Form", "description": "Create a complex multi-step form (like a job application) with validation, progress indicator, save-as-draft, conditional fields, and a review step before submission.", "status": "pending" },
+    { "day": 44, "title": "Email Template Builder", "description": "Build a drag-and-drop email template builder. Support text blocks, images, buttons, columns, and a live preview. Export the template as HTML compatible with email clients.", "status": "pending" },
+    { "day": 45, "title": "Build a Browser Extension", "description": "Create a Chrome extension that adds developer utility. Ideas: a color picker, a JSON formatter, a quick note-taker, or a tab manager. Package it for distribution.", "status": "pending" },
+    { "day": 46, "title": "Microservices Architecture", "description": "Split a monolithic app into 2-3 microservices. Implement API gateway, service discovery, and inter-service communication. Document the architecture with diagrams.", "status": "pending" },
+    { "day": 47, "title": "Build an AI Chat Interface", "description": "Create a ChatGPT-style chat interface. Support markdown rendering, code blocks with syntax highlighting, streaming responses (simulated), conversation history, and a clean dark mode UI.", "status": "pending" },
+    { "day": 48, "title": "Mobile-First PWA", "description": "Convert one of your web apps into a Progressive Web App. Add a service worker, offline support, push notifications (simulated), and make it installable on mobile.", "status": "pending" },
+    { "day": 49, "title": "Build a Code Playground", "description": "Create an in-browser code playground (like CodePen). Support HTML, CSS, and JavaScript editing with live preview, console output, and the ability to save/share snippets.", "status": "pending" },
+    { "day": 50, "title": "Database Migration Strategy", "description": "Plan and implement a database migration for one of your projects. Add new fields, transform existing data, handle rollbacks, and document the migration process.", "status": "pending" },
+    { "day": 51, "title": "Build a Design System", "description": "Create a comprehensive design system with a component library: buttons, inputs, modals, tooltips, dropdowns, and cards. Document usage, props, and variants in a Storybook-style page.", "status": "pending" },
+    { "day": 52, "title": "Load Testing & Optimization", "description": "Load test one of your APIs using Artillery or k6. Identify bottlenecks, optimize database queries, add connection pooling, and document your performance improvements.", "status": "pending" },
+    { "day": 53, "title": "Build a Video Player", "description": "Create a custom video player with play/pause, seek bar, volume control, playback speed, fullscreen, picture-in-picture, and keyboard shortcuts. Style it to look premium.", "status": "pending" },
+    { "day": 54, "title": "Implement Rate Limiting", "description": "Add rate limiting to your API with multiple strategies: fixed window, sliding window, and token bucket. Create a dashboard showing rate limit status and blocked requests.", "status": "pending" },
+    { "day": 55, "title": "Build a Project Management Tool", "description": "Create a mini project management tool with projects, tasks, team members, deadlines, and a timeline/Gantt view. Focus on the data model and clean UI.", "status": "pending" },
+    { "day": 56, "title": "Security Hardening", "description": "Audit one of your full-stack projects for security. Fix XSS vulnerabilities, add CSRF protection, implement input sanitization, set security headers, and document your findings.", "status": "pending" },
+    { "day": 57, "title": "Build a Landing Page Generator", "description": "Create a tool that generates landing pages from a JSON config. Support hero sections, feature grids, testimonials, pricing tables, and CTAs. Output clean, deployable HTML.", "status": "pending" },
+    { "day": 58, "title": "Open Source Contribution", "description": "Find an open-source project, understand its codebase, fix a bug or add a small feature, and submit a pull request. Document your process: how you found the issue, understood the code, and made the fix.", "status": "pending" },
+    { "day": 59, "title": "Portfolio & Resume Polish", "description": "Update your portfolio with your best 10 projects from the challenge. Write compelling project descriptions, add live demos and GitHub links, and update your LinkedIn and resume.", "status": "pending" },
+    { "day": 60, "title": "Final Showcase & Reflection", "description": "Write a detailed blog post or LinkedIn article reflecting on your 60-day journey. Share your top learnings, favorite projects, metrics (commits, lines of code), and advice for future challengers. Ship it!", "status": "pending" }
+  ],
+  "submissions": [
+    {
+      "day": 1,
+      "githubUrl": "https://github.com/arjunmehta/60day-challenge",
+      "linkedinUrl": "https://linkedin.com/posts/arjunmehta_day1-60daychallenge-abtalks",
+      "submittedAt": "2026-07-28T18:30:00Z",
+      "commitPreview": {
+        "repoName": "60day-challenge",
+        "commitMessage": "feat: initial project setup with README and goals",
+        "filesChanged": 3,
+        "linesAdded": 47,
+        "linesRemoved": 0,
+        "codeSnippet": "# 60-Day Coding Challenge\\n\\n## Goals\\n- Build one project every day\\n- Push to GitHub daily\\n- Share progress on LinkedIn"
+      },
+      "linkedinPreview": {
+        "postText": "Day 1 of my 60-day coding challenge with ABTalks! 🚀 Set up my dev environment and pushed my first commit. The journey of a thousand lines of code begins with a single git push. Who else is taking the challenge? #60DayChallenge #ABTalks #BuildInPublic",
+        "authorName": "Arjun Mehta",
+        "timestamp": "2026-07-28T18:30:00Z"
+      }
+    },
+    {
+      "day": 5,
+      "githubUrl": "https://github.com/arjunmehta/60day-challenge/commit/abc123",
+      "linkedinUrl": "https://linkedin.com/posts/arjunmehta_day5-mongodb-api",
+      "submittedAt": "2026-08-01T20:15:00Z",
+      "commitPreview": {
+        "repoName": "taskflow-api",
+        "commitMessage": "feat: add MongoDB integration with Mongoose schemas",
+        "filesChanged": 7,
+        "linesAdded": 156,
+        "linesRemoved": 23,
+        "codeSnippet": "const TaskSchema = new Schema({\\n  title: { type: String, required: true },\\n  status: { type: String, enum: ['todo', 'done'] },\\n  priority: { type: Number, default: 0 }\\n});"
+      },
+      "linkedinPreview": {
+        "postText": "Day 5: Connected MongoDB to my REST API! 🗄️ Learned about Mongoose schemas, validation, and proper error handling. The API now persists data and handles edge cases gracefully. Small wins compound. #60DayChallenge #ABTalks #MongoDB #NodeJS",
+        "authorName": "Arjun Mehta",
+        "timestamp": "2026-08-01T20:15:00Z"
+      }
+    },
+    {
+      "day": 9,
+      "githubUrl": "https://github.com/arjunmehta/realtime-chat",
+      "linkedinUrl": "https://linkedin.com/posts/arjunmehta_day9-socketio-realtime",
+      "submittedAt": "2026-08-05T19:45:00Z",
+      "commitPreview": {
+        "repoName": "realtime-chat",
+        "commitMessage": "feat: real-time chat with rooms and typing indicators",
+        "filesChanged": 12,
+        "linesAdded": 289,
+        "linesRemoved": 14,
+        "codeSnippet": "socket.on('typing', ({ room, user }) => {\\n  socket.to(room).emit('user_typing', {\\n    user,\\n    isTyping: true\\n  });\\n});"
+      },
+      "linkedinPreview": {
+        "postText": "Day 9: Built a real-time chat app with Socket.io! 💬 Multiple rooms, online user indicators, and typing animations. WebSockets are magical — seeing messages appear instantly across tabs never gets old. #60DayChallenge #ABTalks #SocketIO #JavaScript",
+        "authorName": "Arjun Mehta",
+        "timestamp": "2026-08-05T19:45:00Z"
+      }
+    },
+    {
+      "day": 10,
+      "githubUrl": "https://github.com/arjunmehta/admin-dashboard",
+      "linkedinUrl": "https://linkedin.com/posts/arjunmehta_day10-dashboard-css",
+      "submittedAt": "2026-08-06T21:00:00Z",
+      "commitPreview": {
+        "repoName": "admin-dashboard",
+        "commitMessage": "feat: responsive admin dashboard with CSS Grid layout",
+        "filesChanged": 8,
+        "linesAdded": 312,
+        "linesRemoved": 0,
+        "codeSnippet": ".dashboard-grid {\\n  display: grid;\\n  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\\n  gap: 1.5rem;\\n  padding: 1.5rem;\\n}"
+      },
+      "linkedinPreview": {
+        "postText": "Day 10: Double digits! 🎯 Built a fully responsive admin dashboard using CSS Grid and Flexbox. Works from 320px phones to ultrawide monitors. The satisfaction of seeing a layout snap into place on resize is *chef's kiss*. #60DayChallenge #ABTalks #CSS #ResponsiveDesign",
+        "authorName": "Arjun Mehta",
+        "timestamp": "2026-08-06T21:00:00Z"
+      }
+    },
+    {
+      "day": 11,
+      "githubUrl": "https://github.com/arjunmehta/startup-finder",
+      "linkedinUrl": "https://linkedin.com/posts/arjunmehta_day11-react-api",
+      "submittedAt": "2026-08-07T17:30:00Z",
+      "commitPreview": {
+        "repoName": "startup-finder",
+        "commitMessage": "feat: startup finder with search, pagination, and error states",
+        "filesChanged": 15,
+        "linesAdded": 423,
+        "linesRemoved": 8,
+        "codeSnippet": "const { data, isLoading, error } = useQuery({\\n  queryKey: ['startups', searchTerm, page],\\n  queryFn: () => fetchStartups({ search: searchTerm, page }),\\n  staleTime: 5 * 60 * 1000,\\n});"
+      },
+      "linkedinPreview": {
+        "postText": "Day 11: Built a Startup Finder app! 🔍 API integration with React Query, debounced search, pagination, loading skeletons, and proper error boundaries. The difference between 'it works' and 'it works well' is all in the edge cases. #60DayChallenge #ABTalks #React #API",
+        "authorName": "Arjun Mehta",
+        "timestamp": "2026-08-07T17:30:00Z"
+      }
+    }
+  ],
+  "mockCommitPreviews": [
+    {
+      "repoName": "kanban-board",
+      "commitMessage": "feat: implement drag-and-drop task management with dnd-kit",
+      "filesChanged": 9,
+      "linesAdded": 234,
+      "linesRemoved": 12,
+      "codeSnippet": "function handleDragEnd(event: DragEndEvent) {\n  const { active, over } = event;\n  if (!over) return;\n  \n  const activeColumn = findColumn(active.id);\n  const overColumn = findColumn(over.id);\n  \n  if (activeColumn !== overColumn) {\n    moveTask(active.id, overColumn);\n  }\n}"
+    },
+    {
+      "repoName": "campus-events",
+      "commitMessage": "refactor: migrate to TypeScript with strict mode enabled",
+      "filesChanged": 14,
+      "linesAdded": 189,
+      "linesRemoved": 145,
+      "codeSnippet": "interface EventCardProps {\n  title: string;\n  date: Date;\n  venue: string;\n  category: 'tech' | 'cultural' | 'sports';\n  attendees: number;\n  isBookmarked: boolean;\n}"
+    },
+    {
+      "repoName": "url-shortener",
+      "commitMessage": "feat: add click analytics with daily aggregation",
+      "filesChanged": 6,
+      "linesAdded": 178,
+      "linesRemoved": 34,
+      "codeSnippet": "const analytics = await Click.aggregate([\n  { $match: { shortUrl: urlId } },\n  { $group: {\n    _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } },\n    clicks: { $sum: 1 },\n    uniqueVisitors: { $addToSet: '$ip' }\n  }},\n  { $sort: { _id: -1 } }\n]);"
+    },
+    {
+      "repoName": "portfolio-v2",
+      "commitMessage": "feat: add dark mode toggle with system preference detection",
+      "filesChanged": 5,
+      "linesAdded": 87,
+      "linesRemoved": 19,
+      "codeSnippet": "const prefersDark = window.matchMedia(\n  '(prefers-color-scheme: dark)'\n);\n\nuseEffect(() => {\n  const handler = (e: MediaQueryListEvent) => {\n    setTheme(e.matches ? 'dark' : 'light');\n  };\n  prefersDark.addEventListener('change', handler);\n  return () => prefersDark.removeEventListener('change', handler);\n}, []);"
+    },
+    {
+      "repoName": "chat-app",
+      "commitMessage": "feat: implement message reactions with emoji picker",
+      "filesChanged": 8,
+      "linesAdded": 156,
+      "linesRemoved": 22,
+      "codeSnippet": "socket.on('add_reaction', ({ messageId, emoji, userId }) => {\n  const message = messages.get(messageId);\n  if (!message) return;\n  \n  const reactions = message.reactions || new Map();\n  const users = reactions.get(emoji) || [];\n  reactions.set(emoji, [...users, userId]);\n  \n  io.to(message.room).emit('reaction_updated', {\n    messageId, emoji, count: users.length + 1\n  });\n});"
+    }
+  ],
+  "mockLinkedinPreviews": [
+    {
+      "postText": "Day 12 of my 60-day coding challenge! 🎯 Built a Kanban task board with drag-and-drop today. The HTML Drag API has its quirks, but getting tasks to smoothly move between columns is incredibly satisfying. Every day I'm shipping, every day I'm learning. #60DayChallenge #ABTalks #BuildInPublic #WebDev",
+      "authorName": "Arjun Mehta",
+      "timestamp": "2026-08-08T14:30:00Z"
+    },
+    {
+      "postText": "Another day, another project shipped. 🚀 Today's build: a responsive Kanban board with priority badges, smooth animations, and mobile support. The beauty of daily building is that yesterday's impossible is today's 'eh, I can figure this out.' Keep going. #60DayChallenge #ABTalks #CodingDaily",
+      "authorName": "Arjun Mehta",
+      "timestamp": "2026-08-08T15:00:00Z"
+    },
+    {
+      "postText": "12 days in, and the compound effect is real. 📈 Each project builds on the last — today I reused patterns from my chat app (Day 9) in my Kanban board. That's the magic of consistency. To everyone thinking about starting: just start. #60DayChallenge #ABTalks #ConsistencyIsKey",
+      "authorName": "Arjun Mehta",
+      "timestamp": "2026-08-08T16:15:00Z"
+    },
+    {
+      "postText": "Fun fact: I've written 2,400+ lines of code in 12 days. 💻 Not because I'm fast — because I show up every single day. Today's project: a drag-and-drop Kanban board that actually works on mobile. The streak continues! #60DayChallenge #ABTalks #DeveloperLife #India",
+      "authorName": "Arjun Mehta",
+      "timestamp": "2026-08-08T17:45:00Z"
+    },
+    {
+      "postText": "Shoutout to the ABTalks community! 🙌 Day 12 done. This challenge has taught me more than a semester of tutorials. If you're a college student in India reading this — stop watching, start building. Your GitHub graph will thank you. #60DayChallenge #ABTalks #LearnByDoing",
+      "authorName": "Arjun Mehta",
+      "timestamp": "2026-08-08T18:30:00Z"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "student": {
+    "name": "Student",
+    "streak": 0,
+    "longestStreak": 0,
+    "completionPercent": 0,
+    "track": "",
+    "joinedDay": 1,
+    "graceTokensRemaining": 2,
+    "totalGraceTokens": 2,
+    "college": "",
+    "avatarInitials": "?"
+  },
+  "days": [],
+  "submissions": [],
+  "mockCommitPreviews": [],
+  "mockLinkedinPreviews": []
+}

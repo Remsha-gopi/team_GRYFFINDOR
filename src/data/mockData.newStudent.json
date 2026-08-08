@@ -1,0 +1,29 @@
+{
+  "student": {
+    "name": "Priya Sharma",
+    "streak": 0,
+    "longestStreak": 0,
+    "completionPercent": 0,
+    "track": "Frontend Development",
+    "joinedDay": 1,
+    "graceTokensRemaining": 2,
+    "totalGraceTokens": 2,
+    "college": "IIT Delhi",
+    "avatarInitials": "PS"
+  },
+  "days": [
+    { "day": 1, "title": "Set Up Your Dev Environment", "description": "Install Node.js, VS Code, Git, and create your first GitHub repository. Push a README with your 60-day challenge goals. Share your setup on LinkedIn and tell the world you're starting.", "status": "today" },
+    { "day": 2, "title": "Build a Personal Portfolio Landing Page", "description": "Create a responsive HTML/CSS landing page with your name, bio, skills, and links. No frameworks — just vanilla HTML and CSS. Focus on clean typography and mobile-first layout.", "status": "pending" },
+    { "day": 3, "title": "JavaScript Fundamentals: Array Methods", "description": "Build a mini data-processing script that uses map, filter, reduce, and sort on a dataset of Indian startups. Log the results to the console with clear formatting.", "status": "pending" },
+    { "day": 4, "title": "Build a REST API with Express", "description": "Create a simple REST API with CRUD endpoints for a 'tasks' resource. Use Express.js, handle error cases, and test with Postman. Structure your code with proper routes and controllers.", "status": "pending" },
+    { "day": 5, "title": "Connect MongoDB to Your API", "description": "Add MongoDB (via Mongoose) to your Day 4 API. Define a Task schema, implement proper validation, and handle database errors. Write at least 3 sample documents.", "status": "pending" },
+    { "day": 6, "title": "React Basics: Component Architecture", "description": "Build a 'Campus Events Board' in React. Create at least 4 components: EventCard, EventList, FilterBar, and Header. Use props to pass data and useState for the filter.", "status": "pending" },
+    { "day": 7, "title": "State Management Deep Dive", "description": "Extend your Events Board with useContext for global state. Add a favorites feature, a theme toggle (light/dark), and event categories. Practice lifting state up and down.", "status": "pending" },
+    { "day": 8, "title": "Authentication Flow with JWT", "description": "Build a login/signup flow using JWT tokens. Create the backend endpoints (register, login, protected route) and a simple React frontend with forms. Handle token storage securely.", "status": "pending" },
+    { "day": 9, "title": "Build a Real-Time Chat Widget", "description": "Create a real-time chat component using Socket.io. Build both the server and client. Support multiple rooms, show online users, and display typing indicators.", "status": "pending" },
+    { "day": 10, "title": "Responsive Dashboard Layout", "description": "Build a responsive admin dashboard layout with a sidebar, header, stats cards, and a data table. Use CSS Grid and Flexbox. It should work flawlessly from 320px to 1440px.", "status": "pending" }
+  ],
+  "submissions": [],
+  "mockCommitPreviews": [],
+  "mockLinkedinPreviews": []
+}
