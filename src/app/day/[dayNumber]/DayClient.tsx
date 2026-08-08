@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import AppLayout from "@/components/AppLayout";
 import SubmissionForm from "@/components/SubmissionForm";
 import CommitPreviewCard from "@/components/CommitPreviewCard";
 import LinkedInPreviewCard from "@/components/LinkedInPreviewCard";
@@ -68,12 +68,11 @@ export default function DayClient({ dayNumber }: DayClientProps) {
   // Invalid day fallback
   if (!day) {
     return (
-      <>
-        <Navbar />
-        <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-16 text-center">
-          <div className="glass-panel p-8 max-w-md mx-auto">
-            <div className="text-4xl mb-3">🔍</div>
-            <h1 className="text-xl font-bold text-text-primary mb-2">
+      <AppLayout>
+        <div className="p-6 max-w-2xl mx-auto py-16 text-center space-y-4">
+          <div className="glass-panel p-8">
+            <div className="text-4xl mb-2">🔍</div>
+            <h1 className="text-xl font-bold text-text-primary mb-1">
               Day {dayNumber} Not Found
             </h1>
             <p className="text-xs text-text-secondary mb-6">
@@ -81,13 +80,13 @@ export default function DayClient({ dayNumber }: DayClientProps) {
             </p>
             <Link
               href="/dashboard"
-              className="btn-primary-gradient px-6 py-2.5 rounded-xl text-xs font-bold"
+              className="btn-primary-gradient inline-block px-6 py-2.5 rounded-xl text-xs font-bold"
             >
               Back to Dashboard →
             </Link>
           </div>
-        </main>
-      </>
+        </div>
+      </AppLayout>
     );
   }
 
@@ -117,15 +116,15 @@ export default function DayClient({ dayNumber }: DayClientProps) {
   const config = statusConfig[day.status];
 
   return (
-    <>
-      <Navbar />
-      <main className="flex-1 max-w-3xl mx-auto w-full px-4 py-6 pb-24 space-y-6">
-        {/* Top Day Navigation Bar */}
-        <div className="flex items-center justify-between glass-panel p-2.5 px-4 bg-bg-secondary/60">
+    <AppLayout>
+      <div className="p-4 sm:p-6 max-w-4xl mx-auto space-y-6 pb-24">
+        
+        {/* TOP DAY NAV BAR */}
+        <div className="flex items-center justify-between glass-panel p-3 px-5 bg-bg-secondary">
           {prevDay ? (
             <Link
               href={`/day/${prevDay}`}
-              className="text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1"
+              className="text-xs font-bold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5"
             >
               <span>← Day {prevDay}</span>
             </Link>
@@ -143,7 +142,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           {nextDay ? (
             <Link
               href={`/day/${nextDay}`}
-              className="text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1"
+              className="text-xs font-bold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5"
             >
               <span>Day {nextDay} →</span>
             </Link>
@@ -152,29 +151,29 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           )}
         </div>
 
-        {/* Day Header Panel */}
-        <section className="glass-panel p-6 space-y-4 border-accent/30 bg-gradient-to-b from-bg-secondary via-bg-secondary/90 to-bg-primary">
+        {/* DAY HEADER PANEL */}
+        <section className="glass-panel p-6 sm:p-8 space-y-4 border-accent/40 bg-gradient-to-br from-bg-secondary via-bg-tertiary/50 to-accent-subtle/30">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${config.badgeClass}`}>
+              <span className={`px-3 py-1 rounded-full text-xs font-bold ${config.badgeClass}`}>
                 {config.badge}
               </span>
-              <span className="text-xs font-mono text-text-muted">
+              <span className="text-xs font-mono font-bold text-text-muted">
                 Day {day.day} of 60
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-bg-tertiary text-text-secondary text-[11px] font-mono">
-                ⏱️ ~2 Hours
+              <span className="px-2.5 py-1 rounded-lg bg-bg-tertiary text-text-secondary text-xs font-mono">
+                ⏱️ ~3 - 4 Hours
               </span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[11px] font-mono font-bold">
-                +100 XP
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-mono font-bold">
+                +120 XP
               </span>
             </div>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-text-primary tracking-tight">
             {day.title}
           </h1>
 
@@ -184,16 +183,16 @@ export default function DayClient({ dayNumber }: DayClientProps) {
 
           <div className="pt-3 flex flex-wrap gap-2 border-t border-border/50">
             {["Web Development", "Public Proof", "Daily Commit", "ABTalks"].map((tag) => (
-              <span key={tag} className="text-[10px] font-mono text-text-muted bg-bg-tertiary/60 px-2 py-0.5 rounded">
+              <span key={tag} className="text-[10px] font-mono text-text-muted bg-bg-tertiary/60 px-2 py-0.5 rounded-md border border-border/40">
                 #{tag}
               </span>
             ))}
           </div>
         </section>
 
-        {/* Confirmed Streak Extension Celebration Banner */}
+        {/* CONFIRMED STREAK EXTENSION CELEBRATION */}
         {submitted && submissionData && (
-          <section className="glass-panel p-6 border-emerald-500/40 bg-gradient-to-r from-emerald-950/30 to-bg-secondary text-center space-y-2 animate-scale-in">
+          <section className="glass-panel p-6 border-emerald-500/40 bg-gradient-to-r from-emerald-950/40 to-bg-secondary text-center space-y-2 animate-scale-in">
             <div className="text-4xl animate-bounce">🔥</div>
             <h2 className="text-xl font-extrabold text-emerald-400">
               Streak Extended!
@@ -207,14 +206,14 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           </section>
         )}
 
-        {/* ACTIVE TODAY — SHOW SUBMISSION FORM */}
+        {/* ACTIVE TODAY — SUBMISSION FORM */}
         {day.status === "today" && !submitted && (
           <section className="glass-panel p-6 border-accent/40">
             <SubmissionForm dayNumber={dayNumber} onSubmit={handleSubmit} />
           </section>
         )}
 
-        {/* SUBMITTED / COMPLETED — SHOW CONFIRMED PROOF CARDS */}
+        {/* SUBMITTED / COMPLETED — PROOF CARDS */}
         {(submitted || day.status === "completed") && submissionData && (
           <section className="space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted flex items-center gap-2">
@@ -227,7 +226,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           </section>
         )}
 
-        {/* MISSED DAY — SHOW GRACE TOKEN RECOVERY CTA */}
+        {/* MISSED DAY — GRACE TOKEN RECOVERY CTA */}
         {day.status === "missed" && !graceUsed && (
           <section className="animate-slide-up">
             {(student.graceTokensRemaining ?? 0) > 0 ? (
@@ -241,7 +240,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
                     Save Your Streak with a Grace Token
                   </h3>
                   <p className="text-xs text-text-secondary max-w-md mx-auto leading-relaxed">
-                    Life happens! You missed Day {day.day}, but you have active grace tokens. Use one token now to recover your streak without losing momentum.
+                    You missed Day {day.day}, but you have active grace tokens. Use a token now to recover your streak!
                   </p>
                 </div>
 
@@ -269,7 +268,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
                   Day Closed
                 </h3>
                 <p className="text-xs text-text-secondary max-w-sm mx-auto">
-                  This challenge day has passed and no submission was made. Focus on today&apos;s active challenge to start your new streak!
+                  This challenge day has passed. Focus on today&apos;s active challenge to start your new streak!
                 </p>
               </div>
             )}
@@ -295,7 +294,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           </section>
         )}
 
-        {/* LOCKED PENDING DAY */}
+        {/* PENDING LOCKED DAY */}
         {day.status === "pending" && (
           <section className="glass-panel p-8 text-center space-y-3">
             <div className="text-4xl mb-1">🔒</div>
@@ -313,7 +312,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
             </Link>
           </section>
         )}
-      </main>
-    </>
+      </div>
+    </AppLayout>
   );
 }
