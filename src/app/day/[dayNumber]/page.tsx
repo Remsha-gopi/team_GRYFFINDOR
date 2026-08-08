@@ -21,3 +21,4 @@ export default async function DayPage(props: PageProps) {
 
   return <DayClient dayNumber={dayNum} />;
 }
+ 
