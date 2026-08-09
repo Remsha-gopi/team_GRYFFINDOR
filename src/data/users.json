@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Mugil",
+    "email": "mugil@demo.com",
+    "college": "dmi college",
+    "domain": "Web Development",
+    "currentDay": 12,
+    "streak": 12,
+    "longestStreak": 12,
+    "graceTokensRemaining": 2,
+    "totalGraceTokens": 2,
+    "completionPercent": 18,
+    "completedDays": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11]
+  },
+  {
+    "name": "Lokesh",
+    "email": "lokesh@demo.com",
+    "college": "dmi college",
+    "domain": "Python",
+    "currentDay": 60,
+    "streak": 60,
+    "longestStreak": 60,
+    "graceTokensRemaining": 2,
+    "totalGraceTokens": 2,
+    "completionPercent": 100,
+    "completedDays": [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+      41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60
+    ],
+    "completionDate": "2026-08-09"
+  },
+  {
+    "name": "New Student",
+    "email": "newstudent@demo.com",
+    "college": "dmi college",
+    "domain": "Python",
+    "currentDay": 1,
+    "streak": 0,
+    "longestStreak": 0,
+    "graceTokensRemaining": 2,
+    "totalGraceTokens": 2,
+    "completionPercent": 0,
+    "completedDays": []
+  }
+]
