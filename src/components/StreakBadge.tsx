@@ -66,7 +66,7 @@ export default function StreakBadge({
 
         {/* SVG Circle Ring */}
         <svg
-          className={`transform -rotate-90 relative ${isLarge ? "w-36 h-36" : "w-20 h-20"}`}
+          className={`transform -rotate-90 relative ${isLarge ? "w-28 h-28 sm:w-32 sm:h-32" : "w-18 h-18"}`}
           viewBox={`0 0 ${(radius + strokeWidth) * 2} ${(radius + strokeWidth) * 2}`}
         >
           <defs>
@@ -106,7 +106,7 @@ export default function StreakBadge({
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
           <span
             className={`leading-none animate-fire ${
-              isLarge ? "text-2xl mb-1" : "text-base"
+              isLarge ? "text-xl mb-0.5" : "text-base"
             }`}
             role="img"
             aria-label="Fire streak icon"
@@ -119,17 +119,17 @@ export default function StreakBadge({
               streak > 0
                 ? "gradient-text-orange-yellow drop-shadow-[0_2px_10px_rgba(255,107,53,0.4)]"
                 : "text-text-muted"
-            } ${isLarge ? "text-3xl" : "text-lg"}`}
+            } ${isLarge ? "text-2xl sm:text-3xl" : "text-lg"}`}
           >
             {displayCount}
           </span>
 
           <span
             className={`font-bold tracking-wider uppercase text-text-muted ${
-              isLarge ? "text-[10px] mt-0.5" : "text-[8px]"
+              isLarge ? "text-[9px] mt-0.5" : "text-[8px]"
             }`}
           >
-            {streak === 1 ? "DAY" : "DAYS"}
+            {streak === 0 ? "START" : streak === 1 ? "DAY" : "DAYS"}
           </span>
         </div>
       </div>
@@ -139,8 +139,8 @@ export default function StreakBadge({
         <div className="flex items-center gap-1.5">
           <span className="text-[11px] font-semibold text-text-secondary">Grace Tokens:</span>
           <div className="flex gap-1.5">
-            {Array.from({ length: totalGraceTokens }).map((_, i) => {
-              const isAvailable = i < graceTokensRemaining;
+            {Array.from({ length: totalGraceTokens || 2 }).map((_, i) => {
+              const isAvailable = i < (graceTokensRemaining ?? 0);
               return (
                 <div
                   key={i}
@@ -166,7 +166,7 @@ export default function StreakBadge({
           </div>
         </div>
         <span className="text-[10px] text-text-muted font-medium">
-          {graceTokensRemaining} of {totalGraceTokens} active
+          {streak === 0 ? "Your streak starts today" : `${graceTokensRemaining ?? 0} of ${totalGraceTokens || 2} active`}
         </span>
       </div>
     </div>

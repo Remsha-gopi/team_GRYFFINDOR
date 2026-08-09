@@ -6,20 +6,75 @@ import AppLayout from "@/components/AppLayout";
 import SubmissionForm from "@/components/SubmissionForm";
 import CommitPreviewCard from "@/components/CommitPreviewCard";
 import LinkedInPreviewCard from "@/components/LinkedInPreviewCard";
+import { useAuth } from "@/context/AuthContext";
 
+import { getDomainTask, getCurriculumTask } from "@/lib/helpers";
 import mockDataRaw from "@/data/mockData.json";
-import type { MockData, DayEntry, Submission, CommitPreview, LinkedinPreview } from "@/lib/types";
+import type { MockData, DayEntry, Submission, CommitPreview, LinkedinPreview, Domain } from "@/lib/types";
 
-const mockData = mockDataRaw as MockData;
+const mockData = mockDataRaw as unknown as MockData;
 
 interface DayClientProps {
   dayNumber: number;
 }
 
 export default function DayClient({ dayNumber }: DayClientProps) {
-  const { student, days, submissions } = mockData;
+  const { user } = useAuth();
+  const { days, submissions } = mockData;
 
-  const day = days.find((d: DayEntry) => d.day === dayNumber) ?? null;
+  const currentUser = user || {
+    name: "Arjun Mehta",
+    email: "arjun@bits-pilani.ac.in",
+    college: "BITS Pilani",
+    domain: "Web Development" as Domain,
+    currentDay: 12,
+    streak: 10,
+    longestStreak: 10,
+    graceTokensRemaining: 1,
+    totalGraceTokens: 2,
+    completionPercent: 18,
+    completedDays: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11],
+  };
+
+  const domain = currentUser.domain || "Web Development";
+  const curriculumTask = getCurriculumTask(domain, dayNumber);
+  const domainTask = curriculumTask
+    ? {
+        day: dayNumber,
+        domain: domain,
+        title: curriculumTask.title,
+        description: curriculumTask.brief,
+        estimatedTime: curriculumTask.timeEstimate,
+        difficulty: dayNumber <= 15 ? "Easy" : dayNumber <= 40 ? "Medium" : "Hard",
+        skills: [domain, "Coding", "Public Proof"],
+        requirements: curriculumTask.requirements,
+        expectedOutput: curriculumTask.expectedOutput,
+      }
+    : getDomainTask(domain, dayNumber);
+
+  const rawDay = days.find((d: DayEntry) => d.day === dayNumber) ?? null;
+
+  // Calculate day status based on user completion / active status
+  let calculatedStatus: "completed" | "missed" | "today" | "pending" = "pending";
+  if (currentUser.completedDays?.includes(dayNumber)) {
+    calculatedStatus = "completed";
+  } else if (dayNumber === currentUser.currentDay) {
+    calculatedStatus = "today";
+  } else if (rawDay?.status === "missed") {
+    calculatedStatus = "missed";
+  } else if (dayNumber < currentUser.currentDay) {
+    calculatedStatus = "missed";
+  }
+
+  const day = (rawDay || (dayNumber >= 1 && dayNumber <= 60))
+    ? {
+        day: dayNumber,
+        title: domainTask.title,
+        description: domainTask.description,
+        status: calculatedStatus,
+      }
+    : null;
+
   const existingSubmission =
     submissions.find((s: Submission) => s.day === dayNumber) ?? null;
 
@@ -120,21 +175,21 @@ export default function DayClient({ dayNumber }: DayClientProps) {
       <div className="p-4 sm:p-6 max-w-4xl mx-auto space-y-6 pb-24">
         
         {/* TOP DAY NAV BAR */}
-        <div className="flex items-center justify-between glass-panel p-3 px-5 bg-bg-secondary">
+        <div className="flex items-center justify-between glass-panel p-2 sm:p-3 px-3 sm:px-5 bg-bg-secondary min-h-[48px]">
           {prevDay ? (
             <Link
               href={`/day/${prevDay}`}
-              className="text-xs font-bold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5"
+              className="text-xs font-bold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5 min-h-[44px] px-2 rounded-lg hover:bg-bg-tertiary"
             >
               <span>← Day {prevDay}</span>
             </Link>
           ) : (
-            <span className="text-xs text-text-muted">Start of Challenge</span>
+            <span className="text-[11px] text-text-muted px-1">Start of Challenge</span>
           )}
 
           <Link
             href="/dashboard"
-            className="text-xs font-mono font-bold text-accent-light hover:underline uppercase tracking-wider"
+            className="text-xs font-mono font-bold text-accent-light hover:underline uppercase tracking-wider min-h-[44px] flex items-center px-2"
           >
             Dashboard
           </Link>
@@ -142,12 +197,12 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           {nextDay ? (
             <Link
               href={`/day/${nextDay}`}
-              className="text-xs font-bold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5"
+              className="text-xs font-bold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5 min-h-[44px] px-2 rounded-lg hover:bg-bg-tertiary"
             >
               <span>Day {nextDay} →</span>
             </Link>
           ) : (
-            <span className="text-xs text-text-muted">End of Challenge</span>
+            <span className="text-[11px] text-text-muted px-1">End of Challenge</span>
           )}
         </div>
 
@@ -161,11 +216,14 @@ export default function DayClient({ dayNumber }: DayClientProps) {
               <span className="text-xs font-mono font-bold text-text-muted">
                 Day {day.day} of 60
               </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-secondary-pink/20 text-secondary-pink font-mono text-[10px] font-bold">
+                {domain} Track
+              </span>
             </div>
 
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 rounded-lg bg-bg-tertiary text-text-secondary text-xs font-mono">
-                ⏱️ ~3 - 4 Hours
+                ⏱️ {domainTask.estimatedTime}
               </span>
               <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-mono font-bold">
                 +120 XP
@@ -181,8 +239,29 @@ export default function DayClient({ dayNumber }: DayClientProps) {
             {day.description}
           </p>
 
+          {/* REQUIREMENTS CHECKLIST */}
+          {domainTask.requirements && (
+            <div className="p-4 rounded-xl bg-bg-primary/70 border border-border space-y-2 mt-4">
+              <div className="text-xs font-bold text-accent-light uppercase tracking-wider">
+                Requirements Checklist &bull; {domain} Track
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-text-secondary">
+                {domainTask.requirements.map((req, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-emerald-400">✓</span>
+                    <span>{req}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-2 text-[11px] font-mono text-text-muted border-t border-border/50">
+                <span className="font-bold text-text-primary">Expected Output: </span>
+                <span>{domainTask.expectedOutput}</span>
+              </div>
+            </div>
+          )}
+
           <div className="pt-3 flex flex-wrap gap-2 border-t border-border/50">
-            {["Web Development", "Public Proof", "Daily Commit", "ABTalks"].map((tag) => (
+            {domainTask.skills.map((tag) => (
               <span key={tag} className="text-[10px] font-mono text-text-muted bg-bg-tertiary/60 px-2 py-0.5 rounded-md border border-border/40">
                 #{tag}
               </span>
@@ -195,10 +274,10 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           <section className="glass-panel p-6 border-emerald-500/40 bg-gradient-to-r from-emerald-950/40 to-bg-secondary text-center space-y-2 animate-scale-in">
             <div className="text-4xl animate-bounce">🔥</div>
             <h2 className="text-xl font-extrabold text-emerald-400">
-              Streak Extended!
+              🔥 Streak extended — Day {dayNumber} complete.
             </h2>
             <p className="text-xs text-text-secondary max-w-md mx-auto">
-              Day {day.day} proof verified. Your streak is officially active and safe!
+              GitHub + LinkedIn proof verified. Your streak is officially active and growing!
             </p>
             <p className="text-[11px] font-mono text-text-muted pt-1">
               Submitted: {new Date(submissionData.submittedAt).toLocaleString("en-IN")}
@@ -206,8 +285,8 @@ export default function DayClient({ dayNumber }: DayClientProps) {
           </section>
         )}
 
-        {/* ACTIVE TODAY — SUBMISSION FORM */}
-        {day.status === "today" && !submitted && (
+        {/* SUBMISSION FORM FOR ALL DAYS & ALL PROFILES */}
+        {!submitted && day.status !== "missed" && (
           <section className="glass-panel p-6 border-accent/40">
             <SubmissionForm dayNumber={dayNumber} onSubmit={handleSubmit} />
           </section>
@@ -229,7 +308,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
         {/* MISSED DAY — GRACE TOKEN RECOVERY CTA */}
         {day.status === "missed" && !graceUsed && (
           <section className="animate-slide-up">
-            {(student.graceTokensRemaining ?? 0) > 0 ? (
+            {(currentUser.graceTokensRemaining ?? 0) > 0 ? (
               <div className="glass-panel p-6 sm:p-8 border-warning/40 bg-gradient-to-br from-warning-subtle/30 via-bg-secondary to-bg-primary text-center space-y-4 shadow-[0_0_30px_rgba(245,158,11,0.15)]">
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-warning/20 border border-warning/40 flex items-center justify-center text-3xl animate-pulse">
                   🛡️
@@ -247,7 +326,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-tertiary border border-border text-xs text-text-muted font-mono">
                   <span>Tokens available:</span>
                   <span className="font-bold text-warning">
-                    {student.graceTokensRemaining} of {student.totalGraceTokens ?? 2}
+                    {currentUser.graceTokensRemaining} of {currentUser.totalGraceTokens ?? 2}
                   </span>
                 </div>
 
@@ -255,7 +334,7 @@ export default function DayClient({ dayNumber }: DayClientProps) {
                   <button
                     id="use-grace-token"
                     onClick={handleUseGraceToken}
-                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black font-extrabold text-xs uppercase tracking-wider hover:brightness-110 active:scale-98 transition-all shadow-[0_4px_20px_rgba(245,158,11,0.4)] cursor-pointer"
+                    className="w-full sm:w-auto px-6 min-h-[48px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black font-extrabold text-xs uppercase tracking-wider hover:brightness-110 active:scale-98 transition-all shadow-[0_4px_20px_rgba(245,158,11,0.4)] cursor-pointer"
                   >
                     Use Grace Token — Save Streak 🛡️
                   </button>

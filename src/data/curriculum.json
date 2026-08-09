@@ -1,0 +1,2322 @@
+{
+  "python": [
+    {
+      "day": 1,
+      "domain": "Python",
+      "title": "Python Environment Setup & Hello World",
+      "timeEstimate": "~30 min",
+      "brief": "Set up your Python 3 environment, configure VS Code or PyCharm, and write your first script to practice variables, basic input/output, and standard execution.",
+      "requirements": [
+        "Install Python 3.11+ and verify PATH configuration",
+        "Create main.py and print formatted student welcome text",
+        "Take user input for student name and college name"
+      ],
+      "expectedOutput": "Console script that prints formatted student intro card and saves basic profile details to a string variable."
+    },
+    {
+      "day": 2,
+      "domain": "Python",
+      "title": "Variables, Data Types & Formatting",
+      "timeEstimate": "~45 min",
+      "brief": "Explore Python's dynamic typing system with integers, floats, booleans, and strings. Master string interpolation using f-strings and type conversion techniques.",
+      "requirements": [
+        "Create variables for student GPA, completed credits, and attendance status",
+        "Format student report card output using f-strings and precision specifiers",
+        "Handle user input string casting to float/int safely"
+      ],
+      "expectedOutput": "Interactive GPA calculator script with formatted string outputs."
+    },
+    {
+      "day": 3,
+      "domain": "Python",
+      "title": "Control Flow: Conditionals & Logic",
+      "timeEstimate": "~45 min",
+      "brief": "Implement conditional branching using if, elif, and else blocks alongside logical operators (and, or, not) to build decision-making CLI tools.",
+      "requirements": [
+        "Write a grade converter script (marks 0-100 to letter grades A-F)",
+        "Check eligibility for campus placements based on cutoff criteria",
+        "Add input validation for negative numbers and invalid ranges"
+      ],
+      "expectedOutput": "Placement Eligibility Evaluator CLI script."
+    },
+    {
+      "day": 4,
+      "domain": "Python",
+      "title": "Loops & Iteration Mechanics",
+      "timeEstimate": "~45 min",
+      "brief": "Master for loops, while loops, range() generation, and break/continue statements to process repeating sequences and handle user loops.",
+      "requirements": [
+        "Iterate over range of numbers to generate multiplication tables",
+        "Implement a menu-driven while loop that runs until user exits",
+        "Compute sum and average of user-inputted numbers dynamically"
+      ],
+      "expectedOutput": "Interactive CLI Math & Number Analyzer program."
+    },
+    {
+      "day": 5,
+      "domain": "Python",
+      "title": "Lists & Tuples Essentials",
+      "timeEstimate": "~45 min",
+      "brief": "Work with sequential collections in Python. Practice list slicing, methods (append, pop, sort), and immutable tuple unpacking.",
+      "requirements": [
+        "Create a student attendance roster list",
+        "Perform list operations: append new names, remove absent students, sort alphabetically",
+        "Store immutable college coordinates using tuples"
+      ],
+      "expectedOutput": "Student Roster Manager script showcasing list mutations and tuple storage."
+    },
+    {
+      "day": 6,
+      "domain": "Python",
+      "title": "Dictionaries & Sets Operations",
+      "timeEstimate": "~45 min",
+      "brief": "Explore key-value mapping with dictionaries and unique unordered collections with sets. Practice key lookups, nested dictionaries, and set operations.",
+      "requirements": [
+        "Build a student marksheets dictionary mapping names to course grades",
+        "Find unique enrolled subjects across multiple student tracks using sets",
+        "Perform set union and intersection operations to find common courses"
+      ],
+      "expectedOutput": "College Subject Enrollment Analyzer CLI using dictionaries and sets."
+    },
+    {
+      "day": 7,
+      "domain": "Python",
+      "title": "Functions & Scope Management",
+      "timeEstimate": "~45 min",
+      "brief": "Organize code into reusable modular functions. Understand parameter passing, positional/keyword arguments, return values, and global vs local scope.",
+      "requirements": [
+        "Define utility functions for calculating discounts and taxes",
+        "Use keyword arguments with default parameter values",
+        "Write helper function to validate email strings"
+      ],
+      "expectedOutput": "Utility function module tested with sample inputs."
+    },
+    {
+      "day": 8,
+      "domain": "Python",
+      "title": "File I/O: Reading & Writing Text Files",
+      "timeEstimate": "~45 min",
+      "brief": "Learn to persist data to disk using Python context managers (with statement). Read, write, and append text files safely.",
+      "requirements": [
+        "Create a script to generate and write student logs to student_log.txt",
+        "Read file content line-by-line using readlines() and iterate over records",
+        "Handle FileNotFoundError gracefully"
+      ],
+      "expectedOutput": "Persistent Student Log Manager writing and reading local file records."
+    },
+    {
+      "day": 9,
+      "domain": "Python",
+      "title": "Working with CSV Data",
+      "timeEstimate": "~45 min",
+      "brief": "Use Python's built-in csv module to parse, filter, and modify structured spreadsheet files containing student records.",
+      "requirements": [
+        "Read student scores from a sample CSV file using csv.DictReader",
+        "Filter students with score > 80 and export to high_achievers.csv",
+        "Calculate aggregate mean score using python standard math"
+      ],
+      "expectedOutput": "CSV Data Processor utility generating summary reports."
+    },
+    {
+      "day": 10,
+      "domain": "Python",
+      "title": "Exception Handling & Defensive Coding",
+      "timeEstimate": "~45 min",
+      "brief": "Make Python programs resilient by catching runtime exceptions with try, except, else, and finally blocks.",
+      "requirements": [
+        "Catch ValueError and ZeroDivisionError during numerical input parsing",
+        "Implement a custom exception class InvalidGradeError",
+        "Ensure file resources are cleanly closed in finally block"
+      ],
+      "expectedOutput": "Robust CLI Calculator that never crashes on bad user inputs."
+    },
+    {
+      "day": 11,
+      "domain": "Python",
+      "title": "Modules & Standard Library Deep Dive",
+      "timeEstimate": "~45 min",
+      "brief": "Utilize standard Python libraries including os, sys, datetime, random, and math to create functional system utilities.",
+      "requirements": [
+        "Use os module to scan directory contents and file sizes",
+        "Use datetime to calculate days remaining until semester exams",
+        "Generate random student quiz questions using random module"
+      ],
+      "expectedOutput": "System Utilities & Exam Countdown CLI tool."
+    },
+    {
+      "day": 12,
+      "domain": "Python",
+      "title": "Build a CLI Expense Tracker",
+      "timeEstimate": "~60 min",
+      "brief": "Combine functions, dictionary structures, file persistence, and exception handling into a complete CLI Expense Tracker project.",
+      "requirements": [
+        "Add, view, and delete daily expense entries (amount, category, date)",
+        "Persist all expenses to a local JSON file (expenses.json)",
+        "Generate summary breakdown by category with total spending"
+      ],
+      "expectedOutput": "Full-featured CLI Expense Tracker application with JSON persistence."
+    },
+    {
+      "day": 13,
+      "domain": "Python",
+      "title": "Object-Oriented Programming: Classes & Objects",
+      "timeEstimate": "~45 min",
+      "brief": "Transition from procedural to object-oriented programming. Model real-world entities using classes, __init__ constructor, instance attributes, and methods.",
+      "requirements": [
+        "Create a Student class with attributes (name, roll_no, marks)",
+        "Add instance methods to compute GPA and print student profile",
+        "Instantiate multiple student objects and store in a list"
+      ],
+      "expectedOutput": "Object-oriented Student Management domain model script."
+    },
+    {
+      "day": 14,
+      "domain": "Python",
+      "title": "OOP Concepts: Inheritance & Polymorphism",
+      "timeEstimate": "~45 min",
+      "brief": "Master object hierarchy inheritance, method overriding, super() invocation, and polymorphic behavior in class designs.",
+      "requirements": [
+        "Create a base User class and derived Student and Teacher subclasses",
+        "Override display_info() method in each subclass",
+        "Demonstrate polymorphism by iterating through a list of User objects"
+      ],
+      "expectedOutput": "Campus User Hierarchy OOP system."
+    },
+    {
+      "day": 15,
+      "domain": "Python",
+      "title": "Unit Testing with PyTest / unittest",
+      "timeEstimate": "~45 min",
+      "brief": "Write automated unit tests for python functions using the built-in unittest module or pytest framework.",
+      "requirements": [
+        "Write test functions for arithmetic and string helper functions",
+        "Use assertions: assertEqual, assertTrue, assertRaises",
+        "Run test suite from CLI and verify 100% test passing"
+      ],
+      "expectedOutput": "Automated test suite with passing assertion results."
+    },
+    {
+      "day": 16, "domain": "Python", "title": "List & Dict Comprehensions", "timeEstimate": "~45 min",
+      "brief": "Write clean, idiomatic Python code using list, set, and dictionary comprehensions with conditional filtering.",
+      "requirements": ["Transform list of temperatures C to F", "Filter odd numbers with comprehension", "Create word frequency dict from text"],
+      "expectedOutput": "Python script showcasing concise comprehension expressions."
+    },
+    {
+      "day": 17, "domain": "Python", "title": "Working with JSON Files", "timeEstimate": "~45 min",
+      "brief": "Parse and serialize complex nested data using Python's built-in json module.",
+      "requirements": ["Load configuration settings from config.json", "Modify nested keys in Python dictionary", "Save updated data with indentation"],
+      "expectedOutput": "JSON Data Configuration Manager tool."
+    },
+    {
+      "day": 18, "domain": "Python", "title": "Decorators & Wrapper Functions", "timeEstimate": "~45 min",
+      "brief": "Understand higher-order functions and write custom decorators for logging and timing function executions.",
+      "requirements": ["Write a @timer_decorator to measure execution time", "Write a @log_decorator to output argument logs", "Apply decorators to data processing functions"],
+      "expectedOutput": "Function Execution Logger using decorators."
+    },
+    {
+      "day": 19, "domain": "Python", "title": "Generators & Iterators", "timeEstimate": "~45 min",
+      "brief": "Manage memory efficiently using yield statements and custom generator expressions for large data streams.",
+      "requirements": ["Create a Fibonacci sequence generator", "Implement a line-by-line log file generator reader", "Compare memory usage vs standard lists"],
+      "expectedOutput": "Memory-efficient data stream generator script."
+    },
+    {
+      "day": 20, "domain": "Python", "title": "Regular Expressions (re module)", "timeEstimate": "~45 min",
+      "brief": "Search, match, and extract pattern data from text strings using Python's regex module.",
+      "requirements": ["Validate phone numbers and email addresses", "Extract URLs from unstructured text block", "Sanitize user string inputs"],
+      "expectedOutput": "Text Pattern Extractor & Validator script."
+    },
+    {
+      "day": 21, "domain": "Python", "title": "Virtual Environments & Pip", "timeEstimate": "~45 min",
+      "brief": "Isolate Python dependencies using venv and manage packages with pip requirements files.",
+      "requirements": ["Create virtual environment using venv", "Install third-party requests library", "Freeze dependencies into requirements.txt"],
+      "expectedOutput": "Configured Python virtual environment with requirements file."
+    },
+    {
+      "day": 22, "domain": "Python", "title": "HTTP Requests with requests Library", "timeEstimate": "~45 min",
+      "brief": "Fetch web content and REST API data using Python's popular requests package.",
+      "requirements": ["Perform GET request to a public weather API", "Parse JSON response body", "Handle HTTP status codes and timeouts"],
+      "expectedOutput": "Weather Info CLI app powered by public API requests."
+    },
+    {
+      "day": 23, "domain": "Python", "title": "Building a CLI Argument Parser (argparse)", "timeEstimate": "~45 min",
+      "brief": "Create professional CLI tools with subcommands, flags, and help menus using standard argparse.",
+      "requirements": ["Define positional arguments and optional flags", "Implement --help documentation for your CLI tool", "Parse command line arguments in main()"],
+      "expectedOutput": "Production-ready CLI File Utility tool."
+    },
+    {
+      "day": 24, "domain": "Python", "title": "Automating File Organization", "timeEstimate": "~45 min",
+      "brief": "Build a desktop utility script that automatically categorizes files into folders by file extension.",
+      "requirements": ["Scan downloads folder for unsorted files", "Create target folders (Images, PDFs, Docs)", "Move files to respective directories"],
+      "expectedOutput": "Automated Desktop File Organizer script."
+    },
+    {
+      "day": 25, "domain": "Python", "title": "Web Scraping with BeautifulSoup", "timeEstimate": "~45 min",
+      "brief": "Extract HTML element content and attributes from web pages using BeautifulSoup4.",
+      "requirements": ["Scrape headline titles from a news portal", "Parse HTML tags and class attributes", "Export scraped data to CSV file"],
+      "expectedOutput": "Web News Headline Scraper script."
+    },
+    {
+      "day": 26, "domain": "Python", "title": "Working with SQLite Databases", "timeEstimate": "~45 min",
+      "brief": "Store relational data locally using Python's built-in sqlite3 database engine.",
+      "requirements": ["Create sqlite database file and students table", "Execute INSERT, SELECT, UPDATE SQL statements", "Use parameterized queries to prevent SQL injection"],
+      "expectedOutput": "SQLite Student Database Manager script."
+    },
+    {
+      "day": 27, "domain": "Python", "title": "Multithreading Basics", "timeEstimate": "~45 min",
+      "brief": "Execute parallel I/O-bound tasks using Python's threading module.",
+      "requirements": ["Create worker threads for parallel file downloads", "Demonstrate concurrent execution timing", "Handle thread synchronization"],
+      "expectedOutput": "Concurrent File Downloader simulation script."
+    },
+    {
+      "day": 28, "domain": "Python", "title": "AsyncIO & Asynchronous Programming", "timeEstimate": "~45 min",
+      "brief": "Write non-blocking asynchronous code using async and await constructs in Python.",
+      "requirements": ["Define async functions and event loop execution", "Fetch multiple API endpoints concurrently with asyncio.gather", "Measure speed improvement over sequential execution"],
+      "expectedOutput": "Async API Data Aggregator script."
+    },
+    {
+      "day": 29, "domain": "Python", "title": "Building a Markdown to HTML Converter", "timeEstimate": "~45 min",
+      "brief": "Parse simple markdown text syntax and convert it into styled HTML output files.",
+      "requirements": ["Parse headers (#), bold text (**), and lists", "Generate clean HTML markup", "Save output to index.html file"],
+      "expectedOutput": "CLI Markdown to HTML converter tool."
+    },
+    {
+      "day": 30, "domain": "Python", "title": "Milestone: Personal CLI Portfolio Showcase", "timeEstimate": "~60 min",
+      "brief": "Refactor all CLI tools built in Days 1-29 into a unified interactive terminal suite with docs.",
+      "requirements": ["Build interactive main terminal menu", "Package utility modules cleanly", "Publish clear README with setup instructions"],
+      "expectedOutput": "Complete Python Terminal Suite showcase project."
+    },
+    {
+      "day": 31, "domain": "Python", "title": "Working with PDF Files (PyPDF2)", "timeEstimate": "~45 min",
+      "brief": "Extract text, merge pages, and manipulate PDF document files using Python.",
+      "requirements": ["Extract text content from multi-page PDF", "Merge two PDF files into a single document", "Add watermark text to pages"],
+      "expectedOutput": "PDF Utility Manipulator tool."
+    },
+    {
+      "day": 32, "domain": "Python", "title": "Working with Excel Spreadsheets (openpyxl)", "timeEstimate": "~45 min",
+      "brief": "Read, write, and format Excel workbook spreadsheets programmatically.",
+      "requirements": ["Load .xlsx spreadsheet with openpyxl", "Calculate summary column statistics", "Format table headers and cell styling"],
+      "expectedOutput": "Automated Excel Report Generator script."
+    },
+    {
+      "day": 33, "domain": "Python", "title": "Image Processing with Pillow (PIL)", "timeEstimate": "~45 min",
+      "brief": "Batch resize, crop, convert, and apply filters to images using Python Pillow library.",
+      "requirements": ["Load image files and print dimensions", "Batch resize images to thumbnail size", "Convert PNG files to JPEG format"],
+      "expectedOutput": "Batch Image Resizer CLI script."
+    },
+    {
+      "day": 34, "domain": "Python", "title": "Sending Automated Emails (smtplib)", "timeEstimate": "~45 min",
+      "brief": "Construct and dispatch plain text and HTML emails using Python's smtplib and email modules.",
+      "requirements": ["Format MIME email message with subject and body", "Configure SMTP client connection", "Send notification email mock"],
+      "expectedOutput": "Automated Email Notifier utility script."
+    },
+    {
+      "day": 35, "domain": "Python", "title": "Building a Password Generator & Vault", "timeEstimate": "~45 min",
+      "brief": "Generate cryptographically secure random passwords and build an encrypted vault CLI.",
+      "requirements": ["Use secrets module for secure random strings", "Implement configurable complexity rules", "Save credentials securely"],
+      "expectedOutput": "Secure Password Generator & Vault CLI."
+    },
+    {
+      "day": 36, "domain": "Python", "title": "Introduction to Flask Web Framework", "timeEstimate": "~45 min",
+      "brief": "Set up a lightweight Flask application with basic routing and response views.",
+      "requirements": ["Install Flask and configure app instance", "Define routes for home, about, and api endpoints", "Return JSON responses and HTML strings"],
+      "expectedOutput": "Flask Hello World web application server."
+    },
+    {
+      "day": 37, "domain": "Python", "title": "Flask Jinja Templates & Layouts", "timeEstimate": "~45 min",
+      "brief": "Render dynamic HTML pages using Jinja template inheritance and variable rendering.",
+      "requirements": ["Create base template with navigation header", "Pass dynamic Python lists to Jinja template", "Use loops and conditionals inside template"],
+      "expectedOutput": "Flask Web App rendering dynamic templates."
+    },
+    {
+      "day": 38, "domain": "Python", "title": "Flask Forms & User Input Handling", "timeEstimate": "~45 min",
+      "brief": "Handle HTTP POST requests, query strings, and form submission data in Flask.",
+      "requirements": ["Create HTML contact/feedback form", "Process request.form POST data in Flask route", "Display submission confirmation message"],
+      "expectedOutput": "Flask Web App with form handling capabilities."
+    },
+    {
+      "day": 39, "domain": "Python", "title": "Flask RESTful API Endpoints", "timeEstimate": "~45 min",
+      "brief": "Build a REST API backend with JSON endpoints supporting GET, POST, PUT, DELETE.",
+      "requirements": ["Create REST endpoints for a books collection", "Return HTTP status codes (200, 201, 404)", "Validate incoming JSON payload"],
+      "expectedOutput": "Flask Books Collection REST API."
+    },
+    {
+      "day": 40, "domain": "Python", "title": "Flask Database Integration with SQLAlchemy", "timeEstimate": "~45 min",
+      "brief": "Connect Flask to SQLite database using Flask-SQLAlchemy Object Relational Mapper (ORM).",
+      "requirements": ["Define SQLAlchemy User database model", "Perform CRUD operations using ORM queries", "Run database migrations"],
+      "expectedOutput": "Flask App integrated with SQLAlchemy ORM."
+    },
+    {
+      "day": 41, "domain": "Python", "title": "Building a Web Scraper Dashboard", "timeEstimate": "~45 min",
+      "brief": "Combine BeautifulSoup web scraping with a Flask web UI to display live scraped updates.",
+      "requirements": ["Scrape tech news headlines", "Store scraped items in SQLite", "Display live table on Flask web dashboard"],
+      "expectedOutput": "Live Tech News Scraper Web Dashboard."
+    },
+    {
+      "day": 42, "domain": "Python", "title": "Python Data Analysis: Intro to Pandas", "timeEstimate": "~45 min",
+      "brief": "Load datasets into Pandas DataFrames and perform basic exploration and filtering.",
+      "requirements": ["Read CSV dataset into Pandas DataFrame", "Filter rows by specific criteria", "Compute column summary metrics"],
+      "expectedOutput": "Pandas Data Analysis exploratory script."
+    },
+    {
+      "day": 43, "domain": "Python", "title": "Data Aggregation & GroupBy in Pandas", "timeEstimate": "~45 min",
+      "brief": "Group data by categories, aggregate metrics, and compute statistical summary tables.",
+      "requirements": ["Use groupby() to aggregate sales by region", "Calculate mean, sum, and count statistics", "Export aggregated results to CSV"],
+      "expectedOutput": "Pandas Data Grouping & Aggregation script."
+    },
+    {
+      "day": 44, "domain": "Python", "title": "Data Visualization with Matplotlib", "timeEstimate": "~45 min",
+      "brief": "Create bar charts, line plots, and histograms using Matplotlib plotting library.",
+      "requirements": ["Plot monthly expenditure line graph", "Add titles, axis labels, and grid styling", "Save generated chart as PNG image"],
+      "expectedOutput": "Matplotlib Data Chart visualization script."
+    },
+    {
+      "day": 45, "domain": "Python", "title": "Building a Desktop GUI with Tkinter / CustomTkinter", "timeEstimate": "~45 min",
+      "brief": "Create graphical desktop window applications using Python's Tkinter framework.",
+      "requirements": ["Design desktop window with labels, entries, and buttons", "Bind button click events to Python functions", "Create desktop calculator UI"],
+      "expectedOutput": "Tkinter Desktop Calculator Application."
+    },
+    {
+      "day": 46, "domain": "Python", "title": "System Process Monitoring (psutil)", "timeEstimate": "~45 min",
+      "brief": "Monitor CPU usage, RAM consumption, and active disk processes using psutil library.",
+      "requirements": ["Fetch system CPU and RAM usage percentages", "Log high resource utilization alerts", "Export system diagnostics to log file"],
+      "expectedOutput": "CLI System Resource Monitor Tool."
+    },
+    {
+      "day": 47, "domain": "Python", "title": "Creating a Python Package", "timeEstimate": "~45 min",
+      "brief": "Structure Python code into a redistributable package with pyproject.toml / setup.py.",
+      "requirements": ["Organize code into package folder module structure", "Define package metadata and entry points", "Build wheel distribution package"],
+      "expectedOutput": "Distributable Python Package artifact."
+    },
+    {
+      "day": 48, "domain": "Python", "title": "Logging Best Practices (logging module)", "timeEstimate": "~45 min",
+      "brief": "Replace print statements with structured level-based logging (DEBUG, INFO, ERROR).",
+      "requirements": ["Configure stream and file log handlers", "Format log messages with timestamp and log levels", "Log exceptions with full tracebacks"],
+      "expectedOutput": "Python Script with structured application logging."
+    },
+    {
+      "day": 49, "domain": "Python", "title": "Type Hinting & Static Code Analysis (mypy)", "timeEstimate": "~45 min",
+      "brief": "Enforce type safety using Python type annotations and analyze code with mypy.",
+      "requirements": ["Add type hints to function signatures and variables", "Run mypy static type checker from terminal", "Resolve all type warnings"],
+      "expectedOutput": "Strict Type-Annotated Python Codebase verified by mypy."
+    },
+    {
+      "day": 50, "domain": "Python", "title": "Working with Redis in Python", "timeEstimate": "~45 min",
+      "brief": "Connect Python to Redis key-value store for fast in-memory caching operations.",
+      "requirements": ["Store string keys and set expiration TTLs", "Cache expensive query results in Redis", "Retrieve cached data efficiently"],
+      "expectedOutput": "Python Redis Cache Integration script."
+    },
+    {
+      "day": 51, "domain": "Python", "title": "FastAPI Essentials: Modern Async APIs", "timeEstimate": "~45 min",
+      "brief": "Build high-performance REST APIs with automatic OpenAPI docs using FastAPI and Pydantic.",
+      "requirements": ["Define Pydantic data schemas", "Create async route handlers", "Test endpoints via automatic Swagger UI"],
+      "expectedOutput": "FastAPI Web Microservice with Swagger documentation."
+    },
+    {
+      "day": 52, "domain": "Python", "title": "WebSockets in Python (websockets / FastAPI)", "timeEstimate": "~45 min",
+      "brief": "Implement bidirectional real-time communication using WebSockets in Python.",
+      "requirements": ["Create WebSocket server endpoint", "Broadcast live messages to connected clients", "Handle client disconnect events"],
+      "expectedOutput": "Real-time Python WebSocket Broadcast service."
+    },
+    {
+      "day": 53, "domain": "Python", "title": "Automating Web Browsing with Selenium", "timeEstimate": "~45 min",
+      "brief": "Automate browser interactions, form fills, and dynamic JavaScript page scraping.",
+      "requirements": ["Launch headless Chrome browser session", "Fill input form fields automatically", "Extract dynamic rendered text elements"],
+      "expectedOutput": "Selenium Web Browser Automation script."
+    },
+    {
+      "day": 54, "domain": "Python", "title": "Building a Slack/Telegram Bot", "timeEstimate": "~45 min",
+      "brief": "Create an automated chat notification bot using python-telegram-bot or Slack SDK.",
+      "requirements": ["Register bot token with API provider", "Respond to slash commands (/status, /help)", "Send automated scheduled alert messages"],
+      "expectedOutput": "Interactive Automated Telegram/Slack Bot."
+    },
+    {
+      "day": 55, "domain": "Python", "title": "CLI Dashboard with Rich Library", "timeEstimate": "~45 min",
+      "brief": "Design beautiful terminal UIs with colorful tables, progress bars, and markdown using Rich.",
+      "requirements": ["Render styled tables and progress bars", "Display formatted code panels", "Create live terminal dashboard display"],
+      "expectedOutput": "Rich Terminal UI System Dashboard."
+    },
+    {
+      "day": 56, "domain": "Python", "title": "Task Queue Automation with Celery", "timeEstimate": "~45 min",
+      "brief": "Dispatch background asynchronous tasks using Celery task queue worker system.",
+      "requirements": ["Define Celery background task worker", "Dispatch long-running job from main script", "Monitor task completion status"],
+      "expectedOutput": "Celery Asynchronous Background Task Queue setup."
+    },
+    {
+      "day": 57, "domain": "Python", "title": "Dockerizing a Python Application", "timeEstimate": "~45 min",
+      "brief": "Package a Python application into a lightweight, isolated Docker container container image.",
+      "requirements": ["Write Dockerfile for Python Flask/FastAPI app", "Configure virtual dependencies container build", "Run and test Docker container locally"],
+      "expectedOutput": "Dockerized Python Web Application."
+    },
+    {
+      "day": 58, "domain": "Python", "title": "Code Profiling & Performance Tuning", "timeEstimate": "~45 min",
+      "brief": "Identify code bottlenecks using cProfile and line_profiler, then optimize execution time.",
+      "requirements": ["Profile script execution using cProfile", "Analyze function memory overhead", "Refactor slow loops for 3x performance speedup"],
+      "expectedOutput": "Performance Profiling & Optimization report script."
+    },
+    {
+      "day": 59, "domain": "Python", "title": "Capstone Project: Modular Automation Suite", "timeEstimate": "~60 min",
+      "brief": "Combine web scraping, API endpoints, SQLite storage, and email notifications into a unified automated system.",
+      "requirements": ["Scrape daily data automatically", "Store records in SQLite database", "Send daily summary email report"],
+      "expectedOutput": "End-to-end Python Automated Data Pipelines Suite."
+    },
+    {
+      "day": 60, "domain": "Python", "title": "Final Deployment & GitHub/LinkedIn Showcase", "timeEstimate": "~60 min",
+      "brief": "Deploy your Python Flask/FastAPI app or automation suite, finalize documentation, and present your 60-day Python journey.",
+      "requirements": ["Deploy app to Render/Railway or cloud host", "Write complete developer documentation in README.md", "Publish 60-day graduation post on LinkedIn"],
+      "expectedOutput": "Deployed Python Capstone Application and verified 60-day Public Portfolio."
+    }
+  ],
+  "aiml": [
+    {
+      "day": 1,
+      "domain": "AI/ML",
+      "title": "Python for Data Science Environment Setup",
+      "timeEstimate": "~30 min",
+      "brief": "Configure Jupyter Notebook or Google Colab, install essential data science libraries (NumPy, Pandas, Matplotlib), and verify environment configuration.",
+      "requirements": [
+        "Install Jupyter Notebook or set up Google Colab workspace",
+        "Import numpy, pandas, matplotlib, and verify library versions",
+        "Write first notebook cell generating random numbers and basic statistics"
+      ],
+      "expectedOutput": "Configured Jupyter Notebook displaying library verification output."
+    },
+    {
+      "day": 2,
+      "domain": "AI/ML",
+      "title": "NumPy Arrays & Vectorized Operations",
+      "timeEstimate": "~45 min",
+      "brief": "Master n-dimensional array creation, indexing, reshaping, and element-wise arithmetic operations in NumPy.",
+      "requirements": [
+        "Create 1D, 2D, and 3D NumPy arrays using np.array, np.zeros, np.arange",
+        "Perform element-wise math operations and matrix dot product (np.dot)",
+        "Demonstrate vectorization performance vs standard Python loops"
+      ],
+      "expectedOutput": "NumPy Array Mechanics notebook showcasing matrix math operations."
+    },
+    {
+      "day": 3,
+      "domain": "AI/ML",
+      "title": "NumPy Slicing, Broadcasting & Boolean Indexing",
+      "timeEstimate": "~45 min",
+      "brief": "Explore array broadcasting rules, multi-dimensional slicing, and boolean mask filtering techniques.",
+      "requirements": [
+        "Slice sub-matrices from 2D NumPy arrays",
+        "Filter array values using boolean conditions (array > threshold)",
+        "Apply broadcasting to normalize matrix rows by column means"
+      ],
+      "expectedOutput": "Array Manipulation Notebook demonstrating boolean masking and broadcasting."
+    },
+    {
+      "day": 4,
+      "domain": "AI/ML",
+      "title": "Pandas DataFrames & Series Fundamentals",
+      "timeEstimate": "~45 min",
+      "brief": "Learn the core data structures of Pandas: Series and DataFrames. Load sample tabular datasets and explore structural properties.",
+      "requirements": [
+        "Create DataFrames from Python dictionaries and list arrays",
+        "Inspect DataFrame shape, columns, dtypes, head(), tail(), and info()",
+        "Select columns and filter rows using .loc[] and .iloc[] indexing"
+      ],
+      "expectedOutput": "Pandas Data Exploration notebook detailing dataset structural attributes."
+    },
+    {
+      "day": 5,
+      "domain": "AI/ML",
+      "title": "Data Loading, Cleaning & Missing Values",
+      "timeEstimate": "~45 min",
+      "brief": "Load CSV data, detect missing values (NaN), and apply imputation techniques (mean, median, forward fill) or row dropping.",
+      "requirements": [
+        "Load real-world sample CSV dataset using pandas.read_csv()",
+        "Detect missing value counts across all columns with isnull().sum()",
+        "Fill numeric NaNs with median values and drop corrupt records"
+      ],
+      "expectedOutput": "Cleaned Dataset DataFrame ready for machine learning model ingestion."
+    },
+    {
+      "day": 6,
+      "domain": "AI/ML",
+      "title": "Data Transformation & Feature Encoding",
+      "timeEstimate": "~45 min",
+      "brief": "Convert categorical string variables into machine-readable numeric formats using One-Hot Encoding and Label Encoding.",
+      "requirements": [
+        "Identify nominal and ordinal categorical features in a dataset",
+        "Apply pd.get_dummies() for one-hot encoding categorical variables",
+        "Use sklearn LabelEncoder for ordinal features"
+      ],
+      "expectedOutput": "Fully numeric preprocessed DataFrame with encoded categorical features."
+    },
+    {
+      "day": 7,
+      "domain": "AI/ML",
+      "title": "Exploratory Data Analysis (EDA) with Matplotlib",
+      "timeEstimate": "~45 min",
+      "brief": "Visualize feature distributions, scatter relationships, and categorical frequencies using Matplotlib plotting commands.",
+      "requirements": [
+        "Plot histograms to inspect continuous feature distributions",
+        "Create scatter plots to analyze feature correlation trends",
+        "Format plots with title, labels, legends, and gridlines"
+      ],
+      "expectedOutput": "EDA Visualization notebook with continuous and categorical plots."
+    },
+    {
+      "day": 8,
+      "domain": "AI/ML",
+      "title": "Advanced Data Visualization with Seaborn",
+      "timeEstimate": "~45 min",
+      "brief": "Utilize Seaborn to generate correlation heatmaps, boxplots, pairplots, and violin plots for statistical data insight.",
+      "requirements": [
+        "Generate correlation matrix heatmap using sns.heatmap()",
+        "Create boxplots to identify statistical outliers in dataset",
+        "Use sns.pairplot() to observe pairwise feature relationships"
+      ],
+      "expectedOutput": "Seaborn Statistical EDA notebook highlighting dataset correlations."
+    },
+    {
+      "day": 9,
+      "domain": "AI/ML",
+      "title": "Feature Scaling & Normalization",
+      "timeEstimate": "~45 min",
+      "brief": "Standardize numeric features using StandardScaler (z-score) and MinMaxScaler (0-1) to prepare features for distance-based ML models.",
+      "requirements": [
+        "Explain importance of feature scaling for gradient descent and KNN",
+        "Apply sklearn.preprocessing.StandardScaler to numerical columns",
+        "Compare feature summary statistics before and after scaling"
+      ],
+      "expectedOutput": "Feature Scaling notebook demonstrating normalized numerical distributions."
+    },
+    {
+      "day": 10,
+      "domain": "AI/ML",
+      "title": "Introduction to Scikit-Learn Pipeline",
+      "timeEstimate": "~45 min",
+      "brief": "Combine data preprocessing, scaling, and feature transformation into clean, reproducible Scikit-Learn Pipeline objects.",
+      "requirements": [
+        "Define ColumnTransformer for separate numeric and categorical processing",
+        "Construct sklearn Pipeline combining preprocessing steps",
+        "Fit pipeline on raw data and transform test split"
+      ],
+      "expectedOutput": "Reproducible Scikit-Learn Data Preprocessing Pipeline."
+    },
+    {
+      "day": 11, "domain": "AI/ML", "title": "Linear Regression Fundamentals", "timeEstimate": "~45 min",
+      "brief": "Understand simple linear regression theory, cost functions (MSE), gradient descent concepts, and fit your first regression model.",
+      "requirements": [
+        "Split dataset into train/test sets using train_test_split",
+        "Train sklearn LinearRegression model on training data",
+        "Evaluate predictions using Mean Squared Error (MSE) and R-squared"
+      ],
+      "expectedOutput": "Trained Linear Regression Model notebook with regression trend line plot."
+    },
+    {
+      "day": 12, "domain": "AI/ML", "title": "Build a Sentiment Analysis Classifier", "timeEstimate": "~60 min",
+      "brief": "Build an end-to-end NLP sentiment classification pipeline that categorizes text reviews as positive or negative.",
+      "requirements": [
+        "Preprocess raw text reviews (lowercasing, stopword removal, stemming)",
+        "Convert text to numeric TF-IDF vectors using TfidfVectorizer",
+        "Train Logistic Regression classifier and report accuracy score (>85%)"
+      ],
+      "expectedOutput": "Working Sentiment Analysis Classification Model predicting review sentiment."
+    },
+    {
+      "day": 13, "domain": "AI/ML", "title": "Logistic Regression for Binary Classification", "timeEstimate": "~45 min",
+      "brief": "Explore binary classification concepts, sigmoid activation, decision thresholds, and evaluation metrics (Precision, Recall, F1).",
+      "requirements": [
+        "Train Logistic Regression model on binary target dataset",
+        "Generate Confusion Matrix and sklearn classification_report",
+        "Plot ROC Curve and compute Area Under Curve (AUC-ROC)"
+      ],
+      "expectedOutput": "Binary Classifier Notebook detailing Precision-Recall and ROC metrics."
+    },
+    {
+      "day": 14, "domain": "AI/ML", "title": "Decision Trees Classifier & Hyperparameters", "timeEstimate": "~45 min",
+      "brief": "Understand decision trees, information gain, Gini impurity, and control tree depth to prevent overfitting.",
+      "requirements": [
+        "Train sklearn DecisionTreeClassifier on tabular data",
+        "Visualize decision tree structure using plot_tree",
+        "Experiment with max_depth and min_samples_split hyperparameters"
+      ],
+      "expectedOutput": "Visualized Decision Tree Model notebook demonstrating max depth control."
+    },
+    {
+      "day": 15, "domain": "AI/ML", "title": "Random Forest Ensembles", "timeEstimate": "~45 min",
+      "brief": "Leverage bagging ensemble learning with Random Forests to improve prediction accuracy and feature importance insights.",
+      "requirements": [
+        "Train RandomForestClassifier ensemble model",
+        "Extract feature importance scores using feature_importances_",
+        "Plot bar chart comparing predictive power of dataset features"
+      ],
+      "expectedOutput": "Random Forest Ensemble Classifier notebook with feature importance rankings."
+    },
+    {
+      "day": 16, "domain": "AI/ML", "title": "Support Vector Machines (SVM)", "timeEstimate": "~45 min",
+      "brief": "Understand hyperplanes, support vectors, and kernel tricks (RBF, linear, polynomial) for classification.",
+      "requirements": ["Train SVM model with linear and RBF kernels", "Compare decision boundary visualizations", "Evaluate accuracy on non-linear datasets"],
+      "expectedOutput": "SVM Classifier notebook comparing kernel boundary performances."
+    },
+    {
+      "day": 17, "domain": "AI/ML", "title": "K-Nearest Neighbors (KNN)", "timeEstimate": "~45 min",
+      "brief": "Implement instance-based learning with KNN classifier and analyze decision boundaries.",
+      "requirements": ["Train KNN model across different K values", "Plot accuracy curve across K=1 to K=20", "Identify optimal K value"],
+      "expectedOutput": "KNN Classifier notebook with K-value hyperparameter tuning plot."
+    },
+    {
+      "day": 18, "domain": "AI/ML", "title": "Naive Bayes Classification", "timeEstimate": "~45 min",
+      "brief": "Apply Bayes Theorem and independence assumptions to document text classification.",
+      "requirements": ["Train Multinomial Naive Bayes on text dataset", "Calculate prior and posterior probabilities", "Evaluate classification report"],
+      "expectedOutput": "Naive Bayes Text Classifier notebook."
+    },
+    {
+      "day": 19, "domain": "AI/ML", "title": "K-Means Unsupervised Clustering", "timeEstimate": "~45 min",
+      "brief": "Discover hidden clusters in unlabeled datasets using K-Means clustering algorithm.",
+      "requirements": ["Apply K-Means clustering to 2D feature dataset", "Use Elbow Method to determine optimal number of clusters K", "Plot cluster centroids"],
+      "expectedOutput": "K-Means Clustering notebook with Elbow curve plot."
+    },
+    {
+      "day": 20, "domain": "AI/ML", "title": "Hierarchical Clustering & Dendrograms", "timeEstimate": "~45 min",
+      "brief": "Build agglomerative hierarchical clustering trees and visualize dendrogram structures.",
+      "requirements": ["Perform AgglomerativeClustering on sample dataset", "Plot dendrogram tree using scipy.cluster.hierarchy", "Cut dendrogram at chosen height threshold"],
+      "expectedOutput": "Hierarchical Clustering notebook with rendered dendrogram."
+    },
+    {
+      "day": 21, "domain": "AI/ML", "title": "Principal Component Analysis (PCA)", "timeEstimate": "~45 min",
+      "brief": "Reduce high-dimensional feature spaces while preserving maximum variance using PCA.",
+      "requirements": ["Apply PCA dimensionality reduction from 10 features to 2 components", "Plot explained variance ratio", "Visualize 2D projected clusters"],
+      "expectedOutput": "PCA Dimensionality Reduction notebook with 2D variance plot."
+    },
+    {
+      "day": 22, "domain": "AI/ML", "title": "Cross-Validation & Hyperparameter Tuning", "timeEstimate": "~45 min",
+      "brief": "Evaluate ML model generalization using K-Fold cross-validation and GridSearchCV tuning.",
+      "requirements": ["Implement 5-Fold Stratified K-Fold cross validation", "Tune hyperparameters using GridSearchCV", "Compare best estimator performance"],
+      "expectedOutput": "GridSearchCV Hyperparameter Optimization notebook."
+    },
+    {
+      "day": 23, "domain": "AI/ML", "title": "Handling Imbalanced Datasets (SMOTE)", "timeEstimate": "~45 min",
+      "brief": "Address severe class imbalance using SMOTE oversampling and undersampling techniques.",
+      "requirements": ["Evaluate model on imbalanced dataset (90:10 ratio)", "Apply SMOTE oversampling using imblearn", "Compare F1-score before and after SMOTE"],
+      "expectedOutput": "Imbalanced Data Resampling Notebook with SMOTE metrics."
+    },
+    {
+      "day": 24, "domain": "AI/ML", "title": "XGBoost & Gradient Boosting Machines", "timeEstimate": "~45 min",
+      "brief": "Train state-of-the-art gradient boosted trees using XGBoost library for tabular predictive accuracy.",
+      "requirements": ["Install xgboost package and prepare DMatrix", "Train XGBClassifier with early stopping", "Compare performance vs Random Forest"],
+      "expectedOutput": "XGBoost Gradient Boosting notebook showing top tabular performance."
+    },
+    {
+      "day": 25, "domain": "AI/ML", "title": "Model Persistence & Export (joblib / pickle)", "timeEstimate": "~45 min",
+      "brief": "Serialize trained machine learning models to disk and load them back for inference.",
+      "requirements": ["Train ML model and serialize using joblib.dump()", "Load model artifact into fresh script", "Run test inference on sample feature vector"],
+      "expectedOutput": "Trained ML Model artifact file (.joblib) and inference script."
+    },
+    {
+      "day": 26, "domain": "AI/ML", "title": "Intro to PyTorch: Tensors & Autograd", "timeEstimate": "~45 min",
+      "brief": "Understand PyTorch Tensor operations, GPU acceleration, and automatic differentiation (Autograd).",
+      "requirements": ["Create PyTorch tensors and inspect shape/dtype", "Compute automatic gradients using loss.backward()", "Demonstrate GPU tensor transfer (if available)"],
+      "expectedOutput": "PyTorch Tensor & Autograd mechanics notebook."
+    },
+    {
+      "day": 27, "domain": "AI/ML", "title": "Neural Networks Fundamentals (Perceptron)", "timeEstimate": "~45 min",
+      "brief": "Build a single-layer Artificial Neural Network from scratch in PyTorch.",
+      "requirements": ["Define linear layer nn.Linear", "Apply Sigmoid/ReLU activation functions", "Perform forward pass calculation"],
+      "expectedOutput": "PyTorch Single-Layer Neural Network notebook."
+    },
+    {
+      "day": 28, "domain": "AI/ML", "title": "Multi-Layer Perceptron (MLP) for Classification", "timeEstimate": "~45 min",
+      "brief": "Build a deep Multi-Layer Perceptron architecture with hidden layers for multi-class classification.",
+      "requirements": ["Construct PyTorch nn.Module class with 2 hidden layers", "Configure CrossEntropyLoss and Adam optimizer", "Write training loop over 20 epochs"],
+      "expectedOutput": "PyTorch MLP Classifier notebook with loss reduction plot."
+    },
+    {
+      "day": 29, "domain": "AI/ML", "title": "Training & Validation Loops in PyTorch", "timeEstimate": "~45 min",
+      "brief": "Structure clean PyTorch training and validation epoch loops with loss and accuracy tracking.",
+      "requirements": ["Use PyTorch DataLoader for batch iteration", "Implement separate train() and evaluate() functions", "Plot training vs validation loss curves"],
+      "expectedOutput": "PyTorch Modular Training Pipeline notebook."
+    },
+    {
+      "day": 30, "domain": "AI/ML", "title": "Milestone: End-to-End Tabular ML Project", "timeEstimate": "~60 min",
+      "brief": "Build a complete tabular ML pipeline: EDA, feature engineering, model comparison, tuning, and export.",
+      "requirements": ["Perform thorough EDA on public dataset", "Compare 4 ML algorithms (Logistic, RF, XGB, MLP)", "Export winning model and publish evaluation report"],
+      "expectedOutput": "Complete End-to-End Tabular ML Benchmark project."
+    },
+    {
+      "day": 31, "domain": "AI/ML", "title": "Convolutional Neural Networks (CNN) Basics", "timeEstimate": "~45 min",
+      "brief": "Understand image convolutions, feature maps, pooling layers, and build a simple CNN in PyTorch.",
+      "requirements": ["Define Conv2d and MaxPool2d layers", "Pass sample image tensor through CNN model", "Print output shape dimensions at each layer"],
+      "expectedOutput": "PyTorch CNN Architecture notebook with layer output shape logs."
+    },
+    {
+      "day": 32, "domain": "AI/ML", "title": "Image Classification on MNIST / CIFAR-10", "timeEstimate": "~45 min",
+      "brief": "Train a CNN model on digit/object image datasets using torchvision.",
+      "requirements": ["Load CIFAR-10 dataset using torchvision.datasets", "Train CNN classifier over 10 epochs", "Evaluate accuracy on test set (>75%)"],
+      "expectedOutput": "CNN Image Classifier notebook trained on CIFAR-10."
+    },
+    {
+      "day": 33, "domain": "AI/ML", "title": "Data Augmentation for Computer Vision", "timeEstimate": "~45 min",
+      "brief": "Prevent overfitting in image models using transformations (random crops, flips, rotations).",
+      "requirements": ["Apply torchvision.transforms (RandomHorizontalFlip, ColorJitter)", "Compare dataset training loss with and without augmentation", "Visualize augmented image samples"],
+      "expectedOutput": "Computer Vision Data Augmentation notebook."
+    },
+    {
+      "day": 34, "domain": "AI/ML", "title": "Transfer Learning with ResNet / MobileNet", "timeEstimate": "~45 min",
+      "brief": "Leverage pre-trained Vision models (ResNet18) and fine-tune final classification layer.",
+      "requirements": ["Load pre-trained torchvision resnet18 model", "Freeze feature extractor backbone layers", "Train custom linear head for new target categories"],
+      "expectedOutput": "Transfer Learning ResNet Image Classifier notebook."
+    },
+    {
+      "day": 35, "domain": "AI/ML", "title": "Recurrent Neural Networks (RNN) & LSTM", "timeEstimate": "~45 min",
+      "brief": "Process sequential time-series or text data using Long Short-Term Memory (LSTM) networks.",
+      "requirements": ["Understand vanishing gradient problem in vanilla RNNs", "Construct PyTorch nn.LSTM layer for sequence data", "Predict next numeric step in time-series sequence"],
+      "expectedOutput": "PyTorch LSTM Sequence Model notebook."
+    },
+    {
+      "day": 36, "domain": "AI/ML", "title": "Text Processing & Embeddings (Word2Vec / GloVe)", "timeEstimate": "~45 min",
+      "brief": "Convert words into dense vector semantic embeddings using pre-trained Word2Vec or SpaCy.",
+      "requirements": ["Load pre-trained word embeddings", "Compute cosine similarity between word vectors", "Find top-5 nearest semantic words for input terms"],
+      "expectedOutput": "Word Vector Semantic Embedding Analysis notebook."
+    },
+    {
+      "day": 37, "domain": "AI/ML", "title": "Transformers Architecture: Self-Attention Mechanics", "timeEstimate": "~45 min",
+      "brief": "Understand Query, Key, Value matrices and Scaled Dot-Product Self-Attention mechanism.",
+      "requirements": ["Implement self-attention calculation in NumPy/PyTorch", "Compute attention score weight matrix", "Visualize attention weight heatmap"],
+      "expectedOutput": "Self-Attention Mechanism walkthrough notebook."
+    },
+    {
+      "day": 38, "domain": "AI/ML", "title": "HuggingFace Transformers Library Intro", "timeEstimate": "~45 min",
+      "brief": "Utilize HuggingFace pipeline module for instant sentiment analysis, summarization, and NER.",
+      "requirements": ["Install transformers library", "Run pipeline('sentiment-analysis') on text samples", "Run text summarization model pipeline"],
+      "expectedOutput": "HuggingFace Pipelines NLP exploration notebook."
+    },
+    {
+      "day": 39, "domain": "AI/ML", "title": "Fine-Tuning BERT for Text Classification", "timeEstimate": "~45 min",
+      "brief": "Fine-tune pre-trained BERT model (distilbert-base-uncased) on custom text dataset.",
+      "requirements": ["Tokenize text inputs using AutoTokenizer", "Set up HuggingFace Trainer API", "Fine-tune DistilBERT model over 3 epochs"],
+      "expectedOutput": "Fine-Tuned DistilBERT Text Classifier model."
+    },
+    {
+      "day": 40, "domain": "AI/ML", "title": "Model Interpretability with SHAP / LIME", "timeEstimate": "~45 min",
+      "brief": "Explain complex black-box machine learning predictions using SHAP feature attribution values.",
+      "requirements": ["Install shap library", "Compute SHAP values for Random Forest / XGBoost model predictions", "Plot SHAP summary bar chart and force plot"],
+      "expectedOutput": "SHAP Model Interpretability report notebook."
+    },
+    {
+      "day": 41, "domain": "AI/ML", "title": "Building a Machine Learning API (FastAPI)", "timeEstimate": "~45 min",
+      "brief": "Wrap a serialized ML model inside a FastAPI REST endpoint to serve real-time predictions.",
+      "requirements": ["Load serialized model artifact at API startup", "Define Pydantic FeatureInput request schema", "Return JSON prediction and confidence score"],
+      "expectedOutput": "FastAPI Machine Learning Model Serving Service."
+    },
+    {
+      "day": 42, "domain": "AI/ML", "title": "Building an Interactive ML Web UI (Streamlit)", "timeEstimate": "~45 min",
+      "brief": "Create an interactive web demo UI for your ML model using Streamlit.",
+      "requirements": ["Install streamlit package", "Create input sliders/text fields for feature entry", "Display real-time model prediction output in web browser"],
+      "expectedOutput": "Interactive Streamlit ML Demo Web Application."
+    },
+    {
+      "day": 43, "domain": "AI/ML", "title": "Vector Databases Fundamentals (ChromaDB / FAISS)", "timeEstimate": "~45 min",
+      "brief": "Store text embeddings and perform fast k-nearest neighbor similarity search using ChromaDB.",
+      "requirements": ["Install chromadb vector store library", "Embed document text sentences and store vectors", "Query vector database for semantically similar text"],
+      "expectedOutput": "ChromaDB Similarity Vector Search notebook."
+    },
+    {
+      "day": 44, "domain": "AI/ML", "title": "Retrieval-Augmented Generation (RAG) Architecture", "timeEstimate": "~45 min",
+      "brief": "Understand RAG pipeline concepts combining vector search retrieval with LLM generation.",
+      "requirements": ["Chunk document text into smaller context blocks", "Retrieve top-k relevant context chunks via vector search", "Format prompt template incorporating retrieved context"],
+      "expectedOutput": "RAG Pipeline Concept Implementation notebook."
+    },
+    {
+      "day": 45, "domain": "AI/ML", "title": "Building a RAG QA Chatbot with LangChain", "timeEstimate": "~45 min",
+      "brief": "Build a document Q&A chatbot using LangChain framework and OpenAI / local LLM models.",
+      "requirements": ["Load PDF document text using LangChain loader", "Construct ConversationalRetrievalChain", "Test Q&A bot responses against source document"],
+      "expectedOutput": "LangChain RAG Document Question-Answering Chatbot."
+    },
+    {
+      "day": 46, "domain": "AI/ML", "title": "Prompt Engineering & Few-Shot In-Context Learning", "timeEstimate": "~45 min",
+      "brief": "Master prompt structure, system instructions, few-shot examples, and chain-of-thought prompting.",
+      "requirements": ["Draft structured system prompt template", "Implement few-shot exemplar formatting", "Compare response quality between zero-shot and few-shot prompts"],
+      "expectedOutput": "Prompt Engineering Experiments notebook."
+    },
+    {
+      "day": 47, "domain": "AI/ML", "title": "Evaluating LLM Outputs & Hallucination Metrics", "timeEstimate": "~45 min",
+      "brief": "Evaluate generative model output quality using ROUGE, BLEU, and LLM-as-a-judge frameworks.",
+      "requirements": ["Calculate BLEU score for text translations", "Compute ROUGE-L recall for text summaries", "Implement structured LLM evaluation rubric"],
+      "expectedOutput": "LLM Generative Evaluation Benchmark notebook."
+    },
+    {
+      "day": 48, "domain": "AI/ML", "title": "Quantization & Efficient Inference (GGUF / Ollama)", "timeEstimate": "~45 min",
+      "brief": "Run open-source LLMs (Llama 3 / Mistral) locally using quantized weights and Ollama.",
+      "requirements": ["Install Ollama and pull quantized model weight", "Execute model inference from Python script", "Measure token generation speed per second"],
+      "expectedOutput": "Local LLM Quantized Inference script."
+    },
+    {
+      "day": 49, "domain": "AI/ML", "title": "Fine-Tuning LLMs with LoRA / QLoRA", "timeEstimate": "~45 min",
+      "brief": "Understand Parameter-Efficient Fine-Tuning (PEFT) using Low-Rank Adaptation (LoRA).",
+      "requirements": ["Understand LoRA adapter matrix decomposition concept", "Configure PEFT LoraConfig in HuggingFace", "Inspect trainable vs frozen parameter counts"],
+      "expectedOutput": "LoRA Fine-Tuning Setup and Parameter Analysis notebook."
+    },
+    {
+      "day": 50, "domain": "AI/ML", "title": "AI Ethics, Fairness & Bias Detection", "timeEstimate": "~45 min",
+      "brief": "Audit machine learning models for demographic bias and evaluate fairness metrics.",
+      "requirements": ["Calculate Disparate Impact and Equalized Odds fairness metrics", "Identify biased feature correlations in training data", "Propose bias mitigation strategies"],
+      "expectedOutput": "ML Fairness & Bias Audit Report notebook."
+    },
+    {
+      "day": 51, "domain": "AI/ML", "title": "MLOps Intro: Experiment Tracking with MLflow", "timeEstimate": "~45 min",
+      "brief": "Log model parameters, training metrics, and output model artifacts using MLflow.",
+      "requirements": ["Install mlflow and launch MLflow tracking server", "Log hyperparameters and validation metrics during training", "Compare model run metrics in MLflow UI"],
+      "expectedOutput": "MLflow Experiment Tracking notebook and logged run artifacts."
+    },
+    {
+      "day": 52, "domain": "AI/ML", "title": "Data Version Control (DVC)", "timeEstimate": "~45 min",
+      "brief": "Version large dataset files and ML model artifacts using Data Version Control (DVC).",
+      "requirements": ["Initialize dvc repository", "Track dataset CSV file with dvc add", "Generate dvc.yaml pipeline definition"],
+      "expectedOutput": "DVC-versioned Machine Learning repository configuration."
+    },
+    {
+      "day": 53, "domain": "AI/ML", "title": "Model Monitoring & Data Drift Detection", "timeEstimate": "~45 min",
+      "brief": "Detect distribution shifts between training data and production inference streams using Evidently AI.",
+      "requirements": ["Simulate production feature distribution drift", "Generate Evidently AI Data Drift Report", "Trigger alert on high drift p-value"],
+      "expectedOutput": "Data Drift Monitoring Report generated by Evidently AI."
+    },
+    {
+      "day": 54, "domain": "AI/ML", "title": "Building a Vision & Text Multi-Modal App", "timeEstimate": "~45 min",
+      "brief": "Utilize multi-modal vision-language models (CLIP / BLIP) to caption images or search images via text.",
+      "requirements": ["Load CLIP vision transformer model", "Compute similarity score between image and text queries", "Build zero-shot image classifier"],
+      "expectedOutput": "Multi-Modal Vision-Text Search & Classification notebook."
+    },
+    {
+      "day": 55, "domain": "AI/ML", "title": "Autonomous AI Agents with CrewAI / LangGraph", "timeEstimate": "~45 min",
+      "brief": "Construct multi-agent workflows where specialized LLM agents collaborate on complex tasks.",
+      "requirements": ["Define Researcher agent and Writer agent", "Configure task delegation and tool usage", "Execute multi-agent research pipeline"],
+      "expectedOutput": "Multi-Agent Automated Research Crew application."
+    },
+    {
+      "day": 56, "domain": "AI/ML", "title": "Dockerizing Machine Learning Applications", "timeEstimate": "~45 min",
+      "brief": "Package a PyTorch / Scikit-Learn prediction service inside a reproducible Docker container.",
+      "requirements": ["Create Dockerfile specifying Python/PyTorch dependencies", "Build and run Docker ML image locally", "Verify API prediction endpoints inside container"],
+      "expectedOutput": "Dockerized Machine Learning Inference Container."
+    },
+    {
+      "day": 57, "domain": "AI/ML", "title": "Deploying ML Models to HuggingFace Spaces", "timeEstimate": "~45 min",
+      "brief": "Deploy your Streamlit / Gradio ML Web application to HuggingFace Spaces for public sharing.",
+      "requirements": ["Create new HuggingFace Space repository", "Upload app.py and requirements.txt", "Verify public live web app URL"],
+      "expectedOutput": "Public live HuggingFace Space ML Web Application URL."
+    },
+    {
+      "day": 58, "domain": "AI/ML", "title": "Latency & Optimization (ONNX Runtime)", "timeEstimate": "~45 min",
+      "brief": "Convert PyTorch ML models to ONNX format and run high-speed CPU inference using ONNX Runtime.",
+      "requirements": ["Export PyTorch model to .onnx format", "Run inference using ONNX Runtime session", "Benchmark prediction speedup (2-4x speed improvement)"],
+      "expectedOutput": "ONNX Model Conversion & Latency Benchmark report."
+    },
+    {
+      "day": 59, "domain": "AI/ML", "title": "Capstone Project: AI-Powered Application", "timeEstimate": "~60 min",
+      "brief": "Integrate RAG, vector search, model fine-tuning, and interactive Streamlit UI into a complete AI product.",
+      "requirements": ["Build complete multi-step AI application backend", "Connect interactive web frontend", "Include evaluation report and model card"],
+      "expectedOutput": "End-to-End AI Capstone Application with complete codebase."
+    },
+    {
+      "day": 60, "domain": "AI/ML", "title": "Final Portfolio Showcase & Public Demo", "timeEstimate": "~60 min",
+      "brief": "Publish your ML model demos, GitHub code repositories, technical blog posts, and celebrate your 60-day AI milestone.",
+      "requirements": ["Finalize GitHub repository documentation and model cards", "Record video/GIF demonstration of working ML app", "Publish 60-Day AI/ML Challenge Summary on LinkedIn"],
+      "expectedOutput": "Public 60-Day AI/ML Portfolio and Live Project Showcase."
+    }
+  ],
+  "web-development": [
+    {
+      "day": 1,
+      "domain": "Web Development",
+      "title": "Developer Setup & Modern HTML5 Foundations",
+      "timeEstimate": "~30 min",
+      "brief": "Configure VS Code, install web developer extensions, and build a semantic HTML5 web page structure following accessibility best practices.",
+      "requirements": [
+        "Create index.html with valid HTML5 boilerplate document structure",
+        "Use semantic tags: <header>, <nav>, <main>, <section>, <footer>",
+        "Add meta viewport tag and title tag for standard browser rendering"
+      ],
+      "expectedOutput": "Semantic HTML5 page structure passing W3C validation."
+    },
+    {
+      "day": 2,
+      "domain": "Web Development",
+      "title": "CSS Styling, Box Model & Typography",
+      "timeEstimate": "~45 min",
+      "brief": "Master CSS selectors, specificity rules, the Box Model (content, padding, border, margin), and custom web font integration.",
+      "requirements": [
+        "Create index.css stylesheet and link to HTML file",
+        "Apply box-sizing: border-box universally across elements",
+        "Import Google Fonts (Inter / Outfit) and configure typography styles"
+      ],
+      "expectedOutput": "Styled web page demonstrating box-model properties and custom typography."
+    },
+    {
+      "day": 3,
+      "domain": "Web Development",
+      "title": "Modern Flexbox Layout Mechanics",
+      "timeEstimate": "~45 min",
+      "brief": "Master CSS Flexible Box Layout (Flexbox) for alignment, direction, justification, and responsive spacing across containers.",
+      "requirements": [
+        "Build a flexbox navigation bar with logo and link items",
+        "Use flex-direction, justify-content, and align-items properties",
+        "Create responsive 3-card layout flex wrap behavior"
+      ],
+      "expectedOutput": "Flexbox Navigation Bar & Card Grid component."
+    },
+    {
+      "day": 4,
+      "domain": "Web Development",
+      "title": "CSS Grid Systems & Responsive Layouts",
+      "timeEstimate": "~45 min",
+      "brief": "Build 2D page layouts using CSS Grid. Define grid templates, column gaps, and auto-fit/auto-fill responsive grid columns.",
+      "requirements": [
+        "Create CSS Grid container with grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))",
+        "Design dashboard page layout with sidebar, header, and main content area",
+        "Use gap property for consistent layout spacing"
+      ],
+      "expectedOutput": "Responsive CSS Grid Dashboard Layout."
+    },
+    {
+      "day": 5,
+      "domain": "Web Development",
+      "title": "Mobile-First Media Queries & Responsive Design",
+      "timeEstimate": "~45 min",
+      "brief": "Implement mobile-first responsive design strategies using CSS media queries to ensure flawless display across 320px to 1440px devices.",
+      "requirements": [
+        "Write CSS using mobile-first approach (min-width media queries)",
+        "Test layout at 390px mobile viewport width and fix overflow issues",
+        "Implement responsive hamburger mobile navigation menu toggle"
+      ],
+      "expectedOutput": "Fully responsive web layout tested at mobile (390px) and desktop breakpoints."
+    },
+    {
+      "day": 6,
+      "domain": "Web Development",
+      "title": "JavaScript Fundamentals: Syntax, Variables & Types",
+      "timeEstimate": "~45 min",
+      "brief": "Start your JavaScript programming journey. Explore let/const variables, primitive data types, template literals, and basic operators.",
+      "requirements": [
+        "Create main.js file and link to HTML document",
+        "Practice variable declaration using let and const (no var allowed)",
+        "Write student grade evaluator using conditional statements"
+      ],
+      "expectedOutput": "Interactive JavaScript Console script testing variables and conditions."
+    },
+    {
+      "day": 7,
+      "domain": "Web Development",
+      "title": "DOM Manipulation & Event Listeners",
+      "timeEstimate": "~45 min",
+      "brief": "Interact with webpage DOM elements dynamically. Select elements, modify classes, update text content, and handle click events.",
+      "requirements": [
+        "Select DOM elements using document.querySelector and querySelectorAll",
+        "Add click event listeners to interactive buttons",
+        "Toggle dark mode CSS class dynamically on body element"
+      ],
+      "expectedOutput": "Interactive DOM Dark Mode Theme Toggle component."
+    },
+    {
+      "day": 8,
+      "domain": "Web Development",
+      "title": "JavaScript Arrays & Higher-Order Functions",
+      "timeEstimate": "~45 min",
+      "brief": "Master modern array iteration methods: map(), filter(), reduce(), find(), and sort() for functional data transformation.",
+      "requirements": [
+        "Process array of student objects (name, marks, track)",
+        "Use filter() to select passing students and map() to extract names",
+        "Use reduce() to calculate class average score"
+      ],
+      "expectedOutput": "JavaScript Array Data Processor script rendering formatted HTML cards."
+    },
+    {
+      "day": 9,
+      "domain": "Web Development",
+      "title": "Form Handling & Client-Side Validation",
+      "timeEstimate": "~45 min",
+      "brief": "Capture HTML form inputs, prevent default page reloads, and provide instant visual validation error feedback to users.",
+      "requirements": [
+        "Build contact/signup HTML form with input fields and submit button",
+        "Add JavaScript submit listener with e.preventDefault()",
+        "Validate email regex pattern and display dynamic error messages"
+      ],
+      "expectedOutput": "Interactive HTML Form with live JavaScript client-side validation."
+    },
+    {
+      "day": 10,
+      "domain": "Web Development",
+      "title": "Asynchronous JS: Promises, Fetch API & Async/Await",
+      "timeEstimate": "~45 min",
+      "brief": "Fetch live data from external REST APIs using native fetch() and handle asynchronous response data with async/await syntax.",
+      "requirements": [
+        "Fetch public user dataset from JSONPlaceholder API",
+        "Render loading spinner state during network fetch",
+        "Display fetched user profiles in responsive grid cards"
+      ],
+      "expectedOutput": "Async API User Profiles Explorer application."
+    },
+    {
+      "day": 11,
+      "domain": "Web Development",
+      "title": "React Fundamentals: JSX & Components",
+      "timeEstimate": "~45 min",
+      "brief": "Step into modern frontend React development. Understand JSX syntax, functional components, and prop passing.",
+      "requirements": [
+        "Initialize Vite React application setup",
+        "Create reusable Component files (Header, UserCard, Footer)",
+        "Pass dynamic data props into custom components"
+      ],
+      "expectedOutput": "React Application displaying modular functional components."
+    },
+    {
+      "day": 12,
+      "domain": "Web Development",
+      "title": "Build a Kanban Task Board",
+      "timeEstimate": "~60 min",
+      "brief": "Create an interactive drag-and-drop Kanban task board with To Do, In Progress, and Done columns using React state.",
+      "requirements": [
+        "Build Kanban column components with task item cards",
+        "Use React useState to manage task list items and column categories",
+        "Allow users to add new tasks, edit titles, and move tasks between columns"
+      ],
+      "expectedOutput": "Interactive React Kanban Task Board application."
+    },
+    {
+      "day": 13,
+      "domain": "Web Development",
+      "title": "React State Management with useState & useEffect",
+      "timeEstimate": "~45 min",
+      "brief": "Master component state updates with useState hook and handle side effects and data fetching with useEffect.",
+      "requirements": [
+        "Build dynamic counter and search filter component using useState",
+        "Use useEffect to sync state changes with browser localStorage",
+        "Clean up effect subscriptions properly"
+      ],
+      "expectedOutput": "React State & Effect Hook interactive component."
+    },
+    {
+      "day": 14,
+      "domain": "Web Development",
+      "title": "React Form Management & Controlled Inputs",
+      "timeEstimate": "~45 min",
+      "brief": "Handle multi-input controlled forms in React with unified state objects and field validation feedback.",
+      "requirements": [
+        "Create controlled form component for adding new products",
+        "Bind input values to React state handlers",
+        "Display real-time form validation state"
+      ],
+      "expectedOutput": "React Controlled Form component with live input preview."
+    },
+    {
+      "day": 15,
+      "domain": "Web Development",
+      "title": "Context API for Global State Management",
+      "timeEstimate": "~45 min",
+      "brief": "Avoid prop drilling by sharing application state (user auth, theme preference) globally using React Context API.",
+      "requirements": [
+        "Create ThemeContext providing dark/light theme state",
+        "Wrap application in ThemeContext.Provider",
+        "Consume context using custom useTheme() hook"
+      ],
+      "expectedOutput": "React Web Application powered by global React Context API state."
+    },
+    {
+      "day": 16, "domain": "Web Development", "title": "TailwindCSS Styling & Utility Classes", "timeEstimate": "~45 min",
+      "brief": "Rapidly build responsive component UIs using utility-first TailwindCSS styling framework.",
+      "requirements": ["Configure TailwindCSS setup", "Build responsive navbar using flex and hidden/block utilities", "Style cards using backdrop-blur, shadow, and rounded classes"],
+      "expectedOutput": "TailwindCSS Component Gallery showcase page."
+    },
+    {
+      "day": 17, "domain": "Web Development", "title": "React Router Client-Side Navigation", "timeEstimate": "~45 min",
+      "brief": "Implement multi-page single-page application (SPA) routing using React Router.",
+      "requirements": ["Configure BrowserRouter and Route paths (/ , /about, /dashboard)", "Build active navigation Link components", "Handle 404 Not Found route fallback"],
+      "expectedOutput": "Multi-page React Single Page Application."
+    },
+    {
+      "day": 18, "domain": "Web Development", "title": "TypeScript with React Components", "timeEstimate": "~45 min",
+      "brief": "Add type safety to React applications using TypeScript interface declarations for props and state.",
+      "requirements": ["Define TypeScript interfaces for component props", "Type useState hooks and event handler parameters", "Fix all strict TypeScript compiler warnings"],
+      "expectedOutput": "Strict Type-Safe React Component codebase."
+    },
+    {
+      "day": 19, "domain": "Web Development", "title": "Data Fetching with React Query / TanStack Query", "timeEstimate": "~45 min",
+      "brief": "Manage server state, caching, auto-refetching, and loading states using TanStack Query.",
+      "requirements": ["Install @tanstack/react-query package", "Fetch API data using useQuery hook", "Implement loading skeletons and refetch button"],
+      "expectedOutput": "React App with TanStack Query automatic caching."
+    },
+    {
+      "day": 20, "domain": "Web Development", "title": "Building Custom React Hooks", "timeEstimate": "~45 min",
+      "brief": "Extract reusable state logic into custom React hooks (useLocalStorage, useDebounce, useWindowSize).",
+      "requirements": ["Create custom useLocalStorage custom hook", "Create custom useDebounce hook for search inputs", "Demonstrate custom hooks in demo component"],
+      "expectedOutput": "Custom React Hooks Utility Library."
+    },
+    {
+      "day": 21, "domain": "Web Development", "title": "Intro to Next.js App Router", "timeEstimate": "~45 min",
+      "brief": "Explore modern Next.js App Router features: file-based routing, Server Components, and Layouts.",
+      "requirements": ["Initialize Next.js App Router project", "Create route folders app/page.tsx and app/about/page.tsx", "Understand Server Component vs Client Component directive"],
+      "expectedOutput": "Next.js App Router starter web app."
+    },
+    {
+      "day": 22, "domain": "Web Development", "title": "Next.js Server Components & Data Fetching", "timeEstimate": "~45 min",
+      "brief": "Fetch data directly inside Next.js Server Components for fast page load performance.",
+      "requirements": ["Fetch API data inside async Server Component page", "Configure static rendering and revalidation", "Add loading.tsx suspense boundaries"],
+      "expectedOutput": "Next.js Server-Side Rendered Data Page."
+    },
+    {
+      "day": 23, "domain": "Web Development", "title": "Next.js API Routes & Route Handlers", "timeEstimate": "~45 min",
+      "brief": "Build full-stack backend API endpoints inside Next.js using App Router route.ts files.",
+      "requirements": ["Create GET and POST route handlers in app/api/tasks/route.ts", "Parse request JSON payloads", "Return Response.json() payloads with HTTP status"],
+      "expectedOutput": "Next.js Full-Stack API Route Handlers."
+    },
+    {
+      "day": 24, "domain": "Web Development", "title": "CSS Animations, Transitions & Framer Motion", "timeEstimate": "~45 min",
+      "brief": "Enhance user experience with smooth CSS transitions, keyframe animations, and Framer Motion.",
+      "requirements": ["Create keyframe pulse and fade-in CSS animations", "Install framer-motion library", "Animate list items entering and exiting DOM"],
+      "expectedOutput": "Animated React UI Component Showcase."
+    },
+    {
+      "day": 25, "domain": "Web Development", "title": "Building a Dark Mode System with CSS Variables", "timeEstimate": "~45 min",
+      "brief": "Design a seamless light/dark theme system using CSS custom properties and persistent storage.",
+      "requirements": ["Define CSS variables for background, text, and border tokens", "Toggle theme attribute on <html> element", "Sync user system color scheme preference"],
+      "expectedOutput": "Dark Mode Theme System component."
+    },
+    {
+      "day": 26, "domain": "Web Development", "title": "Form Validation with React Hook Form & Zod", "timeEstimate": "~45 min",
+      "brief": "Build complex forms with schema validation using React Hook Form and Zod.",
+      "requirements": ["Define Zod form validation schema", "Connect schema to React Hook Form via zodResolver", "Render field-level error messages dynamically"],
+      "expectedOutput": "Form validated with React Hook Form and Zod."
+    },
+    {
+      "day": 27, "domain": "Web Development", "title": "Building an E-Commerce Product Catalog", "timeEstimate": "~45 min",
+      "brief": "Create an interactive product catalog with search, price filtering, category tabs, and cart counter.",
+      "requirements": ["Render grid of product cards", "Filter products by price range and category tags", "Add items to cart state drawer"],
+      "expectedOutput": "Interactive E-Commerce Product Catalog web app."
+    },
+    {
+      "day": 28, "domain": "Web Development", "title": "Web Accessibility (a11y) & ARIA Attributes", "timeEstimate": "~45 min",
+      "brief": "Ensure your web app is accessible to screen readers using semantic ARIA attributes and keyboard navigation.",
+      "requirements": ["Add aria-expanded, aria-label, and role attributes to interactive elements", "Verify focus ring indicators and tab order navigation", "Run Lighthouse accessibility audit"],
+      "expectedOutput": "Fully Accessible Web Component passing WCAG standards."
+    },
+    {
+      "day": 29, "domain": "Web Development", "title": "Performance Optimization: Image & Code Splitting", "timeEstimate": "~45 min",
+      "brief": "Optimize web app performance using dynamic imports, Next.js Image component, and memoization.",
+      "requirements": ["Optimize image loading with next/image or lazy loading", "Use React.lazy and Suspense for code splitting", "Measure Lighthouse performance score"],
+      "expectedOutput": "Performance Optimized Web Application with 95+ score."
+    },
+    {
+      "day": 30, "domain": "Web Development", "title": "Milestone: Full-Featured Dashboard Portfolio App", "timeEstimate": "~60 min",
+      "brief": "Combine routing, state management, custom components, and responsive design into a flagship portfolio app.",
+      "requirements": ["Assemble multi-view dashboard application", "Ensure 100% responsive display at 390px mobile width", "Publish public GitHub repository with docs"],
+      "expectedOutput": "Flagship Responsive Web Dashboard Application."
+    },
+    {
+      "day": 31, "domain": "Web Development", "title": "Building a Drag & Drop Interface (dnd-kit)", "timeEstimate": "~45 min",
+      "brief": "Implement complex drag-and-drop interactions using dnd-kit library.",
+      "requirements": ["Configure DndContext and SortableContext", "Allow reordering list items via dragging", "Save updated item order to state"],
+      "expectedOutput": "Drag and Drop List Reordering Web Application."
+    },
+    {
+      "day": 32, "domain": "Web Development", "title": "Building a Toast Notification System", "timeEstimate": "~45 min",
+      "brief": "Create a custom toast notification alert system supporting success, error, and info toasts.",
+      "requirements": ["Create ToastContext and ToastProvider component", "Animate toast entrance and auto-dismiss after 3s", "Trigger toasts from anywhere in app"],
+      "expectedOutput": "Reusable React Toast Notification System."
+    },
+    {
+      "day": 33, "domain": "Web Development", "title": "Infinite Scroll & Virtualized Lists", "timeEstimate": "~45 min",
+      "brief": "Render large data lists efficiently using Intersection Observer API or virtualized list rendering.",
+      "requirements": ["Implement IntersectionObserver hook for infinite loading", "Fetch next data page on scroll trigger", "Render loading spinner at bottom"],
+      "expectedOutput": "Infinite Scroll Feed Web Component."
+    },
+    {
+      "day": 34, "domain": "Web Development", "title": "Building a Rich Text Editor Interface", "timeEstimate": "~45 min",
+      "brief": "Integrate a rich text editor (TipTap / Draft.js / Quill) for WYSIWYG content creation.",
+      "requirements": ["Configure rich text editor component", "Support bold, italic, headings, and bullet lists", "Export content as formatted HTML string"],
+      "expectedOutput": "WYSIWYG Rich Text Editor Web Component."
+    },
+    {
+      "day": 35, "domain": "Web Development", "title": "Building a Modal & Dialog System", "timeEstimate": "~45 min",
+      "brief": "Create accessible modal dialog overlays with backdrop blur, focus trapping, and ESC key dismissal.",
+      "requirements": ["Build Modal component rendering via React Portal", "Handle ESC keypress and outside click dismissal", "Trap focus inside modal when open"],
+      "expectedOutput": "Accessible React Modal & Dialog System."
+    },
+    {
+      "day": 36, "domain": "Web Development", "title": "Chart Integration with Recharts / Chart.js", "timeEstimate": "~45 min",
+      "brief": "Visualize web application metrics using interactive charts built with Recharts library.",
+      "requirements": ["Install recharts package", "Render responsive LineChart and BarChart components", "Style custom tooltips and legend controls"],
+      "expectedOutput": "Interactive Data Analytics Chart Component."
+    },
+    {
+      "day": 37, "domain": "Web Development", "title": "PWA Basics: Service Workers & Manifest", "timeEstimate": "~45 min",
+      "brief": "Convert a web app into an installable Progressive Web App (PWA) with offline support.",
+      "requirements": ["Create manifest.json with app icons and theme colors", "Register service worker for static asset caching", "Test offline mode rendering"],
+      "expectedOutput": "Installable Progressive Web Application."
+    },
+    {
+      "day": 38, "domain": "Web Development", "title": "Building a Multi-Step Wizard Form", "timeEstimate": "~45 min",
+      "brief": "Design a multi-step onboarding wizard form with step progress indicators and draft preservation.",
+      "requirements": ["Create step indicators (Step 1 -> Step 2 -> Step 3)", "Validate inputs before advancing to next step", "Provide summary preview before final submit"],
+      "expectedOutput": "Multi-Step Onboarding Wizard Form."
+    },
+    {
+      "day": 39, "domain": "Web Development", "title": "State Management with Zustand", "timeEstimate": "~45 min",
+      "brief": "Simplify global React state management using lightweight Zustand stores.",
+      "requirements": ["Create Zustand store for user shopping cart", "Define store actions (addItem, removeItem, clearCart)", "Consume store in React components"],
+      "expectedOutput": "React App using Zustand Global Store."
+    },
+    {
+      "day": 40, "domain": "Web Development", "title": "Building a Markdown Preview Editor", "timeEstimate": "~45 min",
+      "brief": "Build a split-screen markdown editor rendering real-time HTML previews using react-markdown.",
+      "requirements": ["Create side-by-side textarea editor and live preview panel", "Parse markdown tags using react-markdown", "Add syntax highlighting for code blocks"],
+      "expectedOutput": "Split-Screen Live Markdown Editor Web Application."
+    },
+    {
+      "day": 41, "domain": "Web Development", "title": "WebSockets Real-Time UI (Socket.io)", "timeEstimate": "~45 min",
+      "brief": "Connect frontend React app to Socket.io server for real-time live chat or notification alerts.",
+      "requirements": ["Connect socket.io-client to server", "Listen for incoming chat messages and update state", "Send user typing indicator events"],
+      "expectedOutput": "Real-time Chat UI connected via WebSockets."
+    },
+    {
+      "day": 42, "domain": "Web Development", "title": "Building a Custom Data Table with Filtering", "timeEstimate": "~45 min",
+      "brief": "Build a feature-rich data table supporting column sorting, text search filtering, and pagination.",
+      "requirements": ["Render table rows dynamically from data array", "Implement click column headers for ascending/descending sort", "Add page navigation controls"],
+      "expectedOutput": "Custom React Data Table Component."
+    },
+    {
+      "day": 43, "domain": "Web Development", "title": "Web Performance Audit & Core Web Vitals", "timeEstimate": "~45 min",
+      "brief": "Analyze and optimize Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Interaction to Next Paint (INP).",
+      "requirements": ["Run Chrome DevTools Performance trace", "Eliminate layout shift by setting explicit width/height dimensions", "Preload critical web fonts"],
+      "expectedOutput": "Core Web Vitals Performance Audit & Optimization report."
+    },
+    {
+      "day": 44, "domain": "Web Development", "title": "Building an Audio / Video Player UI", "timeEstimate": "~45 min",
+      "brief": "Create custom styled audio/video media player controls using HTML5 media API.",
+      "requirements": ["Use HTML5 <audio> / <video> ref elements", "Build custom play, pause, seek slider, and volume controls", "Display current playback time and total duration"],
+      "expectedOutput": "Custom Styled Media Player UI."
+    },
+    {
+      "day": 45, "domain": "Web Development", "title": "Internationalization (i18n) Support", "timeEstimate": "~45 min",
+      "brief": "Add multi-language translation support to your web application using react-i18next.",
+      "requirements": ["Configure English and Hindi translation dictionaries", "Use t('translation_key') hook in UI components", "Add language switcher dropdown"],
+      "expectedOutput": "Multi-Lingual Web App with English & Hindi support."
+    },
+    {
+      "day": 46, "domain": "Web Development", "title": "Building a Calendar & Event Scheduler", "timeEstimate": "~45 min",
+      "brief": "Build a calendar grid component for scheduling events and managing appointment time slots.",
+      "requirements": ["Generate month calendar grid days programmatically", "Highlight days with scheduled events", "Allow adding new event entries on click"],
+      "expectedOutput": "Interactive Calendar Event Scheduler UI."
+    },
+    {
+      "day": 47, "domain": "Web Development", "title": "Building a Code Snippet Showcase Component", "timeEstimate": "~45 min",
+      "brief": "Design a developer code snippet card with syntax highlighting and copy-to-clipboard functionality.",
+      "requirements": ["Integrate Prism.js or Highlight.js for code syntax styling", "Add 'Copy Code' button with instant feedback toast", "Support light and dark theme syntax schemes"],
+      "expectedOutput": "Developer Code Snippet Showcase Card component."
+    },
+    {
+      "day": 48, "domain": "Web Development", "title": "SEO Optimization & Meta Tag Architecture", "timeEstimate": "~45 min",
+      "brief": "Implement search engine optimization (SEO) best practices, OpenGraph meta tags, and structured JSON-LD data.",
+      "requirements": ["Add meta title, description, and keywords tags", "Configure Open Graph (og:image, og:title) social preview cards", "Generate sitemap.xml file"],
+      "expectedOutput": "SEO-Optimized Web Application metadata setup."
+    },
+    {
+      "day": 49, "domain": "Web Development", "title": "Building a File Upload & Dropzone UI", "timeEstimate": "~45 min",
+      "brief": "Create an interactive drag-and-drop file uploader with file previews and upload progress bars.",
+      "requirements": ["Implement drag-over and drop event handlers", "Validate file size limits and MIME types", "Display image preview thumbnail"],
+      "expectedOutput": "Drag and Drop File Upload UI component."
+    },
+    {
+      "day": 50, "domain": "Web Development", "title": "Micro-Frontends & Module Federation Concepts", "timeEstimate": "~45 min",
+      "brief": "Understand modular web architecture by splitting app features into decoupled micro-frontend packages.",
+      "requirements": ["Decompose large monolithic app into independent feature modules", "Export component module interface", "Document micro-frontend architecture design"],
+      "expectedOutput": "Modular Web Architecture Documentation & Demo."
+    },
+    {
+      "day": 51, "domain": "Web Development", "title": "Unit Testing React Components (Jest & React Testing Library)", "timeEstimate": "~45 min",
+      "brief": "Write automated unit and integration tests for React components using Jest and Testing Library.",
+      "requirements": ["Install Jest and @testing-library/react", "Write test asserting component renders correctly", "Simulate button click user events and assert DOM updates"],
+      "expectedOutput": "Passing Test Suite for React UI Components."
+    },
+    {
+      "day": 52, "domain": "Web Development", "title": "End-to-End Testing with Playwright / Cypress", "timeEstimate": "~45 min",
+      "brief": "Write automated End-to-End (E2E) browser tests to verify full user application flows.",
+      "requirements": ["Set up Playwright test runner", "Write E2E test navigating pages and submitting form", "Verify test run assertions in headless browser"],
+      "expectedOutput": "Automated Playwright E2E Test Suite."
+    },
+    {
+      "day": 53, "domain": "Web Development", "title": "Building a Command Palette (KBar / cmdk)", "timeEstimate": "~45 min",
+      "brief": "Build a spotlight command palette (Cmd+K) for instant keyboard navigation and actions.",
+      "requirements": ["Listen for Cmd+K / Ctrl+K keyboard shortcut", "Display search modal overlay with action items", "Execute navigation on item selection"],
+      "expectedOutput": "Spotlight Command Palette (Cmd+K) Web Component."
+    },
+    {
+      "day": 54, "domain": "Web Development", "title": "Design System Tokenization & Storybook", "timeEstimate": "~45 min",
+      "brief": "Build a design system component library with design tokens documented in Storybook.",
+      "requirements": ["Define design tokens for colors, spacing, typography", "Build component variants for Button and Input", "Document stories in Storybook"],
+      "expectedOutput": "Design System Component Library."
+    },
+    {
+      "day": 55, "domain": "Web Development", "title": "Building an Interactive Canvas / Whiteboard", "timeEstimate": "~45 min",
+      "brief": "Draw graphics, shapes, and freehand sketches using HTML5 Canvas API.",
+      "requirements": ["Initialize <canvas> element rendering context", "Implement mouse drag drawing event listeners", "Add color palette picker and clear canvas button"],
+      "expectedOutput": "Interactive HTML5 Canvas Drawing Board."
+    },
+    {
+      "day": 56, "domain": "Web Development", "title": "Web Security & Content Security Policy (CSP)", "timeEstimate": "~45 min",
+      "brief": "Harden frontend security by mitigating XSS attacks, configuring CSP headers, and sanitizing DOM inputs.",
+      "requirements": ["Implement DOMPurify to sanitize HTML string inputs", "Configure strict Content-Security-Policy HTTP headers", "Prevent inline script injection vulnerabilities"],
+      "expectedOutput": "Security-Hardened Frontend Application setup."
+    },
+    {
+      "day": 57, "domain": "Web Development", "title": "Automated Vercel / Netlify Deployment Pipelines", "timeEstimate": "~45 min",
+      "brief": "Connect GitHub repository to Vercel/Netlify for automated continuous deployment (CD).",
+      "requirements": ["Configure Vercel project deployment settings", "Set up environment variables in cloud dashboard", "Verify automated preview deployments on git push"],
+      "expectedOutput": "Live Deployed Web App on Vercel with CI/CD."
+    },
+    {
+      "day": 58, "domain": "Web Development", "title": "Building a Portfolio Showcase Generator", "timeEstimate": "~45 min",
+      "brief": "Build a web app that generates developer portfolio sites dynamically from user JSON profiles.",
+      "requirements": ["Accept portfolio profile JSON input payload", "Render responsive portfolio site layout", "Allow downloading generated static site bundle"],
+      "expectedOutput": "Portfolio Website Generator Tool."
+    },
+    {
+      "day": 59, "domain": "Web Development", "title": "Capstone Project: Production Web Application", "timeEstimate": "~60 min",
+      "brief": "Assemble a full-featured, responsive, production-ready web app with routing, state, and polished UI.",
+      "requirements": ["Integrate all core web features into unified web app", "Ensure complete mobile responsiveness at 390px width", "Verify accessibility and performance scores > 90"],
+      "expectedOutput": "Complete Production Web Application Capstone."
+    },
+    {
+      "day": 60, "domain": "Web Development", "title": "Final Portfolio Deployment & 60-Day Showcase", "timeEstimate": "~60 min",
+      "brief": "Publish your final web portfolio, deploy live demos, share your 60-day achievements on LinkedIn, and celebrate!",
+      "requirements": ["Deploy public portfolio site to production URL", "Write complete developer documentation in README.md", "Publish 60-day Web Development Challenge LinkedIn Post"],
+      "expectedOutput": "Public Live Web Developer Portfolio & 60-Day Graduation Showcase."
+    }
+  ],
+  "dsa": [
+    {
+      "day": 1,
+      "domain": "DSA & Problem Solving",
+      "title": "Time & Space Complexity (Big-O Analysis)",
+      "timeEstimate": "~45 min",
+      "brief": "Master Big-O notation for calculating time and space complexities. Analyze O(1), O(log N), O(N), O(N log N), and O(N^2) algorithm bounds.",
+      "requirements": [
+        "Analyze code loops and determine Big-O time and space complexity",
+        "Write Python/JS functions demonstrating O(1), O(N), and O(N^2) growth",
+        "Document space complexity differences between iterative and recursive functions"
+      ],
+      "expectedOutput": "Big-O Algorithmic Complexity Cheat Sheet & Code Examples."
+    },
+    {
+      "day": 2,
+      "domain": "DSA & Problem Solving",
+      "title": "Array Operations & Memory Layout",
+      "timeEstimate": "~45 min",
+      "brief": "Understand static vs dynamic arrays, memory contiguity, element indexing, and basic insertion/deletion array mechanics.",
+      "requirements": [
+        "Implement array reversal without using built-in methods",
+        "Find maximum and minimum elements in a single traversal pass",
+        "Calculate prefix sum array for instant range sum queries"
+      ],
+      "expectedOutput": "Array Mechanics & Traversal algorithm functions."
+    },
+    {
+      "day": 3,
+      "domain": "DSA & Problem Solving",
+      "title": "Two-Pointer Technique: Basics",
+      "timeEstimate": "~45 min",
+      "brief": "Solve array and string problems efficiently in O(N) time using converging two-pointer approaches.",
+      "requirements": [
+        "Solve Two Sum on a sorted array using left/right pointers",
+        "Check if a string is a Palindrome ignoring alphanumeric characters",
+        "Move all Zeros to the end of array in-place"
+      ],
+      "expectedOutput": "Two-Pointer Algorithm implementations with test cases."
+    },
+    {
+      "day": 4,
+      "domain": "DSA & Problem Solving",
+      "title": "Sliding Window Technique: Fixed Size",
+      "timeEstimate": "~45 min",
+      "brief": "Optimize subarray problems from O(N^2) to O(N) using fixed-size sliding window computation.",
+      "requirements": [
+        "Find maximum sum of a contiguous subarray of size K",
+        "Find first negative integer in every window of size K",
+        "Analyze time complexity improvement over naive nested loops"
+      ],
+      "expectedOutput": "Fixed Sliding Window algorithms with passing assertions."
+    },
+    {
+      "day": 5,
+      "domain": "DSA & Problem Solving",
+      "title": "Sliding Window Technique: Variable Size",
+      "timeEstimate": "~45 min",
+      "brief": "Master variable-size sliding windows using expansion and contraction pointer logic.",
+      "requirements": [
+        "Find length of longest subarray with sum equal to K",
+        "Find longest substring without repeating characters",
+        "Handle edge cases (empty strings, single characters)"
+      ],
+      "expectedOutput": "Variable Sliding Window problem solutions."
+    },
+    {
+      "day": 6,
+      "domain": "DSA & Problem Solving",
+      "title": "String Manipulation & Hashing",
+      "timeEstimate": "~45 min",
+      "brief": "Solve string manipulation problems using frequency arrays and hash map lookups.",
+      "requirements": [
+        "Determine if two strings are Valid Anagrams",
+        "Find first non-repeating character in a string",
+        "Group anagrams together from an array of strings"
+      ],
+      "expectedOutput": "Hash Map String Problem algorithms."
+    },
+    {
+      "day": 7,
+      "domain": "DSA & Problem Solving",
+      "title": "Fast & Slow Pointer Technique (Floyd's Cycle)",
+      "timeEstimate": "~45 min",
+      "brief": "Detect cycles in sequences and linked lists using hare and tortoise fast/slow pointers.",
+      "requirements": [
+        "Implement Happy Number algorithm using fast/slow pointers",
+        "Find middle element of an array sequence in single pass",
+        "Explain Floyd's cycle detection proof"
+      ],
+      "expectedOutput": "Fast & Slow Pointers algorithm implementation."
+    },
+    {
+      "day": 8,
+      "domain": "DSA & Problem Solving",
+      "title": "Binary Search: Classic & Modified Bounds",
+      "timeEstimate": "~45 min",
+      "brief": "Master logarithmic O(log N) binary search on sorted arrays, including lower and upper bound variants.",
+      "requirements": [
+        "Implement iterative Binary Search for target element",
+        "Find First and Last Position of Element in Sorted Array",
+        "Solve Search in Rotated Sorted Array"
+      ],
+      "expectedOutput": "Binary Search algorithm library with edge case tests."
+    },
+    {
+      "day": 9,
+      "domain": "DSA & Problem Solving",
+      "title": "Binary Search on Answer Space",
+      "timeEstimate": "~45 min",
+      "brief": "Apply binary search to monotonic decision functions to solve optimization problems.",
+      "requirements": [
+        "Solve 'Koko Eating Bananas' rate optimization problem",
+        "Find Square Root of integer using binary search without math.sqrt",
+        "Determine monotonic feasibility condition function"
+      ],
+      "expectedOutput": "Binary Search on Answer Space algorithms."
+    },
+    {
+      "day": 10,
+      "domain": "DSA & Problem Solving",
+      "title": "Basic Sorting Algorithms: Bubble, Selection & Insertion",
+      "timeEstimate": "~45 min",
+      "brief": "Implement foundational O(N^2) sorting algorithms and understand stability and in-place swaps.",
+      "requirements": [
+        "Implement Bubble Sort with early exit optimization flag",
+        "Implement Selection Sort and Insertion Sort",
+        "Count number of swaps performed for each sorting method"
+      ],
+      "expectedOutput": "O(N^2) Sorting Algorithm Suite with performance comparisons."
+    },
+    {
+      "day": 11,
+      "domain": "DSA & Problem Solving",
+      "title": "Divide & Conquer: Merge Sort & Quick Sort",
+      "timeEstimate": "~45 min",
+      "brief": "Master recursive divide and conquer sorting algorithms operating in O(N log N) time.",
+      "requirements": [
+        "Implement Merge Sort recursively with helper merge step",
+        "Implement Quick Sort using Lomuto or Hoare partition scheme",
+        "Compare memory usage between Merge Sort and Quick Sort"
+      ],
+      "expectedOutput": "Merge Sort and Quick Sort algorithm implementations."
+    },
+    {
+      "day": 12,
+      "domain": "DSA & Problem Solving",
+      "title": "Stack & Queue Implementation from Scratch",
+      "timeEstimate": "~60 min",
+      "brief": "Build foundational Linear Data Structures: Stack (LIFO) and Queue (FIFO) from scratch using arrays and linked node pointers.",
+      "requirements": [
+        "Implement Stack class with push(), pop(), peek(), isEmpty() methods",
+        "Implement Queue class with enqueue(), dequeue(), peek() methods",
+        "Solve 'Valid Parentheses' problem using your custom Stack"
+      ],
+      "expectedOutput": "Custom Stack & Queue Data Structure implementations with unit tests."
+    },
+    {
+      "day": 13,
+      "domain": "DSA & Problem Solving",
+      "title": "Monotonic Stack Problems",
+      "timeEstimate": "~45 min",
+      "brief": "Use monotonic stacks to solve Next Greater Element and span problems in linear O(N) time.",
+      "requirements": [
+        "Solve Next Greater Element I problem",
+        "Solve Daily Temperatures problem using monotonic stack",
+        "Calculate Stock Span Problem using stack data structure"
+      ],
+      "expectedOutput": "Monotonic Stack algorithm solutions."
+    },
+    {
+      "day": 14,
+      "domain": "DSA & Problem Solving",
+      "title": "Singly Linked List Implementation & Manipulation",
+      "timeEstimate": "~45 min",
+      "brief": "Build a Singly Linked List data structure with head pointers, node insertion, deletion, and reversal.",
+      "requirements": [
+        "Define Node class and LinkedList class",
+        "Implement insertAtHead, insertAtTail, deleteNode methods",
+        "Reverse a Linked List in-place in O(N) time and O(1) space"
+      ],
+      "expectedOutput": "Singly Linked List Data Structure implementation."
+    },
+    {
+      "day": 15,
+      "domain": "DSA & Problem Solving",
+      "title": "Doubly Linked Lists & Cycle Detection",
+      "timeEstimate": "~45 min",
+      "brief": "Work with Doubly Linked Lists (prev/next pointers) and detect cycles in linked list nodes.",
+      "requirements": [
+        "Implement Doubly Linked List with prev and next node pointers",
+        "Detect Linked List Cycle using Floyd's Cycle Finding algorithm",
+        "Remove N-th Node From End of List"
+      ],
+      "expectedOutput": "Doubly Linked List & Cycle Detection algorithms."
+    },
+    {
+      "day": 16, "domain": "DSA & Problem Solving", "title": "Recursion Fundamentals & Call Stack", "timeEstimate": "~45 min",
+      "brief": "Understand recursive base cases, inductive steps, call stack execution, and stack overflow risks.",
+      "requirements": ["Compute Factorial and Fibonacci recursively", "Print N to 1 and 1 to N using recursion", "Trace call stack execution depth"],
+      "expectedOutput": "Recursive Function Suite with traced call stacks."
+    },
+    {
+      "day": 17, "domain": "DSA & Problem Solving", "title": "Backtracking: Subsets & Combinations", "timeEstimate": "~45 min",
+      "brief": "Explore decision state trees to generate all subsets and combination sets using backtracking.",
+      "requirements": ["Generate all Subsets (Power Set) of an array", "Generate Combinations of size K from 1 to N", "Draw decision tree for backtracking recursion"],
+      "expectedOutput": "Backtracking Subsets & Combinations generator."
+    },
+    {
+      "day": 18, "domain": "DSA & Problem Solving", "title": "Backtracking: Permutations & N-Queens Concept", "timeEstimate": "~45 min",
+      "brief": "Solve permutation problems and constraint placement puzzles using recursive backtracking.",
+      "requirements": ["Generate all Permutations of an array of distinct integers", "Solve Word Search grid problem", "Implement N-Queens constraint check function"],
+      "expectedOutput": "Backtracking Permutations & Grid Solver algorithms."
+    },
+    {
+      "day": 19, "domain": "DSA & Problem Solving", "title": "Binary Tree Traversals (Pre, In, Post, Level-Order)", "timeEstimate": "~45 min",
+      "brief": "Build Binary Tree node structures and implement Depth-First (DFS) and Breadth-First (BFS) traversals.",
+      "requirements": ["Implement Preorder, Inorder, and Postorder recursive traversals", "Implement Level-Order BFS traversal using Queue", "Compute Maximum Depth of Binary Tree"],
+      "expectedOutput": "Binary Tree Data Structure & Traversal suite."
+    },
+    {
+      "day": 20, "domain": "DSA & Problem Solving", "title": "Binary Search Tree (BST) Operations", "timeEstimate": "~45 min",
+      "brief": "Understand BST ordering properties: search, insertion, and deletion of tree nodes in O(log N).",
+      "requirements": ["Implement BST Search and Insert methods", "Validate if a Binary Tree is a valid BST", "Find Lowest Common Ancestor (LCA) in BST"],
+      "expectedOutput": "Binary Search Tree Data Structure operations."
+    },
+    {
+      "day": 21, "domain": "DSA & Problem Solving", "title": "Tree Path Problems & Tree DP Basics", "timeEstimate": "~45 min",
+      "brief": "Solve path sum and tree property problems using recursive bottom-up tree evaluation.",
+      "requirements": ["Solve Path Sum I (root to leaf target sum)", "Calculate Diameter of Binary Tree", "Determine if a Binary Tree is Height-Balanced"],
+      "expectedOutput": "Binary Tree Path & Diameter algorithms."
+    },
+    {
+      "day": 22, "domain": "DSA & Problem Solving", "title": "Priority Queue & Binary Heap Basics", "timeEstimate": "~45 min",
+      "brief": "Master Min-Heap and Max-Heap structures for priority order operations in O(log N) time.",
+      "requirements": ["Implement Min-Heap with bubbleUp and bubbleDown methods", "Solve 'Kth Largest Element in an Array' using Priority Queue", "Top K Frequent Elements algorithm"],
+      "expectedOutput": "Binary Heap & Priority Queue implementation."
+    },
+    {
+      "day": 23, "domain": "DSA & Problem Solving", "title": "Trie (Prefix Tree) Data Structure", "timeEstimate": "~45 min",
+      "brief": "Build a Trie (Prefix Tree) for ultra-fast O(L) string insertion, exact search, and prefix matching.",
+      "requirements": ["Define TrieNode class with children dictionary and isEndOfWord flag", "Implement insert(word), search(word), startsWith(prefix) methods", "Build autocomplete search suggestion tool"],
+      "expectedOutput": "Trie Data Structure & Autocomplete Engine."
+    },
+    {
+      "day": 24, "domain": "DSA & Problem Solving", "title": "Graph Representations: Adjacency List & Matrix", "timeEstimate": "~45 min",
+      "brief": "Represent directed and undirected graphs using Adjacency List and Adjacency Matrix representations.",
+      "requirements": ["Build Graph class supporting directed/undirected edges", "Implement addVertex() and addEdge() methods", "Print graph adjacency list structure"],
+      "expectedOutput": "Graph Data Structure Representation module."
+    },
+    {
+      "day": 25, "domain": "DSA & Problem Solving", "title": "Graph Traversal: Breadth-First Search (BFS)", "timeEstimate": "~45 min",
+      "brief": "Traverse graphs level by level using BFS queue exploration to find shortest path in unweighted graphs.",
+      "requirements": ["Implement Graph BFS traversal starting from source node", "Compute Shortest Path distance in unweighted graph", "Track visited node set to prevent infinite loops"],
+      "expectedOutput": "Graph BFS Traversal algorithm."
+    },
+    {
+      "day": 26, "domain": "DSA & Problem Solving", "title": "Graph Traversal: Depth-First Search (DFS)", "timeEstimate": "~45 min",
+      "brief": "Explore graph branches deeply using recursive DFS traversal and connected components counting.",
+      "requirements": ["Implement Graph DFS traversal recursively", "Count Number of Connected Components in undirected graph", "Detect Cycle in Undirected Graph using DFS"],
+      "expectedOutput": "Graph DFS Traversal & Cycle Detection algorithm."
+    },
+    {
+      "day": 27, "domain": "DSA & Problem Solving", "title": "2D Grid Graph Traversal (Islands Problems)", "timeEstimate": "~45 min",
+      "brief": "Apply BFS/DFS traversals to 2D matrix grids to solve flood fill and island counting problems.",
+      "requirements": ["Solve 'Number of Islands' 2D grid matrix problem", "Solve Flood Fill algorithm", "Compute Max Area of Island"],
+      "expectedOutput": "2D Grid Graph Algorithms Suite."
+    },
+    {
+      "day": 28, "domain": "DSA & Problem Solving", "title": "Topological Sort & Kahn's Algorithm (DAG)", "timeEstimate": "~45 min",
+      "brief": "Order Directed Acyclic Graph (DAG) dependencies using Kahn's algorithm (indegree queue BFS).",
+      "requirements": ["Solve Course Schedule I & II dependency ordering problem", "Calculate indegrees for all graph vertices", "Detect cycle in directed graph using topological sort"],
+      "expectedOutput": "Topological Sort & Course Dependency Solver."
+    },
+    {
+      "day": 29, "domain": "DSA & Problem Solving", "title": "Disjoint Set Union (DSU / Union-Find)", "timeEstimate": "~45 min",
+      "brief": "Master Union-Find data structure with Path Compression and Union by Rank optimizations.",
+      "requirements": ["Implement DSU class with find() and union() methods", "Apply Path Compression and Union by Rank", "Detect cycle in undirected graph using DSU"],
+      "expectedOutput": "Disjoint Set Union (DSU) Data Structure implementation."
+    },
+    {
+      "day": 30, "domain": "DSA & Problem Solving", "title": "Milestone: Data Structures Core Assessment", "timeEstimate": "~60 min",
+      "brief": "Synthesize knowledge of trees, heaps, stacks, queues, and graphs into a comprehensive DSA benchmark.",
+      "requirements": ["Solve 5 mixed data structure problems under timed constraints", "Document time and space complexities for each solution", "Verify 100% passing test cases"],
+      "expectedOutput": "Data Structures Benchmark Problem Suite."
+    },
+    {
+      "day": 31, "domain": "DSA & Problem Solving", "title": "Shortest Path: Dijkstra's Algorithm", "timeEstimate": "~45 min",
+      "brief": "Find single-source shortest paths in non-negative weighted graphs using Dijkstra's algorithm with Min-Heap.",
+      "requirements": ["Implement Dijkstra's algorithm using Priority Queue (Min-Heap)", "Calculate shortest path distance to all reachable nodes", "Handle disconnected graph components"],
+      "expectedOutput": "Dijkstra's Shortest Path Graph algorithm."
+    },
+    {
+      "day": 32, "domain": "DSA & Problem Solving", "title": "Minimum Spanning Tree (Kruskal's & Prim's)", "timeEstimate": "~45 min",
+      "brief": "Connect all graph vertices with minimum total edge weight using Kruskal's algorithm (DSU) and Prim's algorithm.",
+      "requirements": ["Implement Kruskal's algorithm using DSU and sorted edge list", "Compute total weight of Minimum Spanning Tree", "Verify no cycles created in MST"],
+      "expectedOutput": "Minimum Spanning Tree (MST) algorithms."
+    },
+    {
+      "day": 33, "domain": "DSA & Problem Solving", "title": "Dynamic Programming: Intro & Fibonacci (Memoization vs Tabulation)", "timeEstimate": "~45 min",
+      "brief": "Transition from brute force recursion to Dynamic Programming using Top-Down Memoization and Bottom-Up Tabulation.",
+      "requirements": ["Solve Fibonacci using Top-Down Memoization (recursion + memo dict)", "Solve Fibonacci using Bottom-Up Tabulation (DP table array)", "Optimize space complexity to O(1)"],
+      "expectedOutput": "Dynamic Programming Intro & Space Optimization notebook."
+    },
+    {
+      "day": 34, "domain": "DSA & Problem Solving", "title": "DP: Climbing Stairs & Min Cost Climbing Stairs", "timeEstimate": "~45 min",
+      "brief": "Solve 1D step-counting dynamic programming state transitions.",
+      "requirements": ["Solve Climbing Stairs problem (N steps using 1 or 2 step choices)", "Solve Min Cost Climbing Stairs problem", "Write clear DP state recurrence relation: DP[i] = min(...)"],
+      "expectedOutput": "1D Dynamic Programming Step Solver algorithms."
+    },
+    {
+      "day": 35, "domain": "DSA & Problem Solving", "title": "DP: House Robber I & II", "timeEstimate": "~45 min",
+      "brief": "Solve non-adjacent selection dynamic programming problems on linear and circular arrays.",
+      "requirements": ["Solve House Robber I (max sum of non-adjacent elements)", "Solve House Robber II (circular array arrangement)", "Trace state transitions"],
+      "expectedOutput": "House Robber Dynamic Programming solutions."
+    },
+    {
+      "day": 36, "domain": "DSA & Problem Solving", "title": "DP: Coin Change & Target Sum", "timeEstimate": "~45 min",
+      "brief": "Solve Unbounded Knapsack variant problems: minimum coins required to form target sum.",
+      "requirements": ["Solve Coin Change I (fewest coins to make amount)", "Formulate DP table initialization for impossible states (Infinity)", "Compute Coin Change II (number of combinations)"],
+      "expectedOutput": "Coin Change Dynamic Programming algorithms."
+    },
+    {
+      "day": 37, "domain": "DSA & Problem Solving", "title": "DP: 0/1 Knapsack Problem", "timeEstimate": "~45 min",
+      "brief": "Master classic 0/1 Knapsack problem where items can either be included or excluded.",
+      "requirements": ["Build 2D DP table: DP[i][w] = max value with first i items and weight w", "Optimize 2D DP table down to 1D space array", "Solve Partition Equal Subset Sum variant"],
+      "expectedOutput": "0/1 Knapsack Dynamic Programming solution."
+    },
+    {
+      "day": 38, "domain": "DSA & Problem Solving", "title": "DP on Strings: Longest Common Subsequence (LCS)", "timeEstimate": "~45 min",
+      "brief": "Find the longest common subsequence matching two strings using 2D DP table.",
+      "requirements": ["Construct 2D DP table for LCS of string text1 and text2", "Reconstruct and print the actual LCS string from DP table", "Solve Shortest Common Supersequence variant"],
+      "expectedOutput": "Longest Common Subsequence (LCS) DP algorithm."
+    },
+    {
+      "day": 39, "domain": "DSA & Problem Solving", "title": "DP on Strings: Edit Distance (Levenshtein)", "timeEstimate": "~45 min",
+      "brief": "Compute minimum insert, delete, and replace operations to transform string A to string B.",
+      "requirements": ["Formulate Edit Distance 2D state transition table", "Handle base cases (empty string transformations)", "Compute Edit Distance string alignment cost"],
+      "expectedOutput": "Edit Distance Dynamic Programming algorithm."
+    },
+    {
+      "day": 40, "domain": "DSA & Problem Solving", "title": "DP on Grids: Unique Paths & Minimum Path Sum", "timeEstimate": "~45 min",
+      "brief": "Navigate 2D matrix grids using dynamic programming state transitions.",
+      "requirements": ["Solve Unique Paths problem on M x N grid with obstacles", "Solve Minimum Path Sum from top-left to bottom-right grid cell", "Optimize space complexity to 1D array"],
+      "expectedOutput": "2D Grid Dynamic Programming Algorithms."
+    },
+    {
+      "day": 41, "domain": "DSA & Problem Solving", "title": "Longest Increasing Subsequence (LIS) & Binary Search O(N log N)", "timeEstimate": "~45 min",
+      "brief": "Solve LIS in O(N^2) using standard DP, then optimize to O(N log N) using Patience Sorting + Binary Search.",
+      "requirements": ["Implement O(N^2) DP LIS algorithm", "Optimize LIS to O(N log N) time using binary search on tail elements", "Solve Russian Doll Envelopes problem"],
+      "expectedOutput": "Longest Increasing Subsequence (LIS) O(N log N) algorithm."
+    },
+    {
+      "day": 42, "domain": "DSA & Problem Solving", "title": "Greedy Algorithms: Activity Selection & Interval Scheduling", "timeEstimate": "~45 min",
+      "brief": "Make locally optimal choices to solve global optimization problems using Greedy strategies.",
+      "requirements": ["Solve Activity Selection / Non-overlapping Intervals problem", "Sort intervals by end times for greedy selection", "Solve Fractional Knapsack problem"],
+      "expectedOutput": "Greedy Interval Scheduling Algorithms."
+    },
+    {
+      "day": 43, "domain": "DSA & Problem Solving", "title": "Interval Problems: Merge Intervals & Insert Interval", "timeEstimate": "~45 min",
+      "brief": "Manipulate 2D coordinate intervals: merging overlapping ranges and inserting new intervals.",
+      "requirements": ["Solve Merge Intervals problem by sorting start coordinates", "Solve Insert Interval into sorted non-overlapping list", "Handle boundary touches"],
+      "expectedOutput": "Interval Manipulation Algorithms."
+    },
+    {
+      "day": 44, "domain": "DSA & Problem Solving", "title": "Bit Manipulation Fundamentals", "timeEstimate": "~45 min",
+      "brief": "Master bitwise operators (AND, OR, XOR, NOT, left/right shifts) and bitmasking techniques.",
+      "requirements": ["Check if N is even/odd using bitwise AND", "Check if N is a Power of Two using (N & (N-1)) == 0", "Count set bits (Hamming Weight)"],
+      "expectedOutput": "Bit Manipulation Fundamentals functions."
+    },
+    {
+      "day": 45, "domain": "DSA & Problem Solving", "title": "Bit Manipulation: Single Number & Subsets", "timeEstimate": "~45 min",
+      "brief": "Utilize XOR property (A ^ A = 0) to find unique elements and bitmasks to generate power sets.",
+      "requirements": ["Solve Single Number problem using XOR accumulation in O(N) time and O(1) space", "Generate Subsets using bitmask integers from 0 to 2^N - 1", "Solve Single Number III (two unique numbers)"],
+      "expectedOutput": "XOR & Bitmasking Algorithm solutions."
+    },
+    {
+      "day": 46, "domain": "DSA & Problem Solving", "title": "Segment Tree Basics: Range Sum Queries", "timeEstimate": "~45 min",
+      "brief": "Build a Segment Tree for logarithmic O(log N) range query and point update operations.",
+      "requirements": ["Build Segment Tree array from input data", "Implement Range Sum Query in O(log N)", "Implement Point Update in O(log N)"],
+      "expectedOutput": "Segment Tree Data Structure implementation."
+    },
+    {
+      "day": 47, "domain": "DSA & Problem Solving", "title": "LRU Cache Data Structure Design", "timeEstimate": "~45 min",
+      "brief": "Design a Least Recently Used (LRU) Cache operating in O(1) time using Hash Map + Doubly Linked List.",
+      "requirements": ["Implement LRUCache class with get(key) and put(key, value) in O(1) time", "Maintain Doubly Linked List node ordering (Most Recently Used at head)", "Evict Least Recently Used node at tail when capacity exceeded"],
+      "expectedOutput": "LRU Cache Data Structure with passing performance unit tests."
+    },
+    {
+      "day": 48, "domain": "DSA & Problem Solving", "title": "LFU Cache & Advanced Cache Design", "timeEstimate": "~45 min",
+      "brief": "Design a Least Frequently Used (LFU) Cache in O(1) average time tracking access frequency counts.",
+      "requirements": ["Implement LFUCache supporting frequency bucket nodes", "Evict least frequently used item (and least recently used tie-breaker)", "Test edge capacity constraints"],
+      "expectedOutput": "LFU Cache Data Structure implementation."
+    },
+    {
+      "day": 49, "domain": "DSA & Problem Solving", "title": "String Matching: KMP Algorithm (Prefix Function)", "timeEstimate": "~45 min",
+      "brief": "Master Knuth-Morris-Pratt (KMP) string matching in linear O(N + M) time using Longest Prefix Suffix (LPS) array.",
+      "requirements": ["Compute LPS (Longest Prefix Suffix) array for pattern string", "Implement KMP string search avoiding redundant character comparisons", "Count total pattern occurrences in text"],
+      "expectedOutput": "KMP String Matching Algorithm implementation."
+    },
+    {
+      "day": 50, "domain": "DSA & Problem Solving", "title": "String Matching: Rabin-Karp & Rolling Hash", "timeEstimate": "~45 min",
+      "brief": "Search text patterns using rolling hash functions and modulo arithmetic.",
+      "requirements": ["Implement Rolling Hash function for window string", "Compare pattern hash value with sliding window hash", "Handle hash collisions cleanly"],
+      "expectedOutput": "Rabin-Karp Rolling Hash String Search algorithm."
+    },
+    {
+      "day": 51, "domain": "DSA & Problem Solving", "title": "System Design Prep: Data Structures for Scale", "timeEstimate": "~45 min",
+      "brief": "Explore scalable data structures used in system design: Consistent Hashing, Bloom Filters, and Rate Limiters.",
+      "requirements": ["Implement Bloom Filter using bit array and multiple hash functions", "Implement Consistent Hashing ring for server node assignment", "Analyze false positive rate of Bloom Filter"],
+      "expectedOutput": "Bloom Filter & Consistent Hashing System Design prototypes."
+    },
+    {
+      "day": 52, "domain": "DSA & Problem Solving", "title": "Hard DP: Matrix Chain Multiplication (MCM)", "timeEstimate": "~45 min",
+      "brief": "Solve interval dynamic programming matrix multiplication parenthesization problems.",
+      "requirements": ["Formulate MCM DP state: DP[i][j] = min scalar multiplications", "Solve Burst Balloons DP problem variant", "Trace optimal parenthesization"],
+      "expectedOutput": "Matrix Chain Multiplication DP solution."
+    },
+    {
+      "day": 53, "domain": "DSA & Problem Solving", "title": "Hard Graph: Tarjan's Strongly Connected Components & Bridges", "timeEstimate": "~45 min",
+      "brief": "Find critical connections (bridges) and articulation points in graphs using Tarjan's DFS low-link values.",
+      "requirements": ["Implement Tarjan's algorithm for finding Critical Connections in a Network", "Compute discovery times and lowest reachable times for nodes", "Identify bridge edges"],
+      "expectedOutput": "Tarjan's Graph Bridges & SCC Algorithm."
+    },
+    {
+      "day": 54, "domain": "DSA & Problem Solving", "title": "Hard Graph: Shortest Path All-Pairs (Floyd-Warshall)", "timeEstimate": "~45 min",
+      "brief": "Compute shortest paths between all pairs of vertices in weighted graphs using Floyd-Warshall O(V^3) DP.",
+      "requirements": ["Construct distance matrix for all vertex pairs", "Execute 3 nested loops updating dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])", "Detect negative weight cycles"],
+      "expectedOutput": "Floyd-Warshall All-Pairs Shortest Path algorithm."
+    },
+    {
+      "day": 55, "domain": "DSA & Problem Solving", "title": "Hard Tree: Heavy-Light Decomposition Concepts", "timeEstimate": "~45 min",
+      "brief": "Understand tree path query optimizations by decomposing trees into heavy and light chains.",
+      "requirements": ["Decompose tree into heavy child chains based on subtree size", "Flatten tree paths for segment tree range queries", "Analyze path query complexity reduction"],
+      "expectedOutput": "Tree Decomposition & Heavy-Light Analysis notebook."
+    },
+    {
+      "day": 56, "domain": "DSA & Problem Solving", "title": "Competitive Programming Speed & Edge Case Polish", "timeEstimate": "~45 min",
+      "brief": "Practice solving problem sets under strict time limits, focusing on integer overflow and boundary cases.",
+      "requirements": ["Solve 3 medium problem challenges in 45 minutes", "Handle integer overflow limits (32-bit vs 64-bit)", "Avoid TLE (Time Limit Exceeded) bottlenecks"],
+      "expectedOutput": "Timed Algorithmic Problem Solving suite."
+    },
+    {
+      "day": 57, "domain": "DSA & Problem Solving", "title": "Mock Technical Interview: Arrays & Strings Focus", "timeEstimate": "~45 min",
+      "brief": "Simulate technical coding interview rounds focusing on arrays, strings, sliding windows, and two pointers.",
+      "requirements": ["Solve 2 interview-style problems with live thinking commentary", "Analyze time/space trade-offs for initial vs optimized approach", "Write clean production-ready code"],
+      "expectedOutput": "Mock Technical Coding Round Problem Solutions."
+    },
+    {
+      "day": 58, "domain": "DSA & Problem Solving", "title": "Mock Technical Interview: Trees & Graphs Focus", "timeEstimate": "~45 min",
+      "brief": "Simulate technical coding interview rounds focusing on trees, graphs, traversals, and DSU.",
+      "requirements": ["Solve 2 tree/graph interview problems", "Explain recursion stack space and edge case constraints", "Verify solution accuracy"],
+      "expectedOutput": "Mock Technical Coding Round Tree/Graph Solutions."
+    },
+    {
+      "day": 59, "domain": "DSA & Problem Solving", "title": "Capstone: Ultimate 60-Day Algorithmic Benchmark", "timeEstimate": "~60 min",
+      "brief": "Complete a comprehensive 60-day algorithmic capstone assessment covering all data structures and design patterns.",
+      "requirements": ["Solve 5 hard/medium problems across different algorithmic domains", "Include full test suites and complexity analysis docs for each solution", "Verify 100% test pass rate"],
+      "expectedOutput": "Complete 60-Day DSA Algorithmic Capstone Repository."
+    },
+    {
+      "day": 60, "domain": "DSA & Problem Solving", "title": "Final Portfolio Showcase & Algorithmic Graduation", "timeEstimate": "~60 min",
+      "brief": "Publish your comprehensive DSA problem repository on GitHub, summarize your 60-day achievements on LinkedIn, and celebrate!",
+      "requirements": ["Organize GitHub repository with categorized solution folders and README docs", "Document key pattern templates (Two Pointers, Sliding Window, DP, BFS/DFS)", "Publish 60-Day DSA Challenge Completion post on LinkedIn"],
+      "expectedOutput": "Public 60-Day DSA Problem Repository & Graduation Showcase."
+    }
+  ],
+  "backend-development": [
+    {
+      "day": 1,
+      "domain": "Backend Development",
+      "title": "HTTP Protocol & REST API Fundamentals",
+      "timeEstimate": "~30 min",
+      "brief": "Understand client-server architecture, HTTP request methods (GET, POST, PUT, DELETE), status codes, headers, and body payloads.",
+      "requirements": [
+        "Learn HTTP status code ranges (2xx success, 4xx client errors, 5xx server errors)",
+        "Explore HTTP request headers (Content-Type, Authorization, Accept)",
+        "Test public API requests using cURL or Postman/Hoppscotch"
+      ],
+      "expectedOutput": "HTTP API Request & Protocol Analysis report."
+    },
+    {
+      "day": 2,
+      "domain": "Backend Development",
+      "title": "Node.js runtime & Express.js Hello World",
+      "timeEstimate": "~45 min",
+      "brief": "Set up your Node.js backend environment, initialize npm package, and build a basic Express HTTP server listening on port 3000.",
+      "requirements": [
+        "Initialize Node.js project using npm init -y",
+        "Install express package and configure app server instance",
+        "Define GET / endpoint returning JSON greeting response"
+      ],
+      "expectedOutput": "Express.js Hello World Backend HTTP server running locally."
+    },
+    {
+      "day": 3,
+      "domain": "Backend Development",
+      "title": "Express Routing & Query Parameters",
+      "timeEstimate": "~45 min",
+      "brief": "Build modular server routes handling URL path parameters (req.params) and search query parameters (req.query).",
+      "requirements": [
+        "Create routes for /api/users, /api/users/:id, and /api/search",
+        "Extract path parameter :id and query string ?category=tech",
+        "Return structured JSON payloads with status 200 OK"
+      ],
+      "expectedOutput": "Express Route Handler server supporting dynamic params and queries."
+    },
+    {
+      "day": 4,
+      "domain": "Backend Development",
+      "title": "Request Body Parsing & Input Validation",
+      "timeEstimate": "~45 min",
+      "brief": "Parse incoming JSON request payloads using express.json() middleware and validate input data types defensively.",
+      "requirements": [
+        "Configure express.json() middleware for body parsing",
+        "Create POST /api/users endpoint to handle user creation payloads",
+        "Return 400 Bad Request error if required name or email fields are missing"
+      ],
+      "expectedOutput": "Express POST API with payload parsing and error responses."
+    },
+    {
+      "day": 5,
+      "domain": "Backend Development",
+      "title": "Building In-Memory CRUD API",
+      "timeEstimate": "~45 min",
+      "brief": "Build a complete Create, Read, Update, Delete (CRUD) REST API storing resources in an in-memory data array.",
+      "requirements": [
+        "Implement GET /api/items (list items) and GET /api/items/:id (get single item)",
+        "Implement POST /api/items (create) and PUT /api/items/:id (update item)",
+        "Implement DELETE /api/items/:id (delete item) returning 204 No Content"
+      ],
+      "expectedOutput": "In-Memory RESTful CRUD API tested via Postman/cURL."
+    },
+    {
+      "day": 6,
+      "domain": "Backend Development",
+      "title": "Express Middleware Architecture",
+      "timeEstimate": "~45 min",
+      "brief": "Master custom Express middleware execution flow, req/res modification, logging, and next() control delegation.",
+      "requirements": [
+        "Write custom request logger middleware outputting HTTP method, path, timestamp",
+        "Write execution time measuring middleware (X-Response-Time)",
+        "Apply middleware globally using app.use()"
+      ],
+      "expectedOutput": "Express Server with custom logging & timing middleware."
+    },
+    {
+      "day": 7,
+      "domain": "Backend Development",
+      "title": "Centralized Error Handling Middleware",
+      "timeEstimate": "~45 min",
+      "brief": "Implement global centralized error handling middleware in Express to catch synchronous and asynchronous backend errors.",
+      "requirements": [
+        "Define custom AppError class inheriting from Error",
+        "Create 4-parameter error middleware function (err, req, res, next)",
+        "Return sanitized JSON error objects without leaking internal stack traces"
+      ],
+      "expectedOutput": "Express Backend with centralized error handling pipeline."
+    },
+    {
+      "day": 8,
+      "domain": "Backend Development",
+      "title": "Introduction to Databases & MongoDB / PostgreSQL Setup",
+      "timeEstimate": "~45 min",
+      "brief": "Set up a local or cloud database instance (MongoDB / PostgreSQL) and connect your backend service using client drivers.",
+      "requirements": [
+        "Install Mongoose ORM (MongoDB) or Prisma / pg driver (PostgreSQL)",
+        "Configure database connection string environment variables",
+        "Log successful database connection on server startup"
+      ],
+      "expectedOutput": "Backend Express application connected to database engine."
+    },
+    {
+      "day": 9,
+      "domain": "Backend Development",
+      "title": "Database Data Modeling & Schemas",
+      "timeEstimate": "~45 min",
+      "brief": "Define database schemas, data types, default values, required field constraints, and field validation rules.",
+      "requirements": [
+        "Define User and Product database schema models",
+        "Add validation constraints (min length, required fields, unique index)",
+        "Create database timestamps (createdAt, updatedAt)"
+      ],
+      "expectedOutput": "Database Schemas & Models definition module."
+    },
+    {
+      "day": 10,
+      "domain": "Backend Development",
+      "title": "Database CRUD Operations with ORM/ODM",
+      "timeEstimate": "~45 min",
+      "brief": "Refactor your Day 5 CRUD API to perform persistent database operations using your database ORM/ODM.",
+      "requirements": [
+        "Replace in-memory array storage with database queries (find, create, update, delete)",
+        "Handle database validation errors gracefully",
+        "Test persistent CRUD API endpoints"
+      ],
+      "expectedOutput": "Persistent Database-backed RESTful CRUD API."
+    },
+    {
+      "day": 11,
+      "domain": "Backend Development",
+      "title": "Environment Variables & Configuration (dotenv)",
+      "timeEstimate": "~45 min",
+      "brief": "Manage application secrets, API keys, and environment configs securely using dotenv and .env.example templates.",
+      "requirements": [
+        "Install dotenv package and create .env file for secrets",
+        "Create .env.example template for repository documentation",
+        "Ensure .env file is added to .gitignore to prevent secret leaks"
+      ],
+      "expectedOutput": "Secure Environment Configuration setup."
+    },
+    {
+      "day": 12,
+      "domain": "Backend Development",
+      "title": "Build a RESTful Task Management API",
+      "timeEstimate": "~60 min",
+      "brief": "Build a complete RESTful Task Management backend API with modular controllers, routes, input validation, and database persistence.",
+      "requirements": [
+        "Build CRUD routes for tasks (/api/v1/tasks)",
+        "Implement status filter queries (?status=pending&priority=high)",
+        "Add input payload validation and centralized error handling"
+      ],
+      "expectedOutput": "Full-Featured RESTful Task Management Backend API."
+    },
+    {
+      "day": 13,
+      "domain": "Backend Development",
+      "title": "Authentication Concepts: Password Hashing (bcrypt)",
+      "timeEstimate": "~45 min",
+      "brief": "Understand security concepts for storing user credentials securely using salt rounds and bcrypt password hashing.",
+      "requirements": [
+        "Install bcrypt / bcryptjs package",
+        "Hash plain text user passwords before saving to database (salt rounds = 10)",
+        "Compare candidate passwords during login using bcrypt.compare()"
+      ],
+      "expectedOutput": "Secure Password Hashing & Verification module."
+    },
+    {
+      "day": 14,
+      "domain": "Backend Development",
+      "title": "JWT (JSON Web Token) Authentication Flow",
+      "timeEstimate": "~45 min",
+      "brief": "Implement stateless user authentication using JSON Web Tokens (JWT) for signin, signup, and protected route access.",
+      "requirements": [
+        "Generate signed JWT tokens upon user login with expiration payload",
+        "Create authenticateToken middleware checking Authorization Bearer headers",
+        "Protect backend endpoints so only authenticated requests succeed"
+      ],
+      "expectedOutput": "JWT Authentication System with protected API routes."
+    },
+    {
+      "day": 15,
+      "domain": "Backend Development",
+      "title": "Role-Based Access Control (RBAC) Middleware",
+      "timeEstimate": "~45 min",
+      "brief": "Enforce authorization rules restricting API actions based on user roles (Admin, Student, Guest).",
+      "requirements": [
+        "Add role field to User model (default: 'student')",
+        "Create requireRole('admin') authorization middleware",
+        "Return 403 Forbidden status when user lacks required role permissions"
+      ],
+      "expectedOutput": "Role-Based Access Control (RBAC) API Authorization system."
+    },
+    {
+      "day": 16, "domain": "Backend Development", "title": "API Pagination, Sorting & Filtering", "timeEstimate": "~45 min",
+      "brief": "Implement pagination parameters (page, limit), sorting fields (sort=-createdAt), and filter queries for high-volume endpoints.",
+      "requirements": ["Parse page and limit query parameters", "Execute database queries using skip() and limit()", "Return metadata object with totalRecords and totalPages"],
+      "expectedOutput": "Paginated & Filterable REST API Endpoint."
+    },
+    {
+      "day": 17, "domain": "Backend Development", "title": "Database Relationships: One-to-Many & Many-to-Many", "timeEstimate": "~45 min",
+      "brief": "Model relational foreign key associations and document references between database collections.",
+      "requirements": ["Connect User model to Tasks model via reference IDs", "Execute populated query joins (populate / JOIN)", "Return combined user and task JSON objects"],
+      "expectedOutput": "Relational Database Associations & Populated Query API."
+    },
+    {
+      "day": 18, "domain": "Backend Development", "title": "API Rate Limiting (express-rate-limit)", "timeEstimate": "~45 min",
+      "brief": "Protect backend services from brute-force attacks and abuse using HTTP rate limiting middleware.",
+      "requirements": ["Install express-rate-limit package", "Configure rate limit rule (max 100 requests per 15 mins per IP)", "Return 429 Too Many Requests status on breach"],
+      "expectedOutput": "Rate-Limited Security Protected Express Server."
+    },
+    {
+      "day": 19, "domain": "Backend Development", "title": "CORS & Security Headers (Helmet.js)", "timeEstimate": "~45 min",
+      "brief": "Secure backend headers using Helmet.js and configure Cross-Origin Resource Sharing (CORS) policies.",
+      "requirements": ["Install helmet and cors packages", "Configure CORS origin whitelist allowed domains", "Set security headers (X-Frame-Options, Content-Security-Policy)"],
+      "expectedOutput": "CORS & Security Hardened Backend Server."
+    },
+    {
+      "day": 20, "domain": "Backend Development", "title": "File Upload Backend API (Multer)", "timeEstimate": "~45 min",
+      "brief": "Accept multipart/form-data file uploads and save media files to local disk or cloud storage.",
+      "requirements": ["Install multer package for handling file uploads", "Create POST /api/upload endpoint for profile avatar images", "Validate file MIME types (JPEG/PNG only) and 5MB size limit"],
+      "expectedOutput": "Backend File Upload REST API Endpoint."
+    },
+    {
+      "day": 21, "domain": "Backend Development", "title": "Unit Testing Backend APIs (Jest & Supertest)", "timeEstimate": "~45 min",
+      "brief": "Write automated API integration tests verifying HTTP endpoints, response status codes, and JSON bodies.",
+      "requirements": ["Install jest and supertest packages", "Write test suite testing GET, POST, DELETE endpoints", "Assert HTTP status codes and response schemas"],
+      "expectedOutput": "Automated Backend API Test Suite passing clean assertions."
+    },
+    {
+      "day": 22, "domain": "Backend Development", "title": "Database Transactions & Atomic Operations", "timeEstimate": "~45 min",
+      "brief": "Ensure data integrity across multi-step operations using database ACID transactions.",
+      "requirements": ["Implement database transaction session", "Execute multi-step updates inside transaction block", "Roll back transaction on failure"],
+      "expectedOutput": "Database ACID Transaction Handler module."
+    },
+    {
+      "day": 23, "domain": "Backend Development", "title": "Caching Layer with Redis", "timeEstimate": "~45 min",
+      "brief": "Speed up API response times by caching frequent read queries in Redis key-value memory.",
+      "requirements": ["Connect backend server to Redis client instance", "Check Redis cache before querying database", "Set TTL expiration on cached keys"],
+      "expectedOutput": "Redis Cached Backend REST API Endpoint."
+    },
+    {
+      "day": 24, "domain": "Backend Development", "title": "Building a WebSockets Real-Time Backend", "timeEstimate": "~45 min",
+      "brief": "Build a real-time bidirectional WebSocket server using Socket.io or ws package.",
+      "requirements": ["Configure Socket.io server listening on HTTP instance", "Broadcast events to connected client rooms", "Handle connection/disconnection logs"],
+      "expectedOutput": "Real-Time WebSocket Server Application."
+    },
+    {
+      "day": 25, "domain": "Backend Development", "title": "Background Job Processing (BullMQ / Redis)", "timeEstimate": "~45 min",
+      "brief": "Offload long-running background tasks (sending emails, image processing) to asynchronous job queues.",
+      "requirements": ["Configure BullMQ background job queue with Redis", "Enqueue email task payload from API handler", "Process background jobs in worker thread"],
+      "expectedOutput": "Asynchronous Background Job Queue Processing system."
+    },
+    {
+      "day": 26, "domain": "Backend Development", "title": "API Documentation with Swagger / OpenAPI", "timeEstimate": "~45 min",
+      "brief": "Generate interactive OpenAPI / Swagger documentation UI for your backend endpoints.",
+      "requirements": ["Install swagger-ui-express package", "Write OpenAPI 3.0 YAML/JSON specification for endpoints", "Serve interactive Swagger UI at /api-docs"],
+      "expectedOutput": "Interactive Swagger API Documentation UI."
+    },
+    {
+      "day": 27, "domain": "Backend Development", "title": "TypeScript Migration for Backend Applications", "timeEstimate": "~45 min",
+      "brief": "Migrate your Express backend codebase to TypeScript for strict type safety across controllers and routes.",
+      "requirements": ["Install typescript, @types/node, @types/express", "Configure tsconfig.json build settings", "Add interface types for Request and Response objects"],
+      "expectedOutput": "Type-Safe TypeScript Express Backend Application."
+    },
+    {
+      "day": 28, "domain": "Backend Development", "title": "FastAPI Intro (Alternative Python Backend Track)", "timeEstimate": "~45 min",
+      "brief": "Explore high-performance Python backend development using FastAPI and Pydantic schemas.",
+      "requirements": ["Install fastapi and uvicorn server", "Define GET and POST async route endpoints", "Test auto-generated Swagger UI docs at /docs"],
+      "expectedOutput": "FastAPI Web Application backend server."
+    },
+    {
+      "day": 29, "domain": "Backend Development", "title": "Django REST Framework (DRF) Basics", "timeEstimate": "~45 min",
+      "brief": "Build RESTful APIs in Python using Django web framework and Django REST Framework serializers.",
+      "requirements": ["Set up Django project and app instance", "Define Django database Model and ModelSerializer", "Build ViewSet routes for API endpoints"],
+      "expectedOutput": "Django REST Framework (DRF) API Backend."
+    },
+    {
+      "day": 30, "domain": "Backend Development", "title": "Milestone: Full-Stack Backend Service Portfolio", "timeEstimate": "~60 min",
+      "brief": "Synthesize auth, database modeling, CRUD operations, rate limiting, and docs into a flagship backend service.",
+      "requirements": ["Assemble complete multi-route API service codebase", "Verify 100% test coverage for core routes", "Publish public GitHub repository with comprehensive README"],
+      "expectedOutput": "Flagship Backend API Service Repository."
+    },
+    {
+      "day": 31, "domain": "Backend Development", "title": "Database Indexing & Query Optimization", "timeEstimate": "~45 min",
+      "brief": "Optimize database query performance using single-field and compound indexes.",
+      "requirements": ["Create database index on frequently searched columns", "Analyze query execution plans (EXPLAIN ANALYZE)", "Measure query speedup before and after index creation"],
+      "expectedOutput": "Database Query Optimization & Indexing report."
+    },
+    {
+      "day": 32, "domain": "Backend Development", "title": "OAuth 2.0 & Social Login Integration", "timeEstimate": "~45 min",
+      "brief": "Implement Passport.js Google / GitHub OAuth 2.0 social authentication flow.",
+      "requirements": ["Configure Passport.js OAuth strategy", "Handle callback authorization code exchange", "Issue JWT session token for authenticated social users"],
+      "expectedOutput": "OAuth 2.0 Social Authentication integration."
+    },
+    {
+      "day": 33, "domain": "Backend Development", "title": "Webhook Receivers & Payment Gateways", "timeEstimate": "~45 min",
+      "brief": "Receive asynchronous webhooks from third-party services (Razorpay / Stripe) securely.",
+      "requirements": ["Create POST /api/webhooks endpoint", "Verify webhook signature HMAC hash secret", "Process payment success event payload"],
+      "expectedOutput": "Verified Webhook Handling API Endpoint."
+    },
+    {
+      "day": 34, "domain": "Backend Development", "title": "GraphQL Server Setup (Apollo Server)", "timeEstimate": "~45 min",
+      "brief": "Build a GraphQL API server using Apollo Server, schema type definitions, and resolvers.",
+      "requirements": ["Define GraphQL typeDefs schema for resources", "Write Query and Mutation resolvers", "Test queries via Apollo Sandbox Explorer"],
+      "expectedOutput": "Apollo GraphQL API Server."
+    },
+    {
+      "day": 35, "domain": "Backend Development", "title": "Microservices Communication: REST vs gRPC", "timeEstimate": "~45 min",
+      "brief": "Understand inter-service communication patterns: synchronous REST vs protocol buffer gRPC.",
+      "requirements": ["Define .proto Protocol Buffer schema definition", "Build gRPC service handler module", "Compare binary serialization vs JSON overhead"],
+      "expectedOutput": "gRPC Inter-Service Communication prototype."
+    },
+    {
+      "day": 36, "domain": "Backend Development", "title": "Message Brokers with RabbitMQ / Kafka", "timeEstimate": "~45 min",
+      "brief": "Implement pub/sub event-driven architecture using message queues.",
+      "requirements": ["Connect publisher backend service to message broker", "Publish event message payload to topic queue", "Consume event payload in worker service"],
+      "expectedOutput": "Event-Driven Message Broker Integration."
+    },
+    {
+      "day": 37, "domain": "Backend Development", "title": "Logging & Observability (Winston / Morgan)", "timeEstimate": "~45 min",
+      "brief": "Implement structured JSON logging with correlation IDs for distributed tracing.",
+      "requirements": ["Configure Winston logger with stream transports", "Add unique request correlation ID middleware", "Log error stacks and metadata as structured JSON"],
+      "expectedOutput": "Structured JSON Logging System."
+    },
+    {
+      "day": 38, "domain": "Backend Development", "title": "API Gateway Patterns (Kong / Ocelot)", "timeEstimate": "~45 min",
+      "brief": "Implement API Gateway reverse proxy for routing client requests to downstream microservices.",
+      "requirements": ["Configure API Gateway proxy route rules", "Handle request authentication at Gateway layer", "Forward sanitized requests to internal microservices"],
+      "expectedOutput": "API Gateway Proxy Architecture setup."
+    },
+    {
+      "day": 39, "domain": "Backend Development", "title": "Database Migration Management (Prisma / Knex)", "timeEstimate": "~45 min",
+      "brief": "Manage database schema evolutions cleanly using migration scripts and rollback strategies.",
+      "requirements": ["Generate database migration script for schema update", "Apply migration upward to database", "Test rollback execution command"],
+      "expectedOutput": "Database Migration System setup."
+    },
+    {
+      "day": 40, "domain": "Backend Development", "title": "Health Check & Readiness Endpoints", "timeEstimate": "~45 min",
+      "brief": "Build /healthz and /ready endpoints monitoring database and cache connectivity for cloud orchestration.",
+      "requirements": ["Create GET /healthz endpoint checking DB status", "Return HTTP 200 when healthy or HTTP 503 when degraded", "Test response times"],
+      "expectedOutput": "Health Check & Diagnostics API endpoints."
+    },
+    {
+      "day": 41, "domain": "Backend Development", "title": "Session Management & Cookies (express-session)", "timeEstimate": "~45 min",
+      "brief": "Implement stateful server sessions using HTTP-only secure cookies and Redis session store.",
+      "requirements": ["Configure express-session with connect-redis", "Set HttpOnly, Secure, and SameSite cookie attributes", "Handle user session logout"],
+      "expectedOutput": "Stateful Redis Session Management system."
+    },
+    {
+      "day": 42, "domain": "Backend Development", "title": "Load Balancing Concepts (Nginx Proxy)", "timeEstimate": "~45 min",
+      "brief": "Configure Nginx as a reverse proxy load balancer distributing traffic across multiple backend instances.",
+      "requirements": ["Write nginx.conf proxy configuration", "Configure round-robin upstream server instances", "Test failover handling"],
+      "expectedOutput": "Nginx Reverse Proxy & Load Balancer configuration."
+    },
+    {
+      "day": 43, "domain": "Backend Development", "title": "Building a Search Engine Integration (Elasticsearch)", "timeEstimate": "~45 min",
+      "brief": "Index documents and perform full-text fuzzy search using Elasticsearch / Meilisearch.",
+      "requirements": ["Index database records into search engine", "Execute full-text query search with highlighting", "Return relevant matching results"],
+      "expectedOutput": "Full-Text Search Engine API integration."
+    },
+    {
+      "day": 44, "domain": "Backend Development", "title": "Graceful Shutdown Handling", "timeEstimate": "~45 min",
+      "brief": "Handle SIGTERM and SIGINT OS signals to close database connections and finish active HTTP requests cleanly.",
+      "requirements": ["Listen for process.on('SIGTERM') signal", "Stop accepting new HTTP connections", "Close database connections before exiting process"],
+      "expectedOutput": "Graceful Shutdown Backend Process handler."
+    },
+    {
+      "day": 45, "domain": "Backend Development", "title": "Building a Multi-Tenant Backend System", "timeEstimate": "~45 min",
+      "brief": "Architect multi-tenant database isolation strategies (tenant ID column vs separate schemas).",
+      "requirements": ["Extract tenant identifier from request subdomain / header", "Scope database queries strictly to active tenant ID", "Prevent cross-tenant data leaks"],
+      "expectedOutput": "Multi-Tenant Backend Architecture isolation system."
+    },
+    {
+      "day": 46, "domain": "Backend Development", "title": "Serverless Functions (AWS Lambda / Vercel)", "timeEstimate": "~45 min",
+      "brief": "Deploy stateless backend API handlers as serverless functions.",
+      "requirements": ["Write serverless function event handler", "Configure serverless.yml or API routes", "Test local execution sandbox"],
+      "expectedOutput": "Serverless API Function deployment artifact."
+    },
+    {
+      "day": 47, "domain": "Backend Development", "title": "Backend Performance Benchmarking (Autocannon / k6)", "timeEstimate": "~45 min",
+      "brief": "Load test backend API endpoints using benchmarking tools to measure requests per second (RPS) and latency.",
+      "requirements": ["Execute autocannon load test script against API", "Measure P95 and P99 latency distribution", "Identify database connection pool bottlenecks"],
+      "expectedOutput": "Backend API Load Testing & Performance Report."
+    },
+    {
+      "day": 48, "domain": "Backend Development", "title": "Input Sanitization & Security Hardening", "timeEstimate": "~45 min",
+      "brief": "Protect backend services against SQL Injection, NoSQL Injection, and XSS attacks.",
+      "requirements": ["Sanitize user strings against MongoDB operator injection ($gt)", "Use parameterized SQL queries universally", "Sanitize output strings against XSS"],
+      "expectedOutput": "Security Hardened Backend API codebase."
+    },
+    {
+      "day": 49, "domain": "Backend Development", "title": "Building an API Key Management System", "timeEstimate": "~45 min",
+      "brief": "Issue, hash, and validate developer API keys for public REST API access.",
+      "requirements": ["Generate secure random API keys", "Hash and store API key tokens in database", "Validate incoming X-API-Key request headers"],
+      "expectedOutput": "Developer API Key Management & Authentication system."
+    },
+    {
+      "day": 50, "domain": "Backend Development", "title": "Dockerizing a Backend Microservice", "timeEstimate": "~45 min",
+      "brief": "Write Dockerfile and docker-compose.yml to launch backend server and database containers with a single command.",
+      "requirements": ["Write multi-stage Dockerfile for Node.js/Python backend", "Configure docker-compose.yml linking app and database containers", "Verify local container startup"],
+      "expectedOutput": "Docker Compose Multi-Container Backend Setup."
+    },
+    {
+      "day": 51, "domain": "Backend Development", "title": "CI/CD Pipeline Setup (GitHub Actions)", "timeEstimate": "~45 min",
+      "brief": "Build automated GitHub Actions workflows to lint, test, build, and deploy backend microservices on every git push.",
+      "requirements": ["Create .github/workflows/ci.yml configuration", "Configure steps: checkout, install, lint, test", "Verify workflow pass status on GitHub"],
+      "expectedOutput": "Automated GitHub Actions CI/CD Pipeline."
+    },
+    {
+      "day": 52, "domain": "Backend Development", "title": "Production Deployment to Cloud (Render / Railway / AWS)", "timeEstimate": "~45 min",
+      "brief": "Deploy your backend service to cloud platform environments with managed databases.",
+      "requirements": ["Deploy backend container service to Render/Railway", "Configure production environment secrets", "Verify public live API base URL"],
+      "expectedOutput": "Public Production Live Backend API Deployment."
+    },
+    {
+      "day": 53, "domain": "Backend Development", "title": "Sentry Error Monitoring & Alerting", "timeEstimate": "~45 min",
+      "brief": "Integrate Sentry SDK for real-time error tracking, exception capturing, and stack trace alerts.",
+      "requirements": ["Install @sentry/node SDK", "Capture unhandled promise rejections and 500 errors", "Verify error event reporting in Sentry dashboard"],
+      "expectedOutput": "Sentry Real-Time Error Tracking integration."
+    },
+    {
+      "day": 54, "domain": "Backend Development", "title": "Prometheus & Grafana Monitoring Metrics", "timeEstimate": "~45 min",
+      "brief": "Expose RED metrics (Rate, Errors, Duration) for Prometheus metrics scraping.",
+      "requirements": ["Install prom-client library", "Expose GET /metrics endpoint reporting HTTP request counts and durations", "Configure metric counters"],
+      "expectedOutput": "Prometheus Metrics Endpoint for Monitoring."
+    },
+    {
+      "day": 55, "domain": "Backend Development", "title": "Building a Notification Engine Service", "timeEstimate": "~45 min",
+      "brief": "Build a central notification backend engine delivering emails, push notifications, and SMS messages.",
+      "requirements": ["Construct NotificationService class supporting email/SMS providers", "Handle template rendering for notifications", "Log delivery success/failure statuses"],
+      "expectedOutput": "Central Notification Engine Backend Service."
+    },
+    {
+      "day": 56, "domain": "Backend Development", "title": "Feature Flags & Dynamic Configuration", "timeEstimate": "~45 min",
+      "brief": "Control feature exposure dynamically without redeploying code using feature flag configurations.",
+      "requirements": ["Implement FeatureFlag middleware checking flag status", "Toggle feature flags per user group", "Log feature flag evaluation results"],
+      "expectedOutput": "Feature Flag Dynamic Control System."
+    },
+    {
+      "day": 57, "domain": "Backend Development", "title": "Zero-Downtime Deployment Strategies", "timeEstimate": "~45 min",
+      "brief": "Understand Blue-Green deployments, Rolling updates, and Canary releases for uninterrupted server operation.",
+      "requirements": ["Configure zero-downtime rolling update settings", "Simulate traffic routing during version updates", "Document deployment rollback procedure"],
+      "expectedOutput": "Zero-Downtime Deployment Documentation & Configuration."
+    },
+    {
+      "day": 58, "domain": "Backend Development", "title": "Open Source Backend Contribution", "timeEstimate": "~45 min",
+      "brief": "Contribute a bug fix, documentation update, or test case to an open-source backend tool.",
+      "requirements": ["Fork open-source backend repository", "Understand project structure and run test suite", "Submit Pull Request with clear description"],
+      "expectedOutput": "Open-Source Backend Pull Request contribution."
+    },
+    {
+      "day": 59, "domain": "Backend Development", "title": "Capstone Project: Production Microservice Suite", "timeEstimate": "~60 min",
+      "brief": "Assemble a full-featured backend microservice suite with auth, database, queues, testing, and cloud deployment.",
+      "requirements": ["Integrate core backend architecture features", "Ensure 90%+ test coverage across API endpoints", "Publish comprehensive technical documentation in README.md"],
+      "expectedOutput": "Complete Production Backend Microservice Capstone."
+    },
+    {
+      "day": 60, "domain": "Backend Development", "title": "Final Portfolio Showcase & Public API Release", "timeEstimate": "~60 min",
+      "brief": "Publish your backend project suite on GitHub, release public API documentation, share your 60-day achievements on LinkedIn, and celebrate!",
+      "requirements": ["Finalize public GitHub repository and live API base URL", "Share Postman collection and Swagger UI links", "Publish 60-Day Backend Challenge Completion post on LinkedIn"],
+      "expectedOutput": "Public Live Backend API & 60-Day Graduation Showcase."
+    }
+  ]
+}

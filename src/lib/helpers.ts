@@ -32,10 +32,72 @@ export function getCurrentDayNumber(): number {
   return today?.day ?? 1;
 }
 
+import curriculumDataRaw from "@/data/mockData.json"; // keep if needed
+import curriculumJson from "@/data/curriculum.json";
+import type { CurriculumTask, Domain } from "./types";
+
+const curriculumData = curriculumJson as Record<string, CurriculumTask[]>;
+
+const DOMAIN_KEY_MAP: Record<Domain, string> = {
+  "Python": "python",
+  "AI/ML": "aiml",
+  "Web Development": "web-development",
+  "DSA & Problem Solving": "dsa",
+  "Backend Development": "backend-development",
+};
+
+export function getCurriculumTask(domain: Domain | string, dayNumber: number): CurriculumTask | null {
+  const key = DOMAIN_KEY_MAP[domain as Domain] || (typeof domain === "string" ? domain.toLowerCase().replace(/[^a-z0-9]/g, "-") : "");
+  const tasks = curriculumData[key];
+  if (!tasks || !Array.isArray(tasks)) {
+    return null;
+  }
+  const task = tasks.find((t) => t.day === dayNumber);
+  return task || null;
+}
+
 export function getRecentSubmissions(count: number = 3): Submission[] {
   return [...mockData.submissions]
     .sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime())
     .slice(0, count);
+}
+
+export function getDomainTask(domain: Domain, dayNumber: number): import("./types").DomainTask {
+  const curr = getCurriculumTask(domain, dayNumber);
+  if (curr) {
+    return {
+      day: dayNumber,
+      domain: domain,
+      title: curr.title,
+      description: curr.brief,
+      estimatedTime: curr.timeEstimate,
+      difficulty: dayNumber <= 15 ? "Easy" : dayNumber <= 40 ? "Medium" : "Hard",
+      skills: [domain, "Coding", "Public Proof"],
+      requirements: curr.requirements,
+      expectedOutput: curr.expectedOutput,
+    };
+  }
+
+  const baseDay = getDayData(dayNumber);
+  const title = baseDay ? baseDay.title : `Day ${dayNumber} Challenge`;
+  const description = baseDay ? baseDay.description : `Complete your daily ${domain} challenge project and push your work to GitHub and LinkedIn.`;
+
+  return {
+    day: dayNumber,
+    domain: domain,
+    title: title,
+    description: description,
+    estimatedTime: "~45 min",
+    difficulty: dayNumber <= 15 ? "Easy" : dayNumber <= 40 ? "Medium" : "Hard",
+    skills: [domain, "Coding", "Public Proof"],
+    requirements: [
+      `Complete the ${title} specification for the ${domain} track`,
+      "Write clean, modular, and documented code",
+      "Push code commit to GitHub repository",
+      "Post build progress update on LinkedIn"
+    ],
+    expectedOutput: `Verified code repository & public LinkedIn submission for Day ${dayNumber}`
+  };
 }
 
 // Simulated preview fetch — cycles through mock previews

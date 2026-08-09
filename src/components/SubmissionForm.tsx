@@ -6,6 +6,7 @@ import {
   simulateCommitPreviewFetch,
   simulateLinkedinPreviewFetch,
 } from "@/lib/helpers";
+import { useAuth } from "@/context/AuthContext";
 import CommitPreviewCard from "./CommitPreviewCard";
 import LinkedInPreviewCard from "./LinkedInPreviewCard";
 import ShimmerLoader from "./ShimmerLoader";
@@ -24,6 +25,7 @@ export default function SubmissionForm({
   dayNumber,
   onSubmit,
 }: SubmissionFormProps) {
+  const { user } = useAuth();
   const [githubUrl, setGithubUrl] = useState("");
   const [linkedinUrl, setLinkedinUrl] = useState("");
   const [commitPreview, setCommitPreview] = useState<CommitPreview | null>(null);
@@ -62,6 +64,31 @@ export default function SubmissionForm({
     []
   );
 
+  const handleAutoFillDemo = useCallback(async () => {
+    const slugName = user?.name ? user.name.toLowerCase().replace(/\s+/g, "-") : "student";
+    const demoGithub = `https://github.com/${slugName}/day-${dayNumber}-challenge/commit/a1b2c3d`;
+    const demoLinkedin = `https://linkedin.com/posts/${slugName}_day${dayNumber}-abtalks-activity-123456`;
+
+    setGithubUrl(demoGithub);
+    setLinkedinUrl(demoLinkedin);
+
+    setLoadingCommit(true);
+    setLoadingLinkedin(true);
+    setCommitPreview(null);
+    setLinkedinPreview(null);
+
+    const [cPreview, lPreview] = await Promise.all([
+      simulateCommitPreviewFetch(),
+      simulateLinkedinPreviewFetch(),
+    ]);
+
+    setCommitPreview(cPreview);
+    setLoadingCommit(false);
+
+    setLinkedinPreview(lPreview);
+    setLoadingLinkedin(false);
+  }, [user, dayNumber]);
+
   const handleSubmit = async () => {
     if (!bothPreviewsReady || !commitPreview || !linkedinPreview) return;
     setIsSubmitting(true);
@@ -77,17 +104,33 @@ export default function SubmissionForm({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-border pb-4 gap-3">
         <div>
-          <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
+          <h3 className="text-base font-bold text-text-primary flex items-center gap-2 flex-wrap">
             <span>Proof of Work Submission</span>
             <span className="px-2 py-0.5 rounded-full bg-accent/20 border border-accent/30 text-[10px] font-semibold text-accent-light">
               Day {dayNumber}
             </span>
           </h3>
-          <p className="text-xs text-text-muted mt-0.5">
+          <p className="text-xs text-text-muted mt-1 leading-relaxed">
             Paste your GitHub commit link and LinkedIn post link to unfurl live preview cards.
           </p>
+        </div>
+
+        {/* DEMO AUTO-FILL BUTTON & CAPTION */}
+        <div className="flex flex-col items-start sm:items-end shrink-0">
+          <button
+            type="button"
+            onClick={handleAutoFillDemo}
+            className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-accent-subtle/60 hover:bg-accent/30 border border-accent/40 text-accent-light text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
+            title="Auto-fills example URLs to preview the proof cards instantly"
+          >
+            <span>✨</span>
+            <span>Try Demo Data</span>
+          </button>
+          <span className="text-[10px] text-text-muted mt-1 font-medium">
+            Fills example URLs so you can see live preview instantly
+          </span>
         </div>
       </div>
 

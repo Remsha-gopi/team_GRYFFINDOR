@@ -1,3 +1,50 @@
+export type Domain =
+  | "Web Development"
+  | "AI/ML"
+  | "Python"
+  | "DSA & Problem Solving"
+  | "Backend Development";
+
+export interface User {
+  name: string;
+  email: string;
+  password?: string;
+  college: string;
+  domain: Domain;
+  currentDay: number;
+  streak: number;
+  longestStreak: number;
+  graceTokensRemaining: number;
+  totalGraceTokens: number;
+  completionPercent: number;
+  completedDays: number[];
+  completionDate?: string;
+}
+
+/** Unified task schema used across all 5 domains */
+export interface CurriculumTask {
+  day: number;
+  domain: string;
+  title: string;
+  timeEstimate: string;
+  brief: string;
+  requirements: string[];
+  expectedOutput: string;
+}
+
+/** Legacy interface kept for backward-compat with mockData.json domainTasks */
+export interface DomainTask {
+  day: number;
+  domain: Domain;
+  title: string;
+  description: string;
+  estimatedTime: string;
+  difficulty: string;
+  skills: string[];
+  requirements: string[];
+  expectedOutput: string;
+}
+
 export interface Student {
   name: string;
   streak: number;
@@ -48,4 +95,5 @@ export interface MockData {
   submissions: Submission[];
   mockCommitPreviews: CommitPreview[];
   mockLinkedinPreviews: LinkedinPreview[];
+  domainTasks: Record<string, DomainTask>;
 }

@@ -238,5 +238,55 @@
       "authorName": "Arjun Mehta",
       "timestamp": "2026-08-08T18:30:00Z"
     }
-  ]
+  ],
+  "domainTasks": {
+    "Web Development": {
+      "day": 12,
+      "domain": "Web Development",
+      "title": "Build a Kanban Task Board",
+      "description": "Create a drag-and-drop Kanban board with three columns: To Do, In Progress, Done. Each task card should show title, priority badge, and assignee. Implement drag-and-drop using modern JavaScript.",
+      "estimatedTime": "3 - 4 hrs",
+      "difficulty": "Medium",
+      "skills": ["HTML", "CSS", "JavaScript", "Drag API"],
+      "requirements": [
+        "Create 3 column layout (To Do, In Progress, Done)",
+        "Task cards with priority badges (High, Medium, Low)",
+        "Implement HTML5 Drag & Drop or React DND",
+        "Local state persistence for tasks"
+      ],
+      "expectedOutput": "Interactive drag & drop Kanban board application"
+    },
+    "AI/ML": {
+      "day": 12,
+      "domain": "AI/ML",
+      "title": "Build a Sentiment Analysis Classifier",
+      "description": "Build a text classification pipeline using a labeled dataset of product reviews. Train a Naive Bayes or Logistic Regression model to predict positive, negative, or neutral sentiment with confidence scores.",
+      "estimatedTime": "45 mins",
+      "difficulty": "Medium",
+      "skills": ["Python", "Scikit-Learn", "NLP", "Pandas"],
+      "requirements": [
+        "Load and preprocess clean product review dataset",
+        "TF-IDF vectorizer feature extraction",
+        "Train Naive Bayes / Logistic Regression classifier",
+        "Output sentiment prediction with confidence probability scores"
+      ],
+      "expectedOutput": "Python script / notebook with trained sentiment classifier & prediction function"
+    },
+    "Python": {
+      "day": 12,
+      "domain": "Python",
+      "title": "Build a CLI Expense Tracker",
+      "description": "Create a command-line interface tool to add, list, delete, and summarize daily expenses. Store records in a local JSON file, format terminal output in clean ASCII tables, and show category breakdowns.",
+      "estimatedTime": "45 mins",
+      "difficulty": "Medium",
+      "skills": ["Python", "CLI", "Argparse", "File I/O"],
+      "requirements": [
+        "Implement add, list, delete CLI subcommands with argparse",
+        "Persist records in local JSON/CSV file storage",
+        "Format terminal output into readable ASCII tables",
+        "Calculate total monthly expenses & category breakdown"
+      ],
+      "expectedOutput": "Executable Python CLI script (python expense.py add --amount 250 --category food)"
+    }
+  }
 }

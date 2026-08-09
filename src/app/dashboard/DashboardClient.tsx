@@ -6,31 +6,69 @@ import AppLayout from "@/components/AppLayout";
 import StreakBadge from "@/components/StreakBadge";
 import CommitPreviewCard from "@/components/CommitPreviewCard";
 import LinkedInPreviewCard from "@/components/LinkedInPreviewCard";
+import { useAuth } from "@/context/AuthContext";
 
 import mainData from "@/data/mockData.json";
-import newStudentData from "@/data/mockData.newStudent.json";
-import emptyProfileData from "@/data/mockData.emptyProfile.json";
+import type { MockData, DayEntry, Domain } from "@/lib/types";
+import { getDomainTask, getCurriculumTask } from "@/lib/helpers";
 
-import type { MockData, DayEntry } from "@/lib/types";
-
-const dataSets: Record<string, MockData> = {
-  normal: mainData as MockData,
-  new: newStudentData as MockData,
-  empty: emptyProfileData as MockData,
-};
+const mockData = mainData as unknown as MockData;
 
 export default function DashboardClient() {
-  const [activeDataset, setActiveDataset] = useState<string>("normal");
-  const [hoveredDay, setHoveredDay] = useState<DayEntry | null>(null);
+  const { user } = useAuth();
+  const [hoveredDay, setHoveredDay] = useState<{
+    day: number;
+    title: string;
+    description: string;
+    status: string;
+  } | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
-  const data = dataSets[activeDataset];
-  const { student, days, submissions } = data;
+  // Use signed-in user state or fallback to default Arjun Mehta state
+  const currentUser = user || {
+    name: "Arjun Mehta",
+    email: "arjun@bits-pilani.ac.in",
+    college: "BITS Pilani",
+    domain: "Web Development" as Domain,
+    currentDay: 12,
+    streak: 10,
+    longestStreak: 10,
+    graceTokensRemaining: 1,
+    totalGraceTokens: 2,
+    completionPercent: 18,
+    completedDays: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11],
+  };
 
-  const todayDay = days.find((d: DayEntry) => d.status === "today");
+  const domain = currentUser.domain || "Web Development";
+  const currentDayNumber = currentUser.currentDay ?? 1;
+  const curriculumTask = getCurriculumTask(domain, currentDayNumber) || getDomainTask(domain, currentDayNumber);
+
+  const { days, submissions } = mockData;
+
+  const journeyDays = Array.from({ length: 60 }, (_, index) => {
+    const dayNum = index + 1;
+    const isCompleted = currentUser.completedDays?.includes(dayNum);
+    const mockDay = days.find((d: DayEntry) => d.day === dayNum);
+    const isMissed = mockDay ? mockDay.status === "missed" && !isCompleted : false;
+    const isToday = dayNum === currentDayNumber;
+
+    let status: "completed" | "missed" | "today" | "pending" = "pending";
+    if (isCompleted) status = "completed";
+    else if (isToday) status = "today";
+    else if (isMissed) status = "missed";
+
+    const task = getCurriculumTask(domain, dayNum);
+
+    return {
+      day: dayNum,
+      title: task?.title || `Day ${dayNum} Challenge`,
+      description: task?.brief || "Task details coming soon",
+      status,
+    };
+  });
+
   const missedDays = days.filter((d: DayEntry) => d.status === "missed");
-  const completedDays = days.filter((d: DayEntry) => d.status === "completed");
-  const currentDayNumber = todayDay?.day ?? 12;
+  const completedDaysCount = currentUser.completedDays ? currentUser.completedDays.length : 0;
 
   const recentSubmissions = [...submissions]
     .sort(
@@ -39,77 +77,95 @@ export default function DashboardClient() {
     )
     .slice(0, 3);
 
-  // Empty state checks
-  const hasTrack = student.track && student.track.length > 0;
-  const hasDays = days.length > 0;
-  const hasSubmissions = submissions.length > 0;
-  const isNewStudent = student.streak === 0 && !hasSubmissions;
+  // Check if user has completed all 60 days
+  const isFullyCompleted = (currentUser.completedDays?.length === 60) || (currentUser.currentDay === 60 && currentUser.completedDays?.length === 60);
 
-  // Completion calculation
-  const completedCount = completedDays.length;
+  // Empty state checks
+  const isNewStudent = (currentUser.streak ?? 0) === 0 && completedDaysCount === 0;
+
+  // XP calculation
+  const totalXp = completedDaysCount * 100 + (currentUser.streak ?? 0) * 20;
   const totalDays = 60;
-  const progressPercent = Math.round((completedCount / totalDays) * 100);
+  const progressPercent = Math.round((completedDaysCount / totalDays) * 100);
 
   return (
     <AppLayout>
-      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto pb-24">
+      <div className="p-3.5 sm:p-6 space-y-4 sm:space-y-6 max-w-7xl mx-auto pb-24">
         
-        {/* TOP GREETING ROW + DATASET SWITCHER + QUOTE CARD */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        {/* TOP GREETING ROW */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary flex items-center gap-2">
-              <span>Hey, {student.name}!</span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary flex items-center gap-2 tracking-tight">
+              <span>Hey, {currentUser.name}!</span>
               <span>👋</span>
             </h1>
-            <p className="text-xs sm:text-sm text-text-secondary mt-1">
-              Day {currentDayNumber} of 60 &bull; {hasTrack ? student.track : "Pick a Track"}
+            <p className="text-xs text-text-secondary mt-1 font-medium flex items-center gap-1.5 flex-wrap">
+              <span>Day {currentDayNumber} of 60</span>
+              <span className="text-text-muted">&bull;</span>
+              <span className="text-streak-fire font-bold flex items-center gap-1">
+                <span>🔥</span>
+                <span>{currentUser.streak ?? 0} day streak</span>
+              </span>
             </p>
-
-            {/* Interactive State Switcher Pills */}
-            <div className="flex items-center gap-2 mt-3 overflow-x-auto pb-1">
-              {[
-                { id: "normal", label: "Day 12 Student" },
-                { id: "new", label: "New Student (Day 1)" },
-                { id: "empty", label: "Empty Profile" },
-              ].map((ds) => (
-                <button
-                  key={ds.id}
-                  onClick={() => setActiveDataset(ds.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                    activeDataset === ds.id
-                      ? "bg-accent text-white shadow-[0_0_15px_rgba(139,92,246,0.5)]"
-                      : "bg-bg-secondary text-text-muted hover:text-text-primary hover:bg-bg-tertiary"
-                  }`}
-                >
-                  {ds.label}
-                </button>
-              ))}
-              <span className="text-xs text-text-muted px-1">+</span>
-            </div>
-          </div>
-
-          {/* Right Motivation Quote Card (Matching Screenshot) */}
-          <div className="glass-panel p-3.5 px-5 border-accent/20 bg-gradient-to-r from-bg-secondary via-bg-tertiary/60 to-accent-subtle/20 flex items-center gap-4 max-w-md">
-            <div className="w-9 h-9 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center text-accent-light text-lg">
-              “
-            </div>
-            <div className="flex-1">
-              <p className="text-xs text-text-secondary italic font-medium">
-                &ldquo;Small progress every day leads to big results.&rdquo;
-              </p>
-            </div>
-            {/* Waveform Graphic */}
-            <svg className="w-16 h-8 text-accent/40" viewBox="0 0 100 40" fill="none">
-              <path d="M0 30 Q 25 5, 50 20 T 100 10" stroke="currentColor" strokeWidth="2.5" fill="none" />
-            </svg>
           </div>
         </div>
 
-        {/* 3-CARD MAIN ROW MATCHING SCREENSHOT */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          
-          {/* CARD 1: YOUR STREAK (3 cols) */}
-          <div className="lg:col-span-3 glass-panel p-5 flex flex-col items-center justify-between relative overflow-hidden">
+        {/* 3-CARD MAIN ROW */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-6 items-stretch">
+
+          {/* CARD 1: TODAY'S MISSION SPOTLIGHT (ORDER-1 ON MOBILE, ORDER-2 ON DESKTOP) */}
+          <div className="order-1 lg:order-2 lg:col-span-6 glass-panel p-4 sm:p-6 border-accent/40 bg-gradient-to-br from-bg-secondary via-bg-tertiary/50 to-accent-subtle/30 flex flex-col justify-between relative overflow-hidden rounded-2xl shadow-xl">
+            <div>
+              {/* Top Tag */}
+              <div className="flex items-center justify-between mb-2.5 gap-2 flex-wrap">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-accent-light font-mono">
+                  {isFullyCompleted ? "CHALLENGE COMPLETE" : "TODAY'S MISSION"} &bull; DAY {currentDayNumber}
+                </div>
+                <button className="text-text-muted hover:text-amber-400 text-sm min-h-[36px] min-w-[36px] flex items-center justify-center">⭐</button>
+              </div>
+
+              {/* TITLE & DESCRIPTION */}
+              <div className="space-y-2">
+                <h2 className="text-lg sm:text-xl font-extrabold text-text-primary tracking-tight leading-snug">
+                  {isFullyCompleted ? "60-Day Challenge Completed!" : curriculumTask.title}
+                </h2>
+                <p className="text-xs text-text-secondary font-medium leading-relaxed">
+                  {"brief" in curriculumTask ? curriculumTask.brief : curriculumTask.description}
+                </p>
+                <div className="text-xs font-semibold text-accent-light pt-0.5">
+                  {domain} Track
+                </div>
+              </div>
+
+              {/* Meta details */}
+              <div className="flex items-center gap-3 text-[11px] text-text-muted font-medium py-3 border-y border-border/50 my-3">
+                <span>⏱️ {"timeEstimate" in curriculumTask ? curriculumTask.timeEstimate : curriculumTask.estimatedTime}</span>
+                <span>&bull;</span>
+                <span>📊 {currentDayNumber <= 15 ? "Easy" : currentDayNumber <= 40 ? "Medium" : "Hard"}</span>
+                <span>&bull;</span>
+                <span>⚡ 100 XP</span>
+              </div>
+            </div>
+
+            {/* CTA Button */}
+            <div className="pt-2">
+              <Link
+                href={isFullyCompleted ? "/certificate" : `/day/${currentDayNumber}`}
+                id="todays-challenge-card"
+                className={`w-full min-h-[48px] rounded-2xl text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(139,92,246,0.4)] cursor-pointer transition-all ${
+                  isFullyCompleted
+                    ? "bg-gradient-to-r from-amber-500 to-orange-500 text-black hover:brightness-110"
+                    : "btn-primary-gradient"
+                }`}
+              >
+                <span>{isFullyCompleted ? "Collect Certificate 🎉" : "Start today's mission"}</span>
+                <span>→</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* CARD 2: YOUR STREAK & NOTICES (ORDER-2 ON MOBILE, ORDER-1 ON DESKTOP) */}
+          <div className="order-2 lg:order-1 lg:col-span-3 glass-panel p-4 sm:p-5 flex flex-col items-center justify-between relative overflow-hidden rounded-2xl">
             <div className="w-full flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-xs font-bold text-text-primary">
                 <span>Your Streak</span>
@@ -121,138 +177,60 @@ export default function DashboardClient() {
             {/* Neon Fire Ring Component */}
             <div className="my-3">
               <StreakBadge
-                streak={student.streak ?? 0}
-                graceTokensRemaining={student.graceTokensRemaining ?? 0}
-                totalGraceTokens={student.totalGraceTokens ?? 2}
+                streak={currentUser.streak ?? 0}
+                graceTokensRemaining={currentUser.graceTokensRemaining ?? 0}
+                totalGraceTokens={currentUser.totalGraceTokens ?? 2}
               />
             </div>
 
-            {/* Missed Day Banner inside Card (Matching Screenshot) */}
-            {missedDays.length > 0 && (student.graceTokensRemaining ?? 0) > 0 ? (
-              <div className="w-full p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center space-y-2">
+            {/* Missed Day Banner / New Student Banner / Completed Banner */}
+            {isFullyCompleted ? (
+              <div className="w-full p-3 rounded-xl bg-amber-500/20 border border-amber-500/40 text-center space-y-1">
+                <div className="text-xs font-extrabold text-amber-300">🏆 60-Day Challenge Mastered!</div>
+                <p className="text-[10px] text-amber-200/80">
+                  Perfect 60-day streak achieved! Claim your certificate.
+                </p>
+              </div>
+            ) : isNewStudent ? (
+              <div className="w-full p-3 rounded-xl bg-accent-subtle/50 border border-accent/30 text-center space-y-1">
+                <div className="text-xs font-bold text-accent-light">🌱 Your streak starts today</div>
+                <p className="text-[10px] text-text-muted">
+                  Submit your Day 1 challenge to start building your streak!
+                </p>
+              </div>
+            ) : missedDays.length > 0 ? (
+              <div className="w-full p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center space-y-1">
                 <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-amber-400">
-                  <span>💥</span>
-                  <span>You missed Day {missedDays[missedDays.length - 1].day}.</span>
+                  <span>🛡️</span>
+                  <span>Day 7 missed — protected by a freeze token</span>
                 </div>
                 <p className="text-[10px] text-text-muted">
-                  Use a grace token to save your streak.
+                  Your streak is safe and unbroken!
                 </p>
-                <Link
-                  href={`/day/${missedDays[missedDays.length - 1].day}`}
-                  className="block w-full py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 font-bold text-xs hover:bg-amber-500 hover:text-black transition-all"
-                >
-                  Use Grace Token
-                </Link>
               </div>
             ) : (
-              <div className="text-[11px] text-text-muted text-center pt-2">
-                🔥 Complete today&apos;s build to extend your streak!
+              <div className="w-full p-3 rounded-xl bg-accent-subtle/30 border border-accent/20 text-left space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-accent-light">
+                  <span>🌙</span>
+                  <span>Night Owl Grace</span>
+                </div>
+                <p className="text-[10px] text-text-muted leading-tight">
+                  Still building tonight? Your work can count toward today&apos;s streak.
+                </p>
               </div>
             )}
           </div>
 
-          {/* CARD 2: TODAY'S CHALLENGE SPOTLIGHT (6 cols) */}
-          <div className="lg:col-span-6 glass-panel p-6 border-accent/40 bg-gradient-to-br from-bg-secondary via-bg-tertiary/50 to-accent-subtle/30 flex flex-col justify-between relative overflow-hidden group">
-            
-            {/* Top Badges */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-accent text-white font-bold text-xs shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-                    Today
-                  </span>
-                  <span className="text-xs font-mono font-bold text-text-muted">
-                    Day {todayDay?.day ?? 12}
-                  </span>
-                </div>
-
-                <button className="text-text-muted hover:text-amber-400 text-sm">⭐</button>
-              </div>
-
-              {/* Title & Body */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                <div className="md:col-span-2 space-y-2">
-                  <h2 className="text-xl font-extrabold text-text-primary tracking-tight group-hover:text-accent-light transition-colors">
-                    {todayDay?.title ?? "Build a Kanban Task Board"}
-                  </h2>
-                  <p className="text-xs text-text-secondary leading-relaxed line-clamp-3">
-                    {todayDay?.description ??
-                      "Create a drag-and-drop Kanban board with three columns: To Do, In Progress, Done. Each task card should show title, priority badge, and assignee."}
-                  </p>
-                </div>
-
-                {/* 3D Illustration Graphic Mockup */}
-                <div className="hidden md:flex justify-center items-center">
-                  <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-accent-dark to-secondary-pink p-2 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform">
-                    <div className="w-full h-full rounded-xl bg-bg-primary/90 p-2 text-[8px] font-mono space-y-1">
-                      <div className="h-2 w-12 bg-accent/60 rounded" />
-                      <div className="h-3 w-full bg-bg-tertiary rounded" />
-                      <div className="h-3 w-3/4 bg-bg-tertiary rounded" />
-                      <div className="h-2 w-8 bg-secondary-pink/60 rounded" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Meta Pill Row (Time, Difficulty, Skills) */}
-              <div className="grid grid-cols-3 gap-2 my-5">
-                <div className="p-2 rounded-xl bg-bg-primary/60 border border-border flex items-center gap-2">
-                  <span className="text-sm">⏱️</span>
-                  <div>
-                    <div className="text-[9px] text-text-muted uppercase">Estimated Time</div>
-                    <div className="text-xs font-bold text-text-primary">3 - 4 hrs</div>
-                  </div>
-                </div>
-
-                <div className="p-2 rounded-xl bg-bg-primary/60 border border-border flex items-center gap-2">
-                  <span className="text-sm">📊</span>
-                  <div>
-                    <div className="text-[9px] text-text-muted uppercase">Difficulty</div>
-                    <div className="text-xs font-bold text-accent-light">Medium</div>
-                  </div>
-                </div>
-
-                <div className="p-2 rounded-xl bg-bg-primary/60 border border-border flex items-center gap-2">
-                  <span className="text-sm">&lt;/&gt;</span>
-                  <div>
-                    <div className="text-[9px] text-text-muted uppercase">Skills</div>
-                    <div className="text-xs font-bold text-text-primary">HTML, CSS, JS</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Buttons Row */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-              <Link
-                href={`/day/${todayDay?.day ?? 12}`}
-                id="todays-challenge-card"
-                className="btn-primary-gradient w-full sm:flex-1 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(139,92,246,0.5)]"
-              >
-                <span>Start Today&apos;s Challenge</span>
-                <span>→</span>
-              </Link>
-
-              <Link
-                href={`/day/${todayDay?.day ?? 12}`}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl border border-border bg-bg-secondary hover:bg-bg-tertiary text-xs font-bold text-text-secondary hover:text-text-primary transition-colors flex items-center justify-center gap-1.5"
-              >
-                <span>📄</span>
-                <span>View Brief</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* CARD 3: 60-DAY JOURNEY GRID (3 cols) */}
-          <div className="lg:col-span-3 glass-panel p-5 flex flex-col justify-between relative overflow-hidden">
+          {/* CARD 3: 60-DAY JOURNEY GRID (ORDER-3 ON MOBILE, ORDER-3 ON DESKTOP) */}
+          <div className="order-3 lg:order-3 lg:col-span-3 glass-panel p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden rounded-2xl">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold text-text-primary">60-Day Journey</span>
-              <button className="text-text-muted text-xs">•••</button>
+              <button className="text-text-muted text-xs min-h-[36px] min-w-[36px] flex items-center justify-center">•••</button>
             </div>
 
             {/* 60 Numbered Day Circles */}
-            <div className="grid grid-cols-7 gap-1.5 my-2">
-              {days.slice(0, 35).map((d) => {
+            <div className="grid grid-cols-6 xs:grid-cols-7 gap-2 my-2 max-h-[240px] overflow-y-auto pr-1">
+              {journeyDays.map((d) => {
                 const isDone = d.status === "completed";
                 const isMissed = d.status === "missed";
                 const isToday = d.status === "today";
@@ -267,7 +245,7 @@ export default function DashboardClient() {
                       setTooltipPos({ x: rect.left, y: rect.top - 60 });
                     }}
                     onMouseLeave={() => setHoveredDay(null)}
-                    className={`aspect-square rounded-full flex items-center justify-center text-[10px] font-mono font-bold transition-transform hover:scale-125 ${
+                    className={`aspect-square min-h-[36px] min-w-[36px] rounded-full flex items-center justify-center text-[11px] font-mono font-bold transition-transform hover:scale-110 active:scale-95 ${
                       isDone
                         ? "bg-emerald-500 text-white shadow-[0_0_6px_rgba(16,185,129,0.5)]"
                         : isMissed
@@ -298,7 +276,7 @@ export default function DashboardClient() {
           </div>
         </div>
 
-        {/* CHALLENGE PROGRESS ROW (WITH GLOWING NEON ORB) */}
+        {/* CHALLENGE PROGRESS ROW */}
         <section className="glass-panel p-5 space-y-3 relative overflow-hidden">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -318,23 +296,21 @@ export default function DashboardClient() {
               className="h-full bg-gradient-to-r from-emerald-500 via-accent to-pink-500 transition-all duration-1000 ease-out relative"
               style={{ width: `${progressPercent}%` }}
             >
-              {/* Bright Neon Orb at the end of progress */}
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_#FFFFFF,0_0_25px_#EC4899] animate-pulse" />
             </div>
           </div>
 
           <div className="flex items-center justify-between text-xs font-mono font-semibold text-text-muted">
             <span>Day 1</span>
-            <span className="text-text-primary font-bold">{completedCount} of 60 completed</span>
+            <span className="text-text-primary font-bold">{completedDaysCount} of 60 completed</span>
             <span>Day 60</span>
           </div>
         </section>
 
-        {/* 4 STAT GAUGES GRID (MATCHING SCREENSHOT) */}
+        {/* 4 STAT GAUGES GRID */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* STAT 1: COMPLETION */}
           <div className="glass-panel p-4 flex items-center gap-4">
-            {/* Neon Circular Gauge */}
             <div className="relative w-14 h-14 rounded-full bg-bg-primary border-2 border-accent flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.3)]">
               <span className="text-lg text-accent-light">📊</span>
             </div>
@@ -351,7 +327,7 @@ export default function DashboardClient() {
               <span className="text-lg text-emerald-400">✅</span>
             </div>
             <div>
-              <div className="text-2xl font-black text-text-primary font-mono">{completedCount}</div>
+              <div className="text-2xl font-black text-text-primary font-mono">{completedDaysCount}</div>
               <div className="text-xs font-bold text-text-secondary">Days Done</div>
               <div className="text-[10px] text-emerald-400 font-medium mt-0.5">Great consistency! 🎉</div>
             </div>
@@ -363,7 +339,7 @@ export default function DashboardClient() {
               <span className="text-lg text-amber-400">🏆</span>
             </div>
             <div>
-              <div className="text-2xl font-black text-text-primary font-mono">{student.longestStreak}</div>
+              <div className="text-2xl font-black text-text-primary font-mono">{currentUser.longestStreak}</div>
               <div className="text-xs font-bold text-text-secondary">Best Streak</div>
               <div className="text-[10px] text-amber-400 font-medium mt-0.5">Keep breaking records! 🔥</div>
             </div>
@@ -375,26 +351,22 @@ export default function DashboardClient() {
               <span className="text-lg text-pink-400">⚡</span>
             </div>
             <div>
-              <div className="text-2xl font-black text-text-primary font-mono">120</div>
+              <div className="text-2xl font-black text-text-primary font-mono">{totalXp}</div>
               <div className="text-xs font-bold text-text-secondary">XP Points</div>
-              <div className="text-[10px] text-pink-400 font-medium mt-0.5">Next reward at 150 XP</div>
+              <div className="text-[10px] text-pink-400 font-medium mt-0.5">Next reward at {totalXp + 50} XP</div>
             </div>
           </div>
         </section>
 
-        {/* BOTTOM ROW: TODAY'S ACTIVITY TIMELINE & LEADERBOARD */}
+        {/* RECENT ACTIVITY & LEADERBOARD */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
-          {/* TODAY'S ACTIVITY TIMELINE (8 cols) */}
           <div className="lg:col-span-8 glass-panel p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-text-primary">Today&apos;s Activity</h3>
               <button className="text-text-muted text-xs">•••</button>
             </div>
 
-            {/* Horizontal Timeline Connector */}
             <div className="grid grid-cols-4 gap-2 pt-4 relative">
-              {/* Connector line */}
               <div className="absolute top-8 left-6 right-6 h-1 bg-gradient-to-r from-accent via-secondary-pink to-accent" />
 
               {[
@@ -422,7 +394,6 @@ export default function DashboardClient() {
             </div>
           </div>
 
-          {/* LEADERBOARD (4 cols) */}
           <div className="lg:col-span-4 glass-panel p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-text-primary">Leaderboard</h3>
@@ -435,26 +406,26 @@ export default function DashboardClient() {
               {[
                 { rank: 1, name: "Rohit Sharma", streak: "48 days", crown: true, percent: 80 },
                 { rank: 2, name: "Priya Verma", streak: "45 days", crown: false, percent: 75 },
-              ].map((user) => (
-                <div key={user.rank} className="flex items-center justify-between gap-3 p-2 rounded-xl bg-bg-tertiary/50 border border-border">
+              ].map((u) => (
+                <div key={u.rank} className="flex items-center justify-between gap-3 p-2 rounded-xl bg-bg-tertiary/50 border border-border">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-bold font-mono text-text-muted">{user.rank}</span>
+                    <span className="text-xs font-bold font-mono text-text-muted">{u.rank}</span>
                     <div className="w-7 h-7 rounded-full bg-accent/30 flex items-center justify-center text-xs font-bold text-accent-light">
-                      {user.name.charAt(0)}
+                      {u.name.charAt(0)}
                     </div>
                     <div>
                       <div className="text-xs font-bold text-text-primary flex items-center gap-1">
-                        <span>{user.name}</span>
-                        {user.crown && <span>👑</span>}
+                        <span>{u.name}</span>
+                        {u.crown && <span>👑</span>}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <div className="w-16 h-1.5 bg-bg-primary rounded-full overflow-hidden">
-                      <div className="h-full bg-accent" style={{ width: `${user.percent}%` }} />
+                      <div className="h-full bg-accent" style={{ width: `${u.percent}%` }} />
                     </div>
-                    <span className="text-[11px] font-mono text-text-muted font-bold">{user.streak}</span>
+                    <span className="text-[11px] font-mono text-text-muted font-bold">{u.streak}</span>
                   </div>
                 </div>
               ))}
